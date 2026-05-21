@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epsom Corridor — Unrealized Crossrail 2 Uplift</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css">
+<style>
+  :root {
+    --clean: #1f9d55;
+    --priced: #e8973a;
+    --unmeas: #8a9099;
+    --control: #c3c8cf;
+    --ink: #1a1d21;
+    --muted: #5f6571;
+    --line: #e3e6ea;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  #map { position: absolute; inset: 0; }
+
+  /* header panel */
+  #panel {
+    position: absolute; top: 16px; left: 16px; z-index: 2;
+    width: 340px; max-width: calc(100vw - 32px);
+    background: #fff; border-radius: 12px;
+    box-shadow: 0 6px 28px rgba(0,0,0,.16);
+    padding: 18px 18px 14px;
+  }
+  #panel h1 { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+  #panel .sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  #finding {
+    margin-top: 12px; padding: 11px 12px;
+    background: #f3f8f4; border: 1px solid #d6e8db; border-radius: 8px;
+    font-size: 12.5px; line-height: 1.5;
+  }
+  #finding b { color: var(--clean); }
+  .legend { margin-top: 13px; display: flex; flex-direction: column; gap: 7px; }
+  .legend-row { display: flex; align-items: center; gap: 9px; font-size: 12px; }
+  .dot { width: 13px; height: 13px; border-radius: 50%; flex: none;
+         border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
+  .legend .muted { color: var(--muted); }
+  #panel .foot { margin-top: 13px; font-size: 11px; color: var(--muted);
+                 border-top: 1px solid var(--line); padding-top: 9px; line-height: 1.5; }
+
+  /* corridor markers */
+  .mk {
+    cursor: pointer; transform: translate(-50%, -50%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10.5px; font-weight: 700; color: #fff;
+    border: 2.5px solid #fff; border-radius: 999px;
+    box-shadow: 0 2px 7px rgba(0,0,0,.32);
+    transition: transform .12s ease;
+  }
+  .mk:hover { transform: translate(-50%, -50%) scale(1.13); }
+  .mk.corridor { width: 38px; height: 38px; }
+  .mk.clean { background: var(--clean); }
+  .mk.priced-up { background: var(--priced); }
+  .mk.unmeasurable { background: var(--unmeas); }
+  .mk.control {
+    width: 13px; height: 13px; background: var(--control);
+    border-width: 2px; box-shadow: 0 1px 3px rgba(0,0,0,.25); cursor: default;
+  }
+  .mk.sel { outline: 3px solid rgba(31,157,85,.5); }
+
+  /* detail panel */
+  #detail {
+    position: absolute; top: 16px; right: 16px; z-index: 3;
+    width: 320px; max-width: calc(100vw - 32px);
+    background: #fff; border-radius: 12px;
+    box-shadow: 0 6px 28px rgba(0,0,0,.18);
+    padding: 18px; display: none;
+  }
+  #detail.show { display: block; }
+  #detail .close {
+    position: absolute; top: 12px; right: 14px; cursor: pointer;
+    font-size: 19px; color: var(--muted); line-height: 1; border: 0; background: 0;
+  }
+  #detail .oc { font-size: 12px; color: var(--muted); font-weight: 600;
+                letter-spacing: .04em; }
+  #detail h2 { font-size: 19px; font-weight: 700; margin-top: 1px; }
+  .badge {
+    display: inline-block; margin-top: 8px; padding: 3px 9px;
+    border-radius: 999px; font-size: 11px; font-weight: 700;
+    color: #fff; text-transform: uppercase; letter-spacing: .03em;
+  }
+  .badge.clean, .pill.clean { background: var(--clean); }
+  .badge.priced-up, .pill.priced-up { background: var(--priced); }
+  .badge.unmeasurable, .pill.unmeasurable { background: var(--unmeas); }
+  .metric { margin-top: 14px; }
+  .metric .k { font-size: 11.5px; color: var(--muted); }
+  .metric .v { font-size: 15px; font-weight: 600; margin-top: 1px; }
+  .metric .v.big { font-size: 22px; font-weight: 700; }
+  .note { font-size: 12px; color: var(--muted); line-height: 1.5; margin-top: 3px; }
+  #detail .spark { margin-top: 14px; }
+  #detail .spark .lbl { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+
+  /* fallback (no WebGL): normal-flow document with a data table */
+  #fallback { display: none; }
+  body.fallback { height: auto; min-height: 100%; overflow-y: auto;
+                  background: #eef0f2; }
+  body.fallback #map, body.fallback #detail { display: none; }
+  body.fallback #panel { position: static; margin: 22px auto 0; }
+  body.fallback #fallback { display: block; max-width: 740px;
+                            margin: 14px auto 44px; padding: 0 16px; }
+  .fb-note { background: #fff7ec; border: 1px solid #f0d9b5; border-radius: 8px;
+             padding: 11px 13px; font-size: 12.5px; color: #7a5b1e; line-height: 1.5; }
+  table.fb { width: 100%; border-collapse: collapse; margin-top: 14px;
+             background: #fff; border-radius: 10px; overflow: hidden;
+             box-shadow: 0 2px 12px rgba(0,0,0,.07); font-size: 12.5px; }
+  table.fb th, table.fb td { padding: 9px 11px; text-align: left;
+                             border-bottom: 1px solid var(--line); }
+  table.fb th { background: #f6f7f9; font-size: 10.5px; text-transform: uppercase;
+                letter-spacing: .03em; color: var(--muted); }
+  table.fb td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.fb tr:last-child td { border-bottom: 0; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px;
+          font-size: 10.5px; font-weight: 700; color: #fff; }
+
+  #err {
+    position: absolute; inset: 0; z-index: 5; display: none;
+    align-items: center; justify-content: center; background: #fff;
+    font-size: 14px; color: #b3261e; padding: 24px; text-align: center;
+  }
+  @media (max-width: 640px) {
+    #detail { top: auto; bottom: 12px; right: 12px; left: 12px; width: auto; }
+  }
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div id="panel">
+  <h1>Epsom Corridor</h1>
+  <div class="sub">Unrealized Crossrail&nbsp;2 uplift &middot; Milestone&nbsp;1</div>
+  <div id="finding">Loading&hellip;</div>
+  <div class="legend" id="legend"></div>
+  <div class="foot" id="foot"></div>
+</div>
+
+<div id="detail">
+  <button class="close" id="detailClose" aria-label="Close">&times;</button>
+  <div class="oc" id="dOutcode"></div>
+  <h2 id="dName"></h2>
+  <span class="badge" id="dBadge"></span>
+  <div class="metric">
+    <div class="k">Potential Crossrail&nbsp;2 uplift</div>
+    <div class="v big" id="dPotential"></div>
+    <div class="note" id="dPotentialNote"></div>
+  </div>
+  <div class="metric">
+    <div class="k">Current price vs matched peers</div>
+    <div class="v" id="dRelative"></div>
+    <div class="note" id="dRelativeNote"></div>
+  </div>
+  <div class="metric">
+    <div class="k">Median price, existing home (2024)</div>
+    <div class="v" id="dMedian"></div>
+  </div>
+  <div class="metric">
+    <div class="k">Measurement confidence</div>
+    <div class="v" id="dTrends"></div>
+    <div class="note" id="dTrendsNote"></div>
+  </div>
+  <div class="spark">
+    <div class="lbl">Median price, 2000&ndash;2024</div>
+    <div id="dSpark"></div>
+  </div>
+</div>
+
+<div id="fallback"></div>
+<div id="err"></div>
+
+<script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
+<script>
+const fmtGBP = n => "£" + Math.round(n).toLocaleString("en-GB");
+const pct = x => (x >= 0 ? "+" : "−") + (Math.abs(x) * 100).toFixed(1) + "%";
+
+const PLAY = {
+  "clean":        { label: "Clean play",   colour: "#1f9d55" },
+  "priced-up":    { label: "Priced up",    colour: "#e8973a" },
+  "unmeasurable": { label: "Unmeasurable", colour: "#8a9099" },
+};
+const TREND_LABEL = { strong: "Strong", moderate: "Moderate", weak: "Weak" };
+
+function webglOK() {
+  try {
+    const c = document.createElement("canvas");
+    return !!(window.WebGLRenderingContext &&
+              (c.getContext("webgl2") || c.getContext("webgl")));
+  } catch (e) { return false; }
+}
+
+function sparkline(history) {
+  if (!history || history.length < 2) return "";
+  const w = 268, h = 58, pad = 4;
+  const ys = history.map(d => d[1]);
+  const xs = history.map(d => d[0]);
+  const yMin = Math.min(...ys), yMax = Math.max(...ys);
+  const xMin = Math.min(...xs), xMax = Math.max(...xs);
+  const sx = i => pad + (xs[i] - xMin) / (xMax - xMin) * (w - 2 * pad);
+  const sy = i => h - pad - (ys[i] - yMin) / (yMax - yMin || 1) * (h - 2 * pad);
+  const pts = history.map((_, i) => sx(i).toFixed(1) + "," + sy(i).toFixed(1));
+  const last = history.length - 1;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+    <polyline fill="none" stroke="#1f9d55" stroke-width="2"
+      stroke-linejoin="round" points="${pts.join(" ")}"/>
+    <circle cx="${sx(last)}" cy="${sy(last)}" r="3" fill="#1f9d55"/>
+    <text x="${pad}" y="${h - 1}" font-size="9" fill="#9aa0a6">${xMin}</text>
+    <text x="${w - pad}" y="${h - 1}" font-size="9" fill="#9aa0a6"
+      text-anchor="end">${xMax}</text>
+  </svg>`;
+}
+
+const REL_NOTE = {
+  "clean": "Priced in line with comparable non-Crossrail areas — a fair entry "
+    + "price for the Crossrail 2 option.",
+  "priced-up": "Already trading above comparable areas for reasons unrelated to "
+    + "Crossrail 2. You pay an existing premium to enter.",
+  "unmeasurable": "Too inner and expensive to match cleanly — treat this figure "
+    + "as unreliable.",
+};
+
+function renderHeader(data) {
+  const meta = data.meta;
+  const clean = data.corridor.filter(o => o.play_quality === "clean")
+    .map(o => o.name.split(" / ")[0]);
+  document.getElementById("finding").innerHTML =
+    "Crossrail&nbsp;2 is shelved, so none of its <b>+"
+    + (meta.U_low * 100).toFixed(0) + "% to +" + (meta.U_high * 100).toFixed(0)
+    + "%</b> uplift is priced into the corridor. Cleanest plays: <b>"
+    + clean.join(", ") + "</b>.";
+  const rows = [
+    ["clean", "Clean &mdash; full upside, fair entry"],
+    ["priced-up", "Priced up &mdash; already above peers"],
+    ["unmeasurable", "Unmeasurable &mdash; cannot assess"],
+  ];
+  document.getElementById("legend").innerHTML =
+    rows.map(([k, t]) =>
+      `<div class="legend-row"><span class="dot" style="background:${PLAY[k].colour}"></span>${t}</div>`
+    ).join("") +
+    `<div class="legend-row"><span class="dot" style="background:var(--control)"></span>` +
+    `<span class="muted">Matched control areas</span></div>`;
+  document.getElementById("foot").innerHTML =
+    "Matched-control difference-in-differences on HM Land Registry Price Paid "
+    + "Data (existing homes, 2000&ndash;2024). Dashed line is the indicative "
+    + "Crossrail&nbsp;2 branch.";
+}
+
+function showDetail(o, meta) {
+  document.getElementById("dOutcode").textContent = o.outcode;
+  document.getElementById("dName").textContent = o.name;
+  const badge = document.getElementById("dBadge");
+  badge.textContent = PLAY[o.play_quality].label;
+  badge.className = "badge " + o.play_quality;
+  document.getElementById("dPotential").textContent =
+    "+" + (meta.U_low * 100).toFixed(0) + "% to +" + (meta.U_high * 100).toFixed(0) + "%";
+  document.getElementById("dPotentialNote").textContent =
+    "Upper-bound estimate from the Abbey Wood Elizabeth Line analogue. "
+    + "None of it is priced in — Crossrail 2 is unfunded.";
+  document.getElementById("dRelative").textContent = pct(o.relative_premium);
+  document.getElementById("dRelativeNote").textContent = REL_NOTE[o.play_quality];
+  document.getElementById("dMedian").textContent = fmtGBP(o.median_2024);
+  document.getElementById("dTrends").textContent =
+    TREND_LABEL[o.parallel_trends] + " parallel trends";
+  document.getElementById("dTrendsNote").textContent =
+    o.parallel_trends === "weak"
+      ? "Corridor and controls drifted apart before Crossrail 2 — the estimate "
+        + "above cannot be trusted for this outcode."
+      : "Corridor and matched controls tracked together pre-2013, so the "
+        + "comparison is valid.";
+  document.getElementById("dSpark").innerHTML = sparkline(o.price_history);
+  document.getElementById("detail").classList.add("show");
+}
+
+function initMap(data) {
+  const meta = data.meta;
+  const map = new maplibregl.Map({
+    container: "map",
+    style: "https://tiles.openfreemap.org/styles/positron",
+    center: [-0.235, 51.37], zoom: 10.5,
+  });
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+
+  map.on("load", () => {
+    map.addSource("corridor-line", {
+      type: "geojson",
+      data: { type: "Feature", geometry: {
+        type: "LineString",
+        coordinates: data.corridor.map(o => [o.lng, o.lat]),
+      } },
+    });
+    map.addLayer({
+      id: "corridor-line", type: "line", source: "corridor-line",
+      paint: { "line-color": "#1f9d55", "line-width": 2.4,
+               "line-dasharray": [2, 1.6], "line-opacity": 0.6 },
+    });
+
+    data.controls.forEach(c => {
+      const el = document.createElement("div");
+      el.className = "mk control";
+      el.title = c.name + " (" + c.outcode + ") — control area";
+      new maplibregl.Marker({ element: el }).setLngLat([c.lng, c.lat]).addTo(map);
+    });
+
+    const markers = {};
+    data.corridor.forEach(o => {
+      const el = document.createElement("div");
+      el.className = "mk corridor " + o.play_quality;
+      el.textContent = o.outcode;
+      el.title = o.name;
+      el.addEventListener("click", () => {
+        Object.values(markers).forEach(m => m.classList.remove("sel"));
+        el.classList.add("sel");
+        showDetail(o, meta);
+      });
+      markers[o.outcode] = el;
+      new maplibregl.Marker({ element: el }).setLngLat([o.lng, o.lat]).addTo(map);
+    });
+
+    const b = new maplibregl.LngLatBounds();
+    data.corridor.concat(data.controls).forEach(o => b.extend([o.lng, o.lat]));
+    map.fitBounds(b, { padding: { top: 70, bottom: 70, left: 380, right: 360 } });
+  });
+
+  document.getElementById("detailClose").addEventListener("click", () => {
+    document.getElementById("detail").classList.remove("show");
+    document.querySelectorAll(".mk.sel").forEach(m => m.classList.remove("sel"));
+  });
+}
+
+function goFallback(data, message) {
+  document.body.classList.add("fallback");
+  const meta = data.meta;
+  const rows = data.corridor.map(o => `
+    <tr>
+      <td><b>${o.outcode}</b></td>
+      <td>${o.name}</td>
+      <td><span class="pill ${o.play_quality}">${PLAY[o.play_quality].label}</span></td>
+      <td class="num">+${(meta.U_low * 100).toFixed(0)}% to +${(meta.U_high * 100).toFixed(0)}%</td>
+      <td class="num">${pct(o.relative_premium)}</td>
+      <td class="num">${TREND_LABEL[o.parallel_trends]}</td>
+      <td class="num">${fmtGBP(o.median_2024)}</td>
+    </tr>`).join("");
+  document.getElementById("fallback").innerHTML = `
+    <div class="fb-note">${message}</div>
+    <table class="fb">
+      <thead><tr>
+        <th>Outcode</th><th>Area</th><th>Status</th>
+        <th>Potential CR2 uplift</th><th>vs peers</th>
+        <th>Confidence</th><th>Median 2024</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+}
+
+fetch("data.json")
+  .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(data => {
+    renderHeader(data);
+    if (webglOK()) {
+      try {
+        initMap(data);
+      } catch (e) {
+        goFallback(data, "The interactive map failed to start (" + e.message
+          + "). The corridor data is shown below.");
+      }
+    } else {
+      goFallback(data, "This browser has WebGL disabled, so the interactive "
+        + "map can't render. The corridor data is shown below — open this page "
+        + "in a standard desktop browser for the map.");
+    }
+  })
+  .catch(e => {
+    const err = document.getElementById("err");
+    err.style.display = "flex";
+    err.textContent = "Could not load data.json (" + e.message
+      + "). Serve the web/ folder over HTTP: run  python3 -m http.server  inside it.";
+  });
+</script>
+</body>
+</html>

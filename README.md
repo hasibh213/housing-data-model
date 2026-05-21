@@ -16,8 +16,13 @@ Full design and milestone plan:
 
 ## Status
 
-Milestone 1: Epsom corridor. Currently on the Assignment, a one-hour eyeball test
-that checks whether the lag thesis has a measurable pulse before any engine is built.
+Milestone 1: Epsom corridor — in progress.
+
+- Assignment (Abbey Wood lag eyeball test): done. The transport premium is real,
+  and appeared as a step in 2014, about 8 years before the Elizabeth Line opened.
+- Mispricing model and interactive map: built. A matched-control
+  difference-in-differences over the 7 corridor outcodes — see src/build_m1.py and web/.
+- Next: deploy the map to a public URL.
 
 ## Data setup
 
@@ -39,6 +44,8 @@ PAON, SAON, street, locality, town, district, county, PPD category, record statu
 ```
 data/            HM Land Registry Price Paid Data (gitignored)
 assignment/      The Abbey Wood lag eyeball test (Milestone 1 prerequisite)
+src/             Data pipeline — build_m1.py emits web/data.json
+web/             The Milestone 1 interactive map (index.html + data.json)
 ```
 
 ## Environment
@@ -48,3 +55,12 @@ python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 ```
+
+## Running Milestone 1
+
+```sh
+venv/bin/python src/build_m1.py      # rebuild web/data.json from Price Paid Data
+cd web && python3 -m http.server     # then open http://localhost:8000
+```
+
+The map needs WebGL. Without it the page degrades to a clean data table.
