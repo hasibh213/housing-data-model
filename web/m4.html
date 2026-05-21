@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M25 Housing — The Time Machine</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css">
+<style>
+  :root {
+    --ink: #1a1d21; --muted: #5f6571; --line: #e3e6ea;
+    --elizabeth: #7b4fa0; --ell: #e8732f; --corridor: #1f9d55; --control: #aab0b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink); -webkit-font-smoothing: antialiased;
+  }
+  #map { position: absolute; inset: 0; }
+
+  #panel {
+    position: absolute; top: 16px; left: 16px; z-index: 2;
+    width: 326px; max-width: calc(100vw - 32px);
+    background: #fff; border-radius: 12px;
+    box-shadow: 0 6px 28px rgba(0,0,0,.16); padding: 17px 18px 14px;
+  }
+  #panel h1 { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+  #panel .sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  #panel .sub a { color: var(--corridor); }
+  #intro { margin-top: 11px; font-size: 12.5px; line-height: 1.55; color: #353a40; }
+  .legend { margin-top: 12px; }
+  .legend .lt { font-size: 11px; color: var(--muted); text-transform: uppercase;
+                letter-spacing: .04em; margin-bottom: 5px; }
+  .ramp { height: 11px; border-radius: 3px;
+    background: linear-gradient(90deg,#2c6fb0,#9ec9e2,#ece7dd,#f0a860,#c1121f); }
+  .ramp-lbl { display: flex; justify-content: space-between;
+    font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+  .rings { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .ring-row { display: flex; align-items: center; gap: 6px; font-size: 11.5px; }
+  .ring { width: 12px; height: 12px; border-radius: 50%; flex: none;
+    background: #ece7dd; }
+
+  /* time markers */
+  .mk {
+    width: 19px; height: 19px; border-radius: 50%; cursor: pointer;
+    transform: translate(-50%, -50%); background: #ece7dd;
+    box-shadow: 0 1px 5px rgba(0,0,0,.4); transition: background .18s ease;
+  }
+  .mk.elizabeth { border: 3px solid var(--elizabeth); }
+  .mk.ell { border: 3px solid var(--ell); }
+  .mk.corridor { border: 3px solid var(--corridor); }
+  .mk.control { border: 3px solid var(--control); }
+
+  /* scrubber */
+  #scrub {
+    position: absolute; left: 50%; transform: translateX(-50%); bottom: 18px;
+    z-index: 3; width: 660px; max-width: calc(100vw - 32px);
+    background: #fff; border-radius: 12px;
+    box-shadow: 0 6px 28px rgba(0,0,0,.18); padding: 14px 18px 12px;
+  }
+  .scrub-top { display: flex; align-items: center; gap: 14px; }
+  #play {
+    width: 40px; height: 40px; border-radius: 50%; border: 0; flex: none;
+    background: var(--corridor); color: #fff; font-size: 15px; cursor: pointer;
+  }
+  #play:hover { background: #1b8a4a; }
+  #year { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums;
+    letter-spacing: -.02em; min-width: 86px; }
+  #slider { flex: 1; accent-color: var(--corridor); cursor: pointer; }
+  #eventLabel { font-size: 12px; color: var(--muted); margin-top: 9px;
+    min-height: 16px; }
+  #eventLabel b { color: var(--ink); }
+  #timeline { position: relative; height: 26px; margin-top: 5px; }
+  #timeline .axis { position: absolute; left: 0; right: 0; top: 13px;
+    height: 2px; background: var(--line); }
+  #timeline .tick { position: absolute; top: 7px; width: 12px; height: 12px;
+    border-radius: 50%; background: #fff; border: 2px solid #c4c9cf;
+    transform: translateX(-50%); }
+  #timeline .tick.lit { background: var(--corridor); border-color: var(--corridor); }
+  #timeline .tk-yr { position: absolute; top: 22px; font-size: 9px;
+    color: var(--muted); transform: translateX(-50%); }
+
+  #detail {
+    position: absolute; top: 16px; right: 16px; z-index: 3;
+    width: 300px; max-width: calc(100vw - 32px);
+    background: #fff; border-radius: 12px;
+    box-shadow: 0 6px 28px rgba(0,0,0,.18); padding: 17px; display: none;
+  }
+  #detail.show { display: block; }
+  #detail .close { position: absolute; top: 11px; right: 13px; cursor: pointer;
+    font-size: 19px; color: var(--muted); border: 0; background: 0; }
+  #detail h2 { font-size: 17px; font-weight: 700; }
+  #detail .grp { font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .03em; margin-top: 2px; }
+  .metric { margin-top: 12px; }
+  .metric .k { font-size: 11.5px; color: var(--muted); }
+  .metric .v { font-size: 16px; font-weight: 600; margin-top: 1px; }
+  #detail .spark { margin-top: 13px; }
+  #detail .spark .lbl { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+
+  #fallback { display: none; }
+  body.fallback { height: auto; min-height: 100%; overflow-y: auto; background: #eef0f2; }
+  body.fallback #map, body.fallback #detail, body.fallback #scrub { display: none; }
+  body.fallback #panel { position: static; margin: 22px auto 0; }
+  body.fallback #fallback { display: block; max-width: 720px;
+    margin: 14px auto 44px; padding: 0 16px; }
+  .fb-note { background: #fff7ec; border: 1px solid #f0d9b5; border-radius: 8px;
+    padding: 11px 13px; font-size: 12.5px; color: #7a5b1e; line-height: 1.5; }
+  table.fb { width: 100%; border-collapse: collapse; margin-top: 14px;
+    background: #fff; border-radius: 10px; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,.07); font-size: 12.5px; }
+  table.fb th, table.fb td { padding: 8px 11px; text-align: left;
+    border-bottom: 1px solid var(--line); }
+  table.fb th { background: #f6f7f9; font-size: 10.5px; text-transform: uppercase;
+    letter-spacing: .03em; color: var(--muted); }
+  table.fb td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.fb tr:last-child td { border-bottom: 0; }
+
+  #err { position: absolute; inset: 0; z-index: 5; display: none;
+    align-items: center; justify-content: center; background: #fff;
+    font-size: 14px; color: #b3261e; padding: 24px; text-align: center; }
+  @media (max-width: 700px) {
+    #detail { top: auto; bottom: 150px; right: 12px; left: 12px; width: auto; }
+  }
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div id="panel">
+  <h1>The Time Machine</h1>
+  <div class="sub">M25 housing, 2000&ndash;2024 &middot;
+    <a href="m3.html">M25 map</a> &middot; <a href="index.html">corridor</a></div>
+  <div id="intro">Each area's price is indexed to 2000, then scored against the
+    pack each year. Press play and watch the East London transport areas pull
+    ahead as the infrastructure events fire.</div>
+  <div class="legend">
+    <div class="lt">Doing, relative to the pack</div>
+    <div class="ramp"></div>
+    <div class="ramp-lbl"><span>behind</span><span>with</span><span>ahead</span></div>
+    <div class="rings" id="rings"></div>
+  </div>
+</div>
+
+<div id="scrub">
+  <div class="scrub-top">
+    <button id="play" aria-label="Play">&#9654;</button>
+    <div id="year">2000</div>
+    <input type="range" id="slider" min="2000" max="2024" step="1" value="2000">
+  </div>
+  <div id="eventLabel"></div>
+  <div id="timeline"><div class="axis"></div></div>
+</div>
+
+<div id="detail">
+  <button class="close" id="detailClose" aria-label="Close">&times;</button>
+  <h2 id="dName"></h2>
+  <div class="grp" id="dGroup"></div>
+  <div class="metric">
+    <div class="k" id="dRelKey"></div>
+    <div class="v" id="dRel"></div>
+  </div>
+  <div class="metric">
+    <div class="k" id="dPriceKey"></div>
+    <div class="v" id="dPrice"></div>
+  </div>
+  <div class="spark">
+    <div class="lbl">Price index, 2000 = 100</div>
+    <div id="dSpark"></div>
+  </div>
+</div>
+
+<div id="fallback"></div>
+<div id="err"></div>
+
+<script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
+<script>
+const GROUP = {
+  elizabeth: { colour: "#7b4fa0", label: "Elizabeth Line area" },
+  ell: { colour: "#e8732f", label: "Overground (ELL) area" },
+  corridor: { colour: "#1f9d55", label: "Crossrail 2 corridor" },
+  control: { colour: "#aab0b8", label: "Control area" },
+};
+const fmtGBP = n => "£" + Math.round(n).toLocaleString("en-GB");
+
+function webglOK() {
+  try {
+    const c = document.createElement("canvas");
+    return !!(window.WebGLRenderingContext &&
+              (c.getContext("webgl2") || c.getContext("webgl")));
+  } catch (e) { return false; }
+}
+
+// diverging colour scale for the relative index (1.0 = with the pack)
+const SCALE = [[0.80, "#2c6fb0"], [0.92, "#9ec9e2"], [1.00, "#ece7dd"],
+               [1.12, "#f0a860"], [1.32, "#c1121f"]];
+const hex2rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const rgb2hex = r => "#" + r.map(v =>
+  Math.round(v).toString(16).padStart(2, "0")).join("");
+function relColour(r) {
+  if (r == null || isNaN(r)) return "#c8ccd0";
+  if (r <= SCALE[0][0]) return SCALE[0][1];
+  if (r >= SCALE[SCALE.length - 1][0]) return SCALE[SCALE.length - 1][1];
+  for (let i = 0; i < SCALE.length - 1; i++) {
+    const [v0, c0] = SCALE[i], [v1, c1] = SCALE[i + 1];
+    if (r >= v0 && r <= v1) {
+      const t = (r - v0) / (v1 - v0), a = hex2rgb(c0), b = hex2rgb(c1);
+      return rgb2hex([0, 1, 2].map(k => a[k] + (b[k] - a[k]) * t));
+    }
+  }
+  return SCALE[0][1];
+}
+
+function sparkline(series, year) {
+  if (!series || series.length < 2) return "";
+  const w = 256, h = 56, pad = 4;
+  const xs = series.map(d => d[0]), ys = series.map(d => d[1]);
+  const xMin = Math.min(...xs), xMax = Math.max(...xs);
+  const yMin = Math.min(...ys), yMax = Math.max(...ys);
+  const sx = x => pad + (x - xMin) / (xMax - xMin) * (w - 2 * pad);
+  const sy = y => h - pad - (y - yMin) / (yMax - yMin || 1) * (h - 2 * pad);
+  const pts = series.map(d => sx(d[0]).toFixed(1) + "," + sy(d[1]).toFixed(1));
+  const cur = series.find(d => d[0] === year);
+  const mark = cur ? `<circle cx="${sx(year).toFixed(1)}" cy="${sy(cur[1]).toFixed(1)}"
+    r="3.4" fill="#1f9d55"/>` : "";
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+    <polyline fill="none" stroke="#1f9d55" stroke-width="2"
+      stroke-linejoin="round" points="${pts.join(" ")}"/>${mark}
+    <text x="${pad}" y="${h - 1}" font-size="9" fill="#9aa0a6">${xMin}</text>
+    <text x="${w - pad}" y="${h - 1}" font-size="9" fill="#9aa0a6"
+      text-anchor="end">${xMax}</text></svg>`;
+}
+
+fetch("m4_data.json")
+  .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(data => {
+    const Y0 = data.meta.year_min, Y1 = data.meta.year_max;
+
+    document.getElementById("rings").innerHTML = Object.values(GROUP).map(g =>
+      `<div class="ring-row"><span class="ring" style="border:3px solid ${g.colour}"></span>${g.label}</div>`
+    ).join("");
+
+    if (!webglOK()) { goFallback(data); return; }
+
+    const map = new maplibregl.Map({
+      container: "map",
+      style: "https://tiles.openfreemap.org/styles/positron",
+      center: [-0.09, 51.48], zoom: 9.4,
+    });
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }),
+                   "bottom-right");
+
+    const markers = {};            // outcode -> element
+    const relOf = {};              // outcode -> {year: relative}
+    data.areas.forEach(a => { relOf[a.outcode] = Object.fromEntries(a.relative); });
+
+    map.on("load", () => {
+      data.areas.forEach(a => {
+        const el = document.createElement("div");
+        el.className = "mk " + a.group;
+        el.title = a.name;
+        el.addEventListener("click", () => showDetail(a));
+        markers[a.outcode] = el;
+        new maplibregl.Marker({ element: el }).setLngLat([a.lng, a.lat]).addTo(map);
+      });
+      buildTimeline(data.timeline, Y0, Y1);
+      setYear(2000);
+    });
+
+    let current = 2000, timer = null;
+    const slider = document.getElementById("slider");
+    const yearEl = document.getElementById("year");
+
+    function setYear(y) {
+      current = y;
+      slider.value = y;
+      yearEl.textContent = y;
+      data.areas.forEach(a => {
+        if (markers[a.outcode])
+          markers[a.outcode].style.background = relColour(relOf[a.outcode][y]);
+      });
+      updateTimeline(y, data.timeline);
+    }
+
+    slider.addEventListener("input", () => setYear(+slider.value));
+
+    document.getElementById("play").addEventListener("click", () => {
+      const btn = document.getElementById("play");
+      if (timer) {
+        clearInterval(timer); timer = null; btn.innerHTML = "&#9654;";
+        return;
+      }
+      btn.innerHTML = "&#10073;&#10073;";
+      if (current >= Y1) setYear(Y0);
+      timer = setInterval(() => {
+        if (current >= Y1) {
+          clearInterval(timer); timer = null; btn.innerHTML = "&#9654;";
+          return;
+        }
+        setYear(current + 1);
+      }, 360);
+    });
+
+    document.getElementById("detailClose").addEventListener("click", () =>
+      document.getElementById("detail").classList.remove("show"));
+
+    function showDetail(a) {
+      document.getElementById("detail").classList.add("show");
+      document.getElementById("dName").textContent = a.name;
+      const g = GROUP[a.group];
+      const grp = document.getElementById("dGroup");
+      grp.textContent = g.label;
+      grp.style.color = g.colour;
+      const rel = Object.fromEntries(a.relative)[current];
+      const idx = Object.fromEntries(a.index)[current];
+      const med = Object.fromEntries(a.median)[current];
+      document.getElementById("dRelKey").textContent =
+        "Relative to the pack, " + current;
+      document.getElementById("dRel").textContent = rel == null ? "—"
+        : (rel >= 1 ? rel.toFixed(2) + "× — ahead of the pack"
+                    : rel.toFixed(2) + "× — behind the pack");
+      document.getElementById("dPriceKey").textContent =
+        "Median price, " + current + " (index)";
+      document.getElementById("dPrice").textContent = med == null ? "—"
+        : fmtGBP(med) + "  ·  " + (idx ? idx.toFixed(0) : "—");
+      document.getElementById("dSpark").innerHTML = sparkline(a.index, current);
+    }
+  })
+  .catch(e => {
+    const err = document.getElementById("err");
+    err.style.display = "flex";
+    err.textContent = "Could not load m4_data.json (" + e.message
+      + "). Serve the web/ folder over HTTP: run  python3 -m http.server  inside it.";
+  });
+
+function buildTimeline(timeline, y0, y1) {
+  const tl = document.getElementById("timeline");
+  timeline.forEach(ev => {
+    const x = ((ev.year - y0) / (y1 - y0)) * 100;
+    const tick = document.createElement("div");
+    tick.className = "tick"; tick.dataset.year = ev.year;
+    tick.style.left = x + "%"; tick.title = ev.year + " — " + ev.label;
+    tl.appendChild(tick);
+    const yr = document.createElement("div");
+    yr.className = "tk-yr"; yr.style.left = x + "%"; yr.textContent = ev.year;
+    tl.appendChild(yr);
+  });
+}
+
+function updateTimeline(year, timeline) {
+  document.querySelectorAll("#timeline .tick").forEach(t =>
+    t.classList.toggle("lit", +t.dataset.year <= year));
+  const passed = timeline.filter(e => e.year <= year);
+  const el = document.getElementById("eventLabel");
+  if (passed.length) {
+    const last = passed[passed.length - 1];
+    el.innerHTML = `<b>${last.year}</b> &mdash; ${last.label}`;
+  } else {
+    el.innerHTML = "Before any of the infrastructure events.";
+  }
+}
+
+function goFallback(data) {
+  document.body.classList.add("fallback");
+  const rows = data.areas
+    .map(a => {
+      const r = Object.fromEntries(a.relative);
+      return { name: a.name, group: a.group, r2000: r[2000], r2014: r[2014],
+               r2024: r[2024] };
+    })
+    .sort((a, b) => (b.r2024 || 0) - (a.r2024 || 0))
+    .map(a => `<tr><td><b>${a.name}</b></td>
+      <td style="color:${GROUP[a.group].colour}">${GROUP[a.group].label}</td>
+      <td class="num">${(a.r2000 || 0).toFixed(2)}</td>
+      <td class="num">${(a.r2014 || 0).toFixed(2)}</td>
+      <td class="num">${(a.r2024 || 0).toFixed(2)}</td></tr>`).join("");
+  document.getElementById("fallback").innerHTML = `
+    <div class="fb-note">This browser has WebGL disabled, so the animated map
+      can't render. The table shows each area's position relative to the pack
+      at three points in time — open this page in a standard desktop browser
+      for the time machine.</div>
+    <table class="fb"><thead><tr><th>Area</th><th>Type</th>
+      <th>2000</th><th>2014</th><th>2024</th></tr></thead>
+      <tbody>${rows}</tbody></table>`;
+}
+</script>
+</body>
+</html>

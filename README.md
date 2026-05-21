@@ -16,7 +16,7 @@ Full design and milestone plan:
 
 ## Status
 
-Milestones 1–3 built.
+Milestones 1–4 built.
 
 - Assignment (Abbey Wood lag eyeball test): the transport premium is real and
   appeared as a step in 2014, about 8 years before the Elizabeth Line opened.
@@ -26,6 +26,8 @@ Milestones 1–3 built.
   but clean natural experiments are scarce. `src/build_m2.py`, `analysis/`.
 - Milestone 3 — M25-wide: a forward potential-uplift map over the whole M25,
   scored by announced infrastructure. `src/build_m3.py`, `web/m3.html`.
+- Milestone 4 — the time machine: an animated 2000–2024 scrubber showing areas
+  pull ahead as infrastructure events fire. `src/build_m4.py`, `web/m4.html`.
 - Next: deploy the maps to a public URL.
 
 ## Data setup
@@ -67,6 +69,7 @@ pip install -r requirements.txt
 venv/bin/python src/build_m1.py      # Epsom corridor  -> web/data.json
 venv/bin/python src/build_m2.py      # lag model       -> analysis/
 venv/bin/python src/build_m3.py      # M25-wide map    -> web/m3_data.json
+venv/bin/python src/build_m4.py      # time machine    -> web/m4_data.json
 cd web && python3 -m http.server     # then open http://localhost:8000
 ```
 
