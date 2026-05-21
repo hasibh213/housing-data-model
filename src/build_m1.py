@@ -39,19 +39,18 @@ existing-premium tax.
 """
 
 import json
-import math
 from datetime import datetime, timezone
 from pathlib import Path
 
-import duckdb
 import numpy as np
+
+import ppd
 
 # --- config ---------------------------------------------------------------
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "pp-complete.csv"
 OUT = ROOT / "web" / "data.json"
 
-CENTRE = (51.5074, -0.1278)        # Charing Cross — the conventional centre of London
 YEAR_MIN, YEAR_MAX = 2000, 2024
 PRE_PERIOD = (2000, 2012)          # before Crossrail 2 became a live scheme
 POST_PERIOD = (2022, 2024)         # recent, well after
@@ -91,62 +90,20 @@ CONTROL_POOL = [
     ("CR6", "Warlingham", 51.30939, -0.05295),
 ]
 
-PPD_NAMES = [
-    "transaction_id", "price", "date", "postcode", "property_type",
-    "old_new", "duration", "paon", "saon", "street", "locality",
-    "town", "district", "county", "ppd_category", "record_status",
-]
-
-
-def haversine_km(lat1, lng1, lat2, lng2):
-    """Great-circle distance in kilometres."""
-    r = 6371.0
-    p1, p2 = math.radians(lat1), math.radians(lat2)
-    dp = math.radians(lat2 - lat1)
-    dl = math.radians(lng2 - lng1)
-    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
-    return 2 * r * math.asin(math.sqrt(a))
-
-
 # --- query ----------------------------------------------------------------
 geo = {oc: (lat, lng, name) for oc, name, lat, lng in CORRIDOR + CONTROL_POOL}
 all_outcodes = list(geo)
-outcode_sql = ", ".join(f"'{o}'" for o in all_outcodes)
-names_sql = "[" + ", ".join(f"'{n}'" for n in PPD_NAMES) + "]"
-
-query = f"""
-SELECT
-    CAST(substr(date, 1, 4) AS INTEGER)   AS year,
-    split_part(postcode, ' ', 1)          AS outcode,
-    median(CAST(price AS BIGINT))         AS median_price
-FROM read_csv('{DATA}', header = false, all_varchar = true, names = {names_sql})
-WHERE split_part(postcode, ' ', 1) IN ({outcode_sql})
-  AND ppd_category = 'A'
-  AND old_new = 'N'
-  AND CAST(substr(date, 1, 4) AS INTEGER) BETWEEN {YEAR_MIN} AND {YEAR_MAX}
-GROUP BY 1, 2
-ORDER BY 1, 2
-"""
 
 print(f"Scanning {DATA.name} ({DATA.stat().st_size / 1e9:.1f} GB) with DuckDB ...")
-raw = duckdb.sql(query).df()
-price = raw.pivot(index="year", columns="outcode", values="median_price")
+price = ppd.outcode_medians(DATA, all_outcodes, YEAR_MIN, YEAR_MAX)
 
 # --- per-outcode characteristics -----------------------------------------
-dist = {oc: haversine_km(lat, lng, *CENTRE) for oc, (lat, lng, _) in geo.items()}
+dist = {oc: ppd.haversine_km(lat, lng, *ppd.CENTRE)
+        for oc, (lat, lng, _) in geo.items()}
 pre_price = {oc: float(price[oc].loc[MATCH_PRICE_YEARS[0]:MATCH_PRICE_YEARS[1]].mean())
              for oc in all_outcodes}
 
 pool = [oc for oc, *_ in CONTROL_POOL]
-d_vals = np.array([dist[oc] for oc in pool])
-p_vals = np.array([pre_price[oc] for oc in pool])
-d_mean, d_std = d_vals.mean(), d_vals.std()
-p_mean, p_std = p_vals.mean(), p_vals.std()
-
-
-def z(oc):
-    """Standardised (distance-to-centre, pre-2008 price) for matching."""
-    return (dist[oc] - d_mean) / d_std, (pre_price[oc] - p_mean) / p_std
 
 
 def history(oc):
@@ -168,9 +125,7 @@ corridor_records = []
 print(f"\n{'outcode':<6} {'area':<26} {'km':>5} {'matched controls':<22} "
       f"{'slope':>8} {'std':>6} {'trends':<9} {'rel.prem':>9}  play")
 for outcode, name, lat, lng in CORRIDOR:
-    zd, zp = z(outcode)
-    scored = sorted(pool, key=lambda c: math.hypot(z(c)[0] - zd, z(c)[1] - zp))
-    matched = scored[:MATCH_K]
+    matched = ppd.match_controls(outcode, pool, dist, pre_price, MATCH_K)
 
     control_mean = price[matched].mean(axis=1)
     ratio = price[outcode] / control_mean

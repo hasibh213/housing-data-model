@@ -1,3 +1,30 @@
+# housing-data-model — Python dependencies.
+#
+# Setup:
+#   python3 -m venv venv
+#   venv/bin/pip install -r requirements.txt
+#
+# The dataset (data/pp-complete.csv, ~5.4 GB) is fetched separately — see
+# README.md. It is gitignored.
+
+# --- core: the data pipeline, every milestone (v1 and v2) ---
 pandas
-matplotlib
+numpy
 duckdb
+matplotlib
+
+# --- v1: the M3 H3 hexagon grid ---
+h3
+
+# --- V2-0: the test harness ---
+pytest
+
+# --- V2-2: the spatially-aware valuation model ---
+scikit-learn      # gradient boosting — the primary transaction-level model
+pysal             # spreg spatial regression — the secondary model on aggregates
+verde             # spatial cross-validation (geographic block holdout)
+
+# --- V2-4: journey-time isochrones ---
+# Uncomment when starting V2-4. r5py also needs a Java Development Kit
+# installed separately (it runs the R5 routing engine on the JVM).
+# r5py

@@ -14,6 +14,8 @@ Run after the build_m*.py pipelines:
 
 from pathlib import Path
 
+import validate
+
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = [
     ("index.html", "data.json"),
@@ -22,6 +24,10 @@ PAGES = [
 ]
 OPEN = '<script type="application/json" id="appdata">'
 CLOSE = "</script>"
+
+# V2-0 invariant gate: a corrupt data artifact fails the build here, before
+# it can be inlined into a page and deployed.
+validate.main()
 
 for html_name, json_name in PAGES:
     html_path = ROOT / "web" / html_name
