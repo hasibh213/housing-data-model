@@ -28,7 +28,7 @@ Milestones 1–4 built.
   scored by announced infrastructure. `src/build_m3.py`, `web/m3.html`.
 - Milestone 4 — the time machine: an animated 2000–2024 scrubber showing areas
   pull ahead as infrastructure events fire. `src/build_m4.py`, `web/m4.html`.
-- Next: deploy the maps to a public URL.
+- Next: deploy the maps to a public URL — see [DEPLOY.md](DEPLOY.md).
 
 ## Data setup
 
