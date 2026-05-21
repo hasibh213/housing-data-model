@@ -3492,7 +3492,16 @@ function initMap(data) {
 
     const b = new maplibregl.LngLatBounds();
     data.corridor.concat(data.controls).forEach(o => b.extend([o.lng, o.lat]));
-    map.fitBounds(b, { padding: { top: 70, bottom: 70, left: 380, right: 360 } });
+    // Padding clears the floating panels. On wide screens the header sits at
+    // the left and the detail panel at the right. On narrow screens both stack
+    // on top, so the map content is pushed below the header panel instead —
+    // otherwise the desktop side-padding (740px) exceeds the viewport width and
+    // corridor markers end up hidden behind the panel.
+    const wide = window.innerWidth >= 800;
+    const panelH = document.getElementById("panel").offsetHeight;
+    map.fitBounds(b, { padding: wide
+      ? { top: 70, bottom: 70, left: 380, right: 360 }
+      : { top: panelH + 24, bottom: 30, left: 24, right: 24 } });
   });
 
   document.getElementById("detailClose").addEventListener("click", () => {
