@@ -1,0 +1,14 @@
+# Data — HM Land Registry Price Paid Data is 5+ GB and re-downloadable. Never commit.
+data/
+
+# Python
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# macOS
+.DS_Store
