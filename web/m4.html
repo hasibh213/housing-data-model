@@ -336,15 +336,24 @@ Promise.resolve()
 
 function buildTimeline(timeline, y0, y1) {
   const tl = document.getElementById("timeline");
+  let lastLabelX = -99;
   timeline.forEach(ev => {
     const x = ((ev.year - y0) / (y1 - y0)) * 100;
     const tick = document.createElement("div");
     tick.className = "tick"; tick.dataset.year = ev.year;
     tick.style.left = x + "%"; tick.title = ev.year + " — " + ev.label;
     tl.appendChild(tick);
-    const yr = document.createElement("div");
-    yr.className = "tk-yr"; yr.style.left = x + "%"; yr.textContent = ev.year;
-    tl.appendChild(yr);
+    // Skip a year label that would collide with the previous one (events in
+    // adjacent years, e.g. 2021 and 2022). The tick and its tooltip still show.
+    if (x - lastLabelX > 7) {
+      const yr = document.createElement("div");
+      yr.className = "tk-yr"; yr.style.left = x + "%"; yr.textContent = ev.year;
+      // Keep the first and last labels inside the track instead of clipping.
+      if (x > 96) yr.style.transform = "translateX(-100%)";
+      else if (x < 4) yr.style.transform = "translateX(0)";
+      tl.appendChild(yr);
+      lastLabelX = x;
+    }
   });
 }
 
