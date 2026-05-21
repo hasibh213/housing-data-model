@@ -66,11 +66,13 @@ pip install -r requirements.txt
 ## Running the pipelines
 
 ```sh
-venv/bin/python src/build_m1.py      # Epsom corridor  -> web/data.json
-venv/bin/python src/build_m2.py      # lag model       -> analysis/
-venv/bin/python src/build_m3.py      # M25-wide map    -> web/m3_data.json
-venv/bin/python src/build_m4.py      # time machine    -> web/m4_data.json
-cd web && python3 -m http.server     # then open http://localhost:8000
+venv/bin/python src/build_m1.py      # Epsom corridor
+venv/bin/python src/build_m2.py      # lag model (also writes analysis/)
+venv/bin/python src/build_m3.py      # M25-wide map
+venv/bin/python src/build_m4.py      # time machine
+venv/bin/python src/bundle.py        # inline the data into the web/ pages
 ```
 
-The maps need WebGL. Without it each page degrades to a clean data table.
+The `web/` pages are self-contained — open `web/index.html`, `web/m3.html` or
+`web/m4.html` straight from disk, no server needed. The maps need WebGL; without
+it each page degrades to a clean data table.

@@ -1,7 +1,8 @@
 # Deploying
 
-The `web/` folder is a self-contained static site — four HTML pages and their
-`*.json` data files, no build step. Any static host works.
+The `web/` folder is a self-contained static site — three HTML pages with their
+data inlined, no build step. Any static host works, and the pages also open
+straight from disk.
 
 ## Vercel
 
@@ -35,5 +36,6 @@ data table automatically.
 
 ## Refreshing the data
 
-The `*.json` files in `web/` are generated. To rebuild from the latest HM Land
-Registry Price Paid Data, re-run the pipelines (see the README) and redeploy.
+The data is inlined into the pages by `src/bundle.py`. To rebuild from the
+latest HM Land Registry Price Paid Data, re-run the `src/build_m*.py` pipelines
+then `src/bundle.py` (see the README), and redeploy.

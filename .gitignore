@@ -13,3 +13,8 @@ __pycache__/
 # macOS
 .DS_Store
 .gstack/
+
+# Generated map data — inlined into the web/ pages by src/bundle.py
+web/data.json
+web/m3_data.json
+web/m4_data.json
