@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M25 — Potential Uplift from Announced Transport Infrastructure</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css">
+<style>
+  :root {
+    --uc: #1f9d55; --funded: #2aa7a0; --safe: #e8973a; --shelved: #8a9099;
+    --ink: #1a1d21; --muted: #5f6571; --line: #e3e6ea;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink); -webkit-font-smoothing: antialiased;
+  }
+  #map { position: absolute; inset: 0; }
+
+  #panel {
+    position: absolute; top: 16px; left: 16px; z-index: 2;
+    width: 348px; max-width: calc(100vw - 32px);
+    background: #fff; border-radius: 12px;
+    box-shadow: 0 6px 28px rgba(0,0,0,.16); padding: 18px 18px 14px;
+  }
+  #panel h1 { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+  #panel .sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  #panel .sub a { color: var(--funded); }
+  #finding {
+    margin-top: 12px; padding: 11px 12px; background: #f4f6f8;
+    border: 1px solid var(--line); border-radius: 8px;
+    font-size: 12.5px; line-height: 1.55;
+  }
+  .legend { margin-top: 13px; }
+  .legend .lt { font-size: 11px; color: var(--muted); text-transform: uppercase;
+                letter-spacing: .04em; margin-bottom: 6px; }
+  .ramp { height: 12px; border-radius: 3px;
+          background: linear-gradient(90deg,#eef0f2,#fff0b8,#fdbb6e,#f17a3a,#c1121f); }
+  .ramp-lbl { display: flex; justify-content: space-between;
+              font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+  .legend-row { display: flex; align-items: center; gap: 8px; font-size: 12px;
+                margin-top: 6px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; flex: none;
+         border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.2); }
+  #panel .foot { margin-top: 12px; font-size: 11px; color: var(--muted);
+                 border-top: 1px solid var(--line); padding-top: 9px; line-height: 1.5; }
+
+  .mk {
+    cursor: pointer; transform: translate(-50%, -50%);
+    border: 2px solid #fff; box-shadow: 0 1px 5px rgba(0,0,0,.35);
+  }
+  .mk.station { width: 15px; height: 15px; border-radius: 50%; }
+  .mk.upgrade { width: 13px; height: 13px; border-radius: 3px; }
+  .mk.uc { background: var(--uc); }
+  .mk.funded { background: var(--funded); }
+  .mk.safeguarded { background: var(--safe); }
+  .mk.shelved { background: var(--shelved); }
+
+  #detail {
+    position: absolute; top: 16px; right: 16px; z-index: 3;
+    width: 312px; max-width: calc(100vw - 32px);
+    background: #fff; border-radius: 12px;
+    box-shadow: 0 6px 28px rgba(0,0,0,.18); padding: 18px; display: none;
+  }
+  #detail.show { display: block; }
+  #detail .close { position: absolute; top: 11px; right: 14px; cursor: pointer;
+    font-size: 19px; color: var(--muted); border: 0; background: 0; line-height: 1; }
+  #detail h2 { font-size: 17px; font-weight: 700; }
+  #detail .sub2 { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .badge { display: inline-block; margin-top: 9px; padding: 3px 9px;
+    border-radius: 999px; font-size: 11px; font-weight: 700; color: #fff;
+    text-transform: uppercase; letter-spacing: .03em; }
+  .badge.uc { background: var(--uc); } .badge.funded { background: var(--funded); }
+  .badge.safeguarded { background: var(--safe); }
+  .badge.shelved { background: var(--shelved); }
+  .metric { margin-top: 13px; }
+  .metric .k { font-size: 11.5px; color: var(--muted); }
+  .metric .v { font-size: 15px; font-weight: 600; margin-top: 1px; }
+  .metric .v.big { font-size: 23px; font-weight: 700; }
+  .note { font-size: 12px; color: var(--muted); line-height: 1.5; margin-top: 3px; }
+
+  #fallback { display: none; }
+  body.fallback { height: auto; min-height: 100%; overflow-y: auto; background: #eef0f2; }
+  body.fallback #map, body.fallback #detail { display: none; }
+  body.fallback #panel { position: static; margin: 22px auto 0; }
+  body.fallback #fallback { display: block; max-width: 720px;
+    margin: 14px auto 44px; padding: 0 16px; }
+  .fb-note { background: #fff7ec; border: 1px solid #f0d9b5; border-radius: 8px;
+    padding: 11px 13px; font-size: 12.5px; color: #7a5b1e; line-height: 1.5; }
+  table.fb { width: 100%; border-collapse: collapse; margin-top: 14px;
+    background: #fff; border-radius: 10px; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,.07); font-size: 12.5px; }
+  table.fb th, table.fb td { padding: 9px 11px; text-align: left;
+    border-bottom: 1px solid var(--line); }
+  table.fb th { background: #f6f7f9; font-size: 10.5px; text-transform: uppercase;
+    letter-spacing: .03em; color: var(--muted); }
+  table.fb td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.fb tr:last-child td { border-bottom: 0; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 700; color: #fff; }
+
+  #err { position: absolute; inset: 0; z-index: 5; display: none;
+    align-items: center; justify-content: center; background: #fff;
+    font-size: 14px; color: #b3261e; padding: 24px; text-align: center; }
+  @media (max-width: 640px) {
+    #detail { top: auto; bottom: 12px; right: 12px; left: 12px; width: auto; }
+  }
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div id="panel">
+  <h1>M25 Infrastructure Uplift</h1>
+  <div class="sub">Potential price uplift from announced transport projects
+    &middot; <a href="index.html">Epsom corridor detail &rarr;</a></div>
+  <div id="finding">Loading&hellip;</div>
+  <div class="legend">
+    <div class="lt">Potential uplift if built</div>
+    <div class="ramp"></div>
+    <div class="ramp-lbl"><span>none</span><span>+11%</span></div>
+    <div id="statusLegend"></div>
+  </div>
+  <div class="foot" id="foot"></div>
+</div>
+
+<div id="detail">
+  <button class="close" id="detailClose" aria-label="Close">&times;</button>
+  <h2 id="dTitle"></h2>
+  <div class="sub2" id="dSub"></div>
+  <span class="badge" id="dBadge"></span>
+  <div class="metric">
+    <div class="k">Potential uplift if built</div>
+    <div class="v big" id="dPotential"></div>
+    <div class="note" id="dPotentialNote"></div>
+  </div>
+  <div class="metric">
+    <div class="k">Credibility-weighted (expected) uplift</div>
+    <div class="v" id="dExpected"></div>
+    <div class="note" id="dExpectedNote"></div>
+  </div>
+</div>
+
+<div id="fallback"></div>
+<div id="err"></div>
+
+<script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
+<script>
+const pct = x => "+" + (x * 100).toFixed(1) + "%";
+const STATUS = {
+  "under construction": { cls: "uc", colour: "#1f9d55", label: "Under construction" },
+  "funded":             { cls: "funded", colour: "#2aa7a0", label: "Funded" },
+  "safeguarded":        { cls: "safeguarded", colour: "#e8973a", label: "Safeguarded" },
+  "shelved":            { cls: "shelved", colour: "#8a9099", label: "Shelved" },
+};
+
+function webglOK() {
+  try {
+    const c = document.createElement("canvas");
+    return !!(window.WebGLRenderingContext &&
+              (c.getContext("webgl2") || c.getContext("webgl")));
+  } catch (e) { return false; }
+}
+
+function renderHeader(data) {
+  document.getElementById("finding").innerHTML =
+    "Four announced projects, four different odds. The price upside is the same "
+    + "kind of thing each time &mdash; what differs is whether it happens. "
+    + "<b>DLR Thamesmead</b> was funded in 2025; <b>Crossrail&nbsp;2</b> sits "
+    + "shelved. The gap between upside and credibility is the long-term play.";
+  document.getElementById("statusLegend").innerHTML =
+    Object.values(STATUS).map(s =>
+      `<div class="legend-row"><span class="dot" style="background:${s.colour}"></span>${s.label}</div>`
+    ).join("");
+  document.getElementById("foot").innerHTML =
+    "Forward geometric model on " + data.hexes.length.toLocaleString()
+    + " H3 hexes. Circles are new stations, squares are service upgrades. "
+    + "Potential uplift is modelled, not measured.";
+}
+
+function showHexDetail(p) {
+  document.getElementById("detail").classList.add("show");
+  document.getElementById("dTitle").textContent = "Selected area";
+  if (!p.driver || p.uplift === 0) {
+    document.getElementById("dSub").textContent =
+      "No announced transport project within range.";
+    document.getElementById("dBadge").style.display = "none";
+    document.getElementById("dPotential").textContent = "+0%";
+    document.getElementById("dPotentialNote").textContent =
+      "Nothing announced nearby — no modelled infrastructure upside.";
+    document.getElementById("dExpected").textContent = "+0%";
+    document.getElementById("dExpectedNote").textContent = "";
+    return;
+  }
+  const s = STATUS[p.status];
+  document.getElementById("dSub").textContent = "Driven by " + p.driver;
+  const badge = document.getElementById("dBadge");
+  badge.style.display = "inline-block";
+  badge.textContent = s.label;
+  badge.className = "badge " + s.cls;
+  document.getElementById("dPotential").textContent = pct(p.uplift);
+  document.getElementById("dPotentialNote").textContent =
+    "What this area would gain if the project is built. Modelled from the "
+    + "Nationwide and Abbey Wood premiums — not a measurement.";
+  document.getElementById("dExpected").textContent = pct(p.expected);
+  document.getElementById("dExpectedNote").textContent =
+    "Potential × " + Math.round(p.credibility * 100) + "% credibility ("
+    + s.label.toLowerCase() + ").";
+}
+
+function showNodeDetail(n) {
+  document.getElementById("detail").classList.add("show");
+  document.getElementById("dTitle").textContent = n.name;
+  document.getElementById("dSub").textContent = n.project
+    + (n.approximate ? " · approximate location" : "");
+  const s = STATUS[n.status];
+  const badge = document.getElementById("dBadge");
+  badge.style.display = "inline-block";
+  badge.textContent = s.label;
+  badge.className = "badge " + s.cls;
+  document.getElementById("dPotential").textContent =
+    n.type === "new-station" ? "New station" : "Service upgrade";
+  document.getElementById("dPotentialNote").textContent =
+    n.type === "new-station"
+      ? "A station where there is none today — distance-decay premium applies."
+      : "An existing station gaining faster, more frequent service.";
+  document.getElementById("dExpected").textContent =
+    Math.round(n.credibility * 100) + "% credibility";
+  document.getElementById("dExpectedNote").textContent =
+    "Based on project status: " + s.label.toLowerCase() + ".";
+}
+
+function initMap(data) {
+  const map = new maplibregl.Map({
+    container: "map",
+    style: "https://tiles.openfreemap.org/styles/positron",
+    center: [-0.12, 51.48], zoom: 9,
+  });
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+
+  map.on("load", () => {
+    map.addSource("hexes", {
+      type: "geojson",
+      data: {
+        type: "FeatureCollection",
+        features: data.hexes.map(h => ({
+          type: "Feature",
+          properties: {
+            uplift: h.potential_uplift, driver: h.driver,
+            status: h.driver_status, credibility: h.credibility,
+            expected: h.expected_uplift,
+          },
+          geometry: { type: "Polygon", coordinates: [h.boundary] },
+        })),
+      },
+    });
+    map.addLayer({
+      id: "hex-fill", type: "fill", source: "hexes",
+      paint: {
+        "fill-color": ["case", ["==", ["get", "uplift"], 0], "#dfe3e8",
+          ["interpolate", ["linear"], ["get", "uplift"],
+            0.01, "#fff0b8", 0.04, "#fdbb6e", 0.07, "#f17a3a", 0.11, "#c1121f"]],
+        "fill-opacity": ["case", ["==", ["get", "uplift"], 0], 0.10, 0.74],
+      },
+    });
+    map.addLayer({
+      id: "hex-line", type: "line", source: "hexes",
+      paint: { "line-color": "#9aa3ad", "line-width": 0.4, "line-opacity": 0.18 },
+    });
+
+    // project route lines
+    const byProject = {};
+    data.infrastructure.forEach(n => (byProject[n.project] ||= []).push(n));
+    Object.values(byProject).forEach(nodes => {
+      if (nodes.length < 2) return;
+      map.addSource("route-" + nodes[0].project, {
+        type: "geojson",
+        data: { type: "Feature", geometry: {
+          type: "LineString", coordinates: nodes.map(n => [n.lng, n.lat]) } },
+      });
+      map.addLayer({
+        id: "route-" + nodes[0].project, type: "line",
+        source: "route-" + nodes[0].project,
+        paint: {
+          "line-color": STATUS[nodes[0].status].colour,
+          "line-width": 2, "line-dasharray": [2, 1.5], "line-opacity": 0.65,
+        },
+      });
+    });
+
+    // infrastructure markers
+    data.infrastructure.forEach(n => {
+      const el = document.createElement("div");
+      const shape = n.type === "new-station" ? "station" : "upgrade";
+      el.className = "mk " + shape + " " + STATUS[n.status].cls;
+      el.title = n.name + " — " + n.project;
+      el.addEventListener("click", e => { e.stopPropagation(); showNodeDetail(n); });
+      new maplibregl.Marker({ element: el }).setLngLat([n.lng, n.lat]).addTo(map);
+    });
+
+    map.on("click", "hex-fill", e => showHexDetail(e.features[0].properties));
+    map.on("mouseenter", "hex-fill", () => map.getCanvas().style.cursor = "pointer");
+    map.on("mouseleave", "hex-fill", () => map.getCanvas().style.cursor = "");
+  });
+
+  document.getElementById("detailClose").addEventListener("click", () =>
+    document.getElementById("detail").classList.remove("show"));
+}
+
+function goFallback(data, message) {
+  document.body.classList.add("fallback");
+  const proj = {};
+  data.hexes.forEach(h => {
+    if (h.potential_uplift > 0) {
+      const k = h.driver;
+      proj[k] ||= { hexes: 0, max: 0, status: h.driver_status,
+                    cred: h.credibility };
+      proj[k].hexes++;
+      proj[k].max = Math.max(proj[k].max, h.potential_uplift);
+    }
+  });
+  const rows = Object.entries(proj)
+    .sort((a, b) => b[1].max - a[1].max)
+    .map(([name, p]) => {
+      const s = STATUS[p.status];
+      return `<tr><td><b>${name}</b></td>
+        <td><span class="pill" style="background:${s.colour}">${s.label}</span></td>
+        <td class="num">${p.hexes}</td>
+        <td class="num">${pct(p.max)}</td>
+        <td class="num">${Math.round(p.cred * 100)}%</td></tr>`;
+    }).join("");
+  document.getElementById("fallback").innerHTML = `
+    <div class="fb-note">${message}</div>
+    <table class="fb">
+      <thead><tr><th>Project</th><th>Status</th><th>Hexes</th>
+        <th>Max uplift</th><th>Credibility</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+}
+
+fetch("m3_data.json")
+  .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(data => {
+    renderHeader(data);
+    if (webglOK()) {
+      try { initMap(data); }
+      catch (e) { goFallback(data, "The map failed to start (" + e.message
+        + "). Project summary below."); }
+    } else {
+      goFallback(data, "This browser has WebGL disabled, so the hex map can't "
+        + "render. The announced projects are summarised below — open this page "
+        + "in a standard desktop browser for the map.");
+    }
+  })
+  .catch(e => {
+    const err = document.getElementById("err");
+    err.style.display = "flex";
+    err.textContent = "Could not load m3_data.json (" + e.message
+      + "). Serve the web/ folder over HTTP: run  python3 -m http.server  inside it.";
+  });
+</script>
+</body>
+</html>
