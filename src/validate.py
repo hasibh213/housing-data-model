@@ -298,6 +298,54 @@ def _validate_m25_epc_parquet():
               f"{M25_EPC_NULL_RATIO_THRESHOLD*100:.0f}% threshold")
 
 
+def _validate_m25_transactions_epc_parquet():
+    """data/m25_transactions_epc.parquet — V2-1 finale (optional until built).
+
+    The V2-2-ready working set: one row per M25 PPD transaction, joined to its
+    EPC features where they exist. Invariants pinned: row count matches the
+    PPD m25 row count (the join must be 1:1 against PPD, with LEFT JOIN
+    semantics for unmatched), has_epc <=> price_per_sqm coherence, and the
+    M25-wide post-2008 match rate stays above the 60 % downgrade floor (the
+    check_epc_join.py gate's invariant lifted to the build artifact).
+    """
+    parquet = DATA / "m25_transactions_epc.parquet"
+    if not parquet.exists():
+        print("note: data/m25_transactions_epc.parquet not built yet — "
+              "run src/build_m25_transactions_epc.py")
+        return
+    rows = duckdb.sql(f"SELECT count(*) FROM '{parquet}'").fetchone()[0]
+    check(rows > 0, "m25_transactions_epc.parquet: 0 rows")
+    if rows == 0:
+        return
+    # 1:1 with PPD m25 (left-join semantics — unmatched rows still present)
+    m25 = DATA / "m25.parquet"
+    if m25.exists():
+        ppd_n = duckdb.sql(
+            f"SELECT count(*) FROM '{m25}' WHERE postcode IS NOT NULL "
+            f"AND postcode <> ''"
+        ).fetchone()[0]
+        check(rows == ppd_n,
+              f"m25_transactions_epc.parquet: row count {rows:,} != "
+              f"m25.parquet PPD count {ppd_n:,} (LEFT JOIN must be 1:1)")
+    # has_epc <=> price_per_sqm coherence: every matched row has £/m², every
+    # unmatched row does not.
+    mismatch = duckdb.sql(
+        f"SELECT count(*) FROM '{parquet}' "
+        f"WHERE has_epc != (price_per_sqm IS NOT NULL)"
+    ).fetchone()[0]
+    check(mismatch == 0,
+          f"m25_transactions_epc.parquet: {mismatch:,} rows have "
+          f"has_epc / price_per_sqm out of sync")
+    # M25-wide post-2008 match rate above the 60 % design-doc floor.
+    rate = duckdb.sql(
+        f"SELECT avg(CAST(has_epc AS DOUBLE)) FROM '{parquet}' "
+        f"WHERE year >= 2008"
+    ).fetchone()[0]
+    check(rate >= 0.60,
+          f"m25_transactions_epc.parquet: post-2008 match rate "
+          f"{rate:.1%} below 60 % downgrade floor")
+
+
 def main():
     """Run every invariant. Exit non-zero (fail the build) if any fails."""
     global _passed
@@ -312,6 +360,7 @@ def main():
         ("m4_data.json", _validate_m4_data_json),
         ("m25.parquet", _validate_m25_parquet),
         ("m25_epc.parquet", _validate_m25_epc_parquet),
+        ("m25_transactions_epc.parquet", _validate_m25_transactions_epc_parquet),
         ("events.json", _validate_events),
     ]:
         try:
