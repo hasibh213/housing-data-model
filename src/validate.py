@@ -56,6 +56,12 @@ _UNSAFE_SCRIPT_END = re.compile(r"</script", re.IGNORECASE)
 # the gate would catch it before downstream pipelines train on bad data.
 M25_NULL_RATIO_THRESHOLD = 0.01
 
+# Acceptable NULL-rate in m25_epc.parquet's total_floor_area / inspection_date.
+# Today's pipeline yields 0 NULLs; same role as M25_NULL_RATIO_THRESHOLD — a
+# silent schema drift in the EPC bulk would inflate this and the gate catches
+# it before the £/m² derivation runs on bad data.
+M25_EPC_NULL_RATIO_THRESHOLD = 0.01
+
 # V2-1: events.json schema constants. The curated panel must have ≥8 events
 # (design doc §V2-1) with valid kinds, triggers, and UK outcodes.
 EVENTS_MIN_COUNT = 8
@@ -252,6 +258,46 @@ def _validate_m25_parquet():
               f"{M25_NULL_RATIO_THRESHOLD*100:.0f}% threshold")
 
 
+def _validate_m25_epc_parquet():
+    """data/m25_epc.parquet — the V2-1 EPC working set (optional until built)."""
+    parquet = DATA / "m25_epc.parquet"
+    if not parquet.exists():
+        print("note: data/m25_epc.parquet not built yet — "
+              "run src/build_epc_parquet.py")
+        return
+    rows = duckdb.sql(f"SELECT count(*) FROM '{parquet}'").fetchone()[0]
+    check(rows > 0, "m25_epc.parquet: 0 rows")
+    if rows > 0:
+        # Required schema columns the V2-1 join consumes — fail fast if the
+        # build's narrowing list drifts.
+        required = {"certificate_number", "address1", "postcode", "outcode",
+                    "total_floor_area", "current_energy_rating",
+                    "current_energy_efficiency", "inspection_date"}
+        present = {c[0] for c in duckdb.sql(
+            f"DESCRIBE SELECT * FROM '{parquet}'").fetchall()}
+        missing = required - present
+        check(not missing,
+              f"m25_epc.parquet: missing required columns {sorted(missing)}")
+        # NULL invariants for the two cast columns that drive £/m² and panel
+        # timing. Today's pipeline yields 0 NULLs.
+        nulls_fa = duckdb.sql(
+            f"SELECT count(*) FROM '{parquet}' WHERE total_floor_area IS NULL"
+        ).fetchone()[0]
+        ratio_fa = nulls_fa / rows
+        check(ratio_fa < M25_EPC_NULL_RATIO_THRESHOLD,
+              f"m25_epc.parquet: {nulls_fa:,} / {rows:,} rows have NULL "
+              f"total_floor_area ({ratio_fa*100:.3f}%) — over the "
+              f"{M25_EPC_NULL_RATIO_THRESHOLD*100:.0f}% threshold")
+        nulls_d = duckdb.sql(
+            f"SELECT count(*) FROM '{parquet}' WHERE inspection_date IS NULL"
+        ).fetchone()[0]
+        ratio_d = nulls_d / rows
+        check(ratio_d < M25_EPC_NULL_RATIO_THRESHOLD,
+              f"m25_epc.parquet: {nulls_d:,} / {rows:,} rows have NULL "
+              f"inspection_date ({ratio_d*100:.3f}%) — over the "
+              f"{M25_EPC_NULL_RATIO_THRESHOLD*100:.0f}% threshold")
+
+
 def main():
     """Run every invariant. Exit non-zero (fail the build) if any fails."""
     global _passed
@@ -265,6 +311,7 @@ def main():
         ("m3_data.json", _validate_m3_data_json),
         ("m4_data.json", _validate_m4_data_json),
         ("m25.parquet", _validate_m25_parquet),
+        ("m25_epc.parquet", _validate_m25_epc_parquet),
         ("events.json", _validate_events),
     ]:
         try:

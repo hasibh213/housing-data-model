@@ -1,16 +1,27 @@
 #!/usr/bin/env python3
 """
-check_epc_join.py — Assignment Part 1: EPC ↔ PPD address-join hit-rate test.
+check_epc_join.py — V2-1 EPC join: M25-wide match-rate gate.
 
-Tests plan-eng-review decision 6B (bulk EPC ZIP). The address-only join must
-hit ≥70 % of PPD post-2008 transactions for KT3 to validate that the bulk
-approach scales; below 70 % we need fuzzy matching before the V2-3 model.
+The pre-V2-1 design-doc gate (Open Questions): if the EPC ↔ PPD address join
+matches <60 % of post-EPC-era PPD transactions across the M25, the £/m²
+foundation is not reliable on its own and the model downgrades to a £-space
++ sparse-£/m² hybrid. This script answers that question.
 
-Run:
-    venv/bin/python src/check_epc_join.py
+    data/m25.parquet      (PPD,  ~4.7M rows)
+                                |
+                                |  join on  postcode  +  ppd.normalise_address
+                                v
+    data/m25_epc.parquet  (EPC,  ~4.0M rows)
 
-The script is parameterisable via the constants below — flip TEST_OUTCODE to
-re-run for a different area without touching the join logic.
+Earlier (commit b191187) we tested KT3 alone at 77.9 % using the raw EPC CSVs.
+This script uses the m25_epc.parquet built by build_epc_parquet.py and walks
+every M25 outcode, producing:
+
+- a per-outcode breakdown (sorted by transaction count)
+- a transaction-weighted M25-wide overall match rate
+- pass/fail counts against the 60 % floor and the 70 % target
+
+Run after build_parquet.py and build_epc_parquet.py.
 """
 import re
 from pathlib import Path
@@ -21,103 +32,125 @@ import ppd
 
 ROOT = Path(__file__).resolve().parent.parent
 M25_PARQUET = ROOT / "data" / "m25.parquet"
-EPC_GLOB = str(ROOT / "data" / "domestic-csv" / "certificates-*.csv")
+M25_EPC_PARQUET = ROOT / "data" / "m25_epc.parquet"
 
-TEST_OUTCODE = "KT3"
-TEST_YEAR_MIN = 2008  # EPCs only mandatory from Oct 2008.
-HIT_RATE_THRESHOLD = 0.70
+YEAR_MIN = 2008             # EPCs mandatory from Oct 2008.
+HIT_RATE_FLOOR = 0.60       # Design doc downgrade trigger.
+HIT_RATE_TARGET = 0.70      # Design doc happy-path threshold.
 
 
-def normalise_text(s: str) -> str:
-    """Lowercase, fold flat synonyms, strip punctuation, collapse whitespace.
-
-    Mirrors ppd.normalise_address's cleaning pipeline so a string built from
-    EPC's free-text address1/2/3 lines lands on the same key as a PPD row
-    built from structured paon/saon/street.
-    """
+def normalise_text(s):
+    """Mirror ppd.normalise_address's pipeline for free-text EPC addresses."""
     if not s:
         return ""
     s = s.lower()
-    # Fold "apartment"/"apt"/"unit" -> "flat" so PPD's saon synonyms align
-    # with EPC's free-text variants. Match ppd.normalise_address.
     s = re.sub(r"\b(apartment|apt|unit)\b", "flat", s)
-    # Strip everything except word chars (\w is Unicode-aware in Python).
     s = re.sub(r"[^\w]+", " ", s, flags=re.UNICODE)
     s = re.sub(r"\s+", " ", s).strip()
     return s
 
 
 def main():
-    # ----- PPD side: KT3 post-2008 transactions -----
+    duckdb.sql("PRAGMA disable_progress_bar")
+
+    # ----- PPD side: every M25 transaction post-2008 -----
+    print("Loading PPD (M25 parquet, post-2008) ...")
     ppd_rows = duckdb.sql(f"""
-        SELECT transaction_id, paon, saon, street, postcode, year, price,
-               property_type, old_new
+        SELECT transaction_id, paon, saon, street, postcode, outcode, year
         FROM '{M25_PARQUET}'
-        WHERE outcode = '{TEST_OUTCODE}' AND year >= {TEST_YEAR_MIN}
+        WHERE year >= {YEAR_MIN}
           AND postcode IS NOT NULL AND postcode <> ''
     """).df()
-    print(f"PPD {TEST_OUTCODE} post-{TEST_YEAR_MIN}: {len(ppd_rows):,} transactions")
-
     ppd_rows["addr_key"] = [
         ppd.normalise_address(paon=r.paon, saon=r.saon, street=r.street)
         for r in ppd_rows.itertuples()
     ]
     ppd_rows["join_key"] = ppd_rows["postcode"] + "|" + ppd_rows["addr_key"]
+    print(f"  PPD post-{YEAR_MIN} transactions: {len(ppd_rows):,}")
 
-    # ----- EPC side: all years, KT3 postcodes -----
-    # union_by_name handles schema drift across the 15 yearly files;
-    # all_varchar keeps a bad UPRN or rating from aborting the scan.
+    # ----- EPC side: every M25 certificate -----
+    print("Loading EPC (M25 parquet) ...")
     epc = duckdb.sql(f"""
         SELECT certificate_number, address1, address2, address3,
-               postcode, uprn, current_energy_rating, current_energy_efficiency,
-               inspection_date
-        FROM read_csv('{EPC_GLOB}', all_varchar=true, union_by_name=true,
-                      header=true)
-        WHERE postcode LIKE '{TEST_OUTCODE} %'
+               postcode, outcode, total_floor_area, current_energy_rating,
+               current_energy_efficiency, inspection_date
+        FROM '{M25_EPC_PARQUET}'
     """).df()
-    print(f"EPC certs in {TEST_OUTCODE}: {len(epc):,}")
-
     epc["addr_key"] = [
         normalise_text(" ".join(filter(None, [r.address1, r.address2, r.address3])))
         for r in epc.itertuples()
     ]
     epc["join_key"] = epc["postcode"] + "|" + epc["addr_key"]
+    print(f"  EPC certificates: {len(epc):,}")
 
-    # ----- hit rate -----
+    # ----- match -----
+    print("Joining ...")
     epc_keys = set(epc["join_key"])
     ppd_rows["matched"] = ppd_rows["join_key"].isin(epc_keys)
-    hit_rate = ppd_rows["matched"].mean()
-    n_hit = int(ppd_rows["matched"].sum())
-    n_total = len(ppd_rows)
 
-    verdict = "PASS" if hit_rate >= HIT_RATE_THRESHOLD else "FAIL"
-    print(f"\nHit rate: {hit_rate:.1%}  ({n_hit:,}/{n_total:,})  "
-          f"→ {verdict} (threshold {HIT_RATE_THRESHOLD:.0%})")
+    # ----- per-outcode match rate -----
+    by_outcode = ppd_rows.groupby("outcode").agg(
+        transactions=("matched", "size"),
+        matched=("matched", "sum"),
+    )
+    by_outcode["rate"] = by_outcode["matched"] / by_outcode["transactions"]
+    by_outcode = by_outcode.sort_values("transactions", ascending=False)
 
-    # ----- distribution: how many EPCs match per PPD row? -----
-    epc_counts_by_key = epc.groupby("join_key").size()
-    ppd_rows["epc_matches"] = ppd_rows["join_key"].map(epc_counts_by_key).fillna(0).astype(int)
-    print("\nEPC-matches-per-PPD-row distribution:")
-    print(ppd_rows["epc_matches"].value_counts().sort_index().to_string())
+    # ----- overall (transaction-weighted) -----
+    overall_rate = ppd_rows["matched"].mean()
+    overall_n = int(ppd_rows["matched"].sum())
+    overall_total = len(ppd_rows)
 
-    # ----- failure analysis: 15 unmatched PPD samples -----
-    print("\n--- 15 unmatched PPD rows (sample) ---")
-    unmatched = ppd_rows[~ppd_rows["matched"]].head(15)
-    for _, p in unmatched.iterrows():
-        print(f"  '{p['paon']!s:<20}' / '{p['saon']!s:<15}' / "
-              f"'{p['street']!s:<25}' / {p['postcode']} "
-              f"-> key='{p['addr_key']}'")
+    print(f"\n{'='*64}")
+    print("M25-wide match rate (transaction-weighted)")
+    print(f"{'='*64}")
+    print(f"  {overall_rate:.1%}  ({overall_n:,} / {overall_total:,})")
+    verdict_floor = "PASS" if overall_rate >= HIT_RATE_FLOOR else "FAIL"
+    verdict_target = "PASS" if overall_rate >= HIT_RATE_TARGET else "FAIL"
+    print(f"  vs 60 % downgrade floor: {verdict_floor}")
+    print(f"  vs 70 % target:          {verdict_target}")
 
-    # ----- sanity: 5 matched pairs -----
-    print("\n--- 5 matched pairs (sanity) ---")
-    matched = ppd_rows[ppd_rows["matched"]].head(5)
-    for _, p in matched.iterrows():
-        e = epc[epc["join_key"] == p["join_key"]].iloc[0]
-        print(f"  PPD: paon='{p['paon']}', saon='{p['saon']}', "
-              f"street='{p['street']}', {p['postcode']}, £{int(p['price']):,}, {p['year']}")
-        print(f"  EPC: '{e['address1']}', '{e['address2']}', '{e['address3']}', "
-              f"{e['postcode']}, {e['current_energy_rating']} ({e['current_energy_efficiency']})")
-        print()
+    # ----- per-outcode distribution -----
+    n_outcodes = len(by_outcode)
+    n_below_floor = (by_outcode["rate"] < HIT_RATE_FLOOR).sum()
+    n_below_target = (by_outcode["rate"] < HIT_RATE_TARGET).sum()
+    print(f"\nPer-outcode distribution ({n_outcodes} outcodes):")
+    print(f"  below 60 % floor: {n_below_floor} outcodes "
+          f"({n_below_floor/n_outcodes:.0%})")
+    print(f"  below 70 % target: {n_below_target} outcodes "
+          f"({n_below_target/n_outcodes:.0%})")
+
+    # ----- per-area aggregate (E, SE, SW, KT, etc.) -----
+    ppd_rows["area"] = ppd_rows["outcode"].str.extract(r"^([A-Z]+)", expand=False)
+    by_area = ppd_rows.groupby("area").agg(
+        transactions=("matched", "size"),
+        matched=("matched", "sum"),
+    )
+    by_area["rate"] = by_area["matched"] / by_area["transactions"]
+    by_area = by_area.sort_values("rate", ascending=True)
+    print(f"\nPer-area rates (sorted worst -> best):")
+    for area, row in by_area.iterrows():
+        flag = " " if row["rate"] >= HIT_RATE_FLOOR else "!"
+        print(f"  {flag} {area:<4} {row['rate']:.1%}  "
+              f"({int(row['matched']):>7,} / {int(row['transactions']):>7,})")
+
+    # ----- top 5 worst and best outcodes (by rate, min 200 transactions) -----
+    sample = by_outcode[by_outcode["transactions"] >= 200].sort_values("rate")
+    print(f"\n5 worst outcodes (>= 200 transactions):")
+    for oc, row in sample.head(5).iterrows():
+        print(f"  {oc:<5} {row['rate']:.1%}  "
+              f"({int(row['matched'])}/{int(row['transactions'])})")
+    print(f"5 best outcodes (>= 200 transactions):")
+    for oc, row in sample.tail(5).iterrows():
+        print(f"  {oc:<5} {row['rate']:.1%}  "
+              f"({int(row['matched'])}/{int(row['transactions'])})")
+
+    # ----- KT3 sanity (matches the commit b191187 evidence at 77.9%) -----
+    if "KT3" in by_outcode.index:
+        kt3 = by_outcode.loc["KT3"]
+        print(f"\nKT3 sanity (assignment Part 1 evidence was 77.9 %): "
+              f"{kt3['rate']:.1%}  "
+              f"({int(kt3['matched'])}/{int(kt3['transactions'])})")
 
 
 if __name__ == "__main__":
