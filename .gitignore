@@ -4,6 +4,10 @@
 data/*
 # events.json is curated V2-1 panel data, not raw input — it MUST be in git.
 !data/events.json
+# outcode_centroids.json is the V2-2 spatial frame, derived from postcodes.io
+# at build time. Committed so the V2-2 model build is deterministic against a
+# frozen snapshot rather than a live API.
+!data/outcode_centroids.json
 
 # Python
 venv/

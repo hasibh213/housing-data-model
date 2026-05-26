@@ -73,8 +73,13 @@ TRIGGER_KINDS = {
 PRECISION_VALUES = {"day", "month", "year"}
 _OUTCODE_RE = re.compile(r"[A-Z]{1,2}[0-9][A-Z0-9]?")
 # London-ish lat/lng box: catches a station mistyped to Manchester or the
-# southern hemisphere. M25 spans roughly (51.25, -0.55) to (51.70, 0.30).
-LON_BOX = (51.20, 51.75, -0.55, 0.35)  # (lat_min, lat_max, lng_min, lng_max)
+# southern hemisphere. Wide enough to cover M25-edge outcodes (DA13 in north
+# Kent, EN11 in north Herts, RM18 in east Essex, TW20 in west Surrey).
+LON_BOX = (51.15, 51.85, -0.65, 0.45)  # (lat_min, lat_max, lng_min, lng_max)
+# V2-2: outcode_centroids.json coverage floor. PPD has 347 distinct M25
+# outcodes; ~13 are retired (W1M, WD1, etc.) and don't resolve. Require
+# the file to cover ≥95% of those that should resolve.
+OUTCODE_CENTROID_MIN = 320
 
 _failures = []
 _passed = 0
@@ -298,6 +303,47 @@ def _validate_m25_epc_parquet():
               f"{M25_EPC_NULL_RATIO_THRESHOLD*100:.0f}% threshold")
 
 
+def _validate_outcode_centroids():
+    """data/outcode_centroids.json — V2-2 spatial frame.
+
+    Asserts the file covers enough M25 outcodes (>= OUTCODE_CENTROID_MIN),
+    each outcode resolves to a coordinate inside LON_BOX, and the schema
+    has the required shape. A typo here would silently dump V2-2's spatial
+    CV blocks somewhere in the North Sea.
+    """
+    p = DATA / "outcode_centroids.json"
+    if not p.exists():
+        print("note: data/outcode_centroids.json not built yet — "
+              "run src/build_outcode_centroids.py")
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"outcode_centroids.json: invalid JSON ({e})")
+        return
+
+    outcodes = d.get("outcodes", {})
+    check(len(outcodes) >= OUTCODE_CENTROID_MIN,
+          f"outcode_centroids.json: only {len(outcodes)} outcodes resolved "
+          f"(need >={OUTCODE_CENTROID_MIN})")
+
+    lat_min, lat_max, lng_min, lng_max = LON_BOX
+    outliers = []
+    for oc, rec in outcodes.items():
+        if not _OUTCODE_RE.fullmatch(oc):
+            check(False, f"outcode_centroids.json: '{oc}' not UK-shape")
+            continue
+        lat, lng = rec.get("lat"), rec.get("lng")
+        if not (isinstance(lat, (int, float)) and isinstance(lng, (int, float))):
+            check(False, f"outcode_centroids.json: '{oc}' missing lat/lng")
+            continue
+        if not (lat_min <= lat <= lat_max and lng_min <= lng <= lng_max):
+            outliers.append((oc, lat, lng))
+    check(not outliers,
+          f"outcode_centroids.json: {len(outliers)} outcodes outside LON_BOX "
+          f"{LON_BOX}: {outliers[:5]}{'...' if len(outliers) > 5 else ''}")
+
+
 def _validate_m25_transactions_epc_parquet():
     """data/m25_transactions_epc.parquet — V2-1 finale (optional until built).
 
@@ -361,6 +407,7 @@ def main():
         ("m25.parquet", _validate_m25_parquet),
         ("m25_epc.parquet", _validate_m25_epc_parquet),
         ("m25_transactions_epc.parquet", _validate_m25_transactions_epc_parquet),
+        ("outcode_centroids.json", _validate_outcode_centroids),
         ("events.json", _validate_events),
     ]:
         try:
