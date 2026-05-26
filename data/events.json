@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-05-27",
+  "default_radius_km": 1.0,
+  "events": [
+    {
+      "id": "jubilee-line-extension",
+      "name": "Jubilee Line Extension",
+      "kind": "new-station",
+      "dates": {
+        "announcement": "1989-11-01",
+        "announcement_precision": "year",
+        "credibility_trigger": "1993-09-15",
+        "credibility_trigger_kind": "funding_restructure",
+        "credibility_trigger_precision": "month",
+        "opening": "1999-12-22",
+        "opening_precision": "day"
+      },
+      "treated_stations": [
+        {"name": "Southwark",           "outcode": "SE1",  "lat": 51.50360, "lng": -0.10510, "kind": "new"},
+        {"name": "Bermondsey",          "outcode": "SE16", "lat": 51.49790, "lng": -0.06390, "kind": "new"},
+        {"name": "Canada Water",        "outcode": "SE16", "lat": 51.49820, "lng": -0.05010, "kind": "new"},
+        {"name": "Canary Wharf",        "outcode": "E14",  "lat": 51.50300, "lng": -0.01770, "kind": "new"},
+        {"name": "North Greenwich",     "outcode": "SE10", "lat": 51.50050, "lng":  0.00400, "kind": "new"},
+        {"name": "Canning Town",        "outcode": "E16",  "lat": 51.51450, "lng":  0.00800, "kind": "new"},
+        {"name": "West Ham",            "outcode": "E15",  "lat": 51.52830, "lng":  0.00550, "kind": "new"},
+        {"name": "Stratford",           "outcode": "E15",  "lat": 51.54160, "lng": -0.00420, "kind": "new"}
+      ],
+      "treated_outcodes": ["SE1", "SE10", "SE16", "E14", "E15", "E16"],
+      "notes": "Phased opening across 1999 (Stratford-Greenwich 1999-05-14; full Westminster through-service 1999-12-22). The 1993-09-15 credibility trigger is the September 1993 Canary Wharf funding restructure after Olympia & York's bankruptcy — the moment delivery confidence was re-established."
+    },
+    {
+      "id": "dlr-lewisham",
+      "name": "DLR Lewisham extension",
+      "kind": "new-station",
+      "dates": {
+        "announcement": "1991-01-01",
+        "announcement_precision": "year",
+        "credibility_trigger": "1996-10-15",
+        "credibility_trigger_kind": "construction_contract",
+        "credibility_trigger_precision": "month",
+        "opening": "1999-11-20",
+        "opening_precision": "day"
+      },
+      "treated_stations": [
+        {"name": "Cutty Sark for Maritime Greenwich", "outcode": "SE10", "lat": 51.48270, "lng": -0.00960, "kind": "new"},
+        {"name": "Greenwich",        "outcode": "SE10", "lat": 51.47740, "lng": -0.01460, "kind": "new"},
+        {"name": "Deptford Bridge",  "outcode": "SE8",  "lat": 51.47440, "lng": -0.02180, "kind": "new"},
+        {"name": "Elverson Road",    "outcode": "SE13", "lat": 51.46900, "lng": -0.01660, "kind": "new"},
+        {"name": "Lewisham",         "outcode": "SE13", "lat": 51.46550, "lng": -0.01360, "kind": "new"}
+      ],
+      "treated_outcodes": ["SE8", "SE10", "SE13"],
+      "notes": "Credibility trigger is the City Greenwich Lewisham Rail Link plc PFI contract signature (October 1996). Overlaps with JLE on SE10 (North Greenwich vs Cutty Sark / Greenwich); the matched-DiD design treats them as independent treatments since the events open 1-3 years apart."
+    },
+    {
+      "id": "dlr-woolwich-arsenal",
+      "name": "DLR Woolwich Arsenal extension",
+      "kind": "new-station",
+      "dates": {
+        "announcement": "2003-01-01",
+        "announcement_precision": "year",
+        "credibility_trigger": "2004-06-01",
+        "credibility_trigger_kind": "twa_order",
+        "credibility_trigger_precision": "month",
+        "opening": "2009-01-10",
+        "opening_precision": "day"
+      },
+      "treated_stations": [
+        {"name": "Woolwich Arsenal", "outcode": "SE18", "lat": 51.49000, "lng": 0.06990, "kind": "new"}
+      ],
+      "treated_outcodes": ["SE18"],
+      "notes": "Single-station extension under the Thames from King George V (E16). Built under a PFI contract with Serco."
+    },
+    {
+      "id": "ell-phase-1",
+      "name": "East London Line / Overground extension, phase 1",
+      "kind": "mixed",
+      "dates": {
+        "announcement": "2005-01-01",
+        "announcement_precision": "year",
+        "credibility_trigger": "2006-09-01",
+        "credibility_trigger_kind": "twa_order",
+        "credibility_trigger_precision": "month",
+        "opening": "2010-05-23",
+        "opening_precision": "day"
+      },
+      "treated_stations": [
+        {"name": "Dalston Junction",        "outcode": "E8",   "lat": 51.54540, "lng": -0.07580, "kind": "new"},
+        {"name": "Haggerston",              "outcode": "E8",   "lat": 51.53880, "lng": -0.07590, "kind": "new"},
+        {"name": "Hoxton",                  "outcode": "N1",   "lat": 51.53180, "lng": -0.07500, "kind": "new"},
+        {"name": "Shoreditch High Street",  "outcode": "E1",   "lat": 51.52350, "lng": -0.07500, "kind": "new"},
+        {"name": "Forest Hill",             "outcode": "SE23", "lat": 51.43930, "lng": -0.05330, "kind": "upgrade"},
+        {"name": "Sydenham",                "outcode": "SE26", "lat": 51.42710, "lng": -0.05300, "kind": "upgrade"}
+      ],
+      "treated_outcodes": ["N1", "E1", "E8", "SE23", "SE26"],
+      "notes": "Preview service 2010-04-27; full timetable 2010-05-23. Mixed-kind: the northern extension created brand-new stations (Dalston Junction / Haggerston / Hoxton / Shoreditch HS); the southern half upgraded existing British Rail stops to TfL Overground turn-up-and-go service."
+    },
+    {
+      "id": "overground-south-london",
+      "name": "Overground orbital — South London Line section",
+      "kind": "service-upgrade",
+      "dates": {
+        "announcement": "2010-01-01",
+        "announcement_precision": "year",
+        "credibility_trigger": "2011-04-01",
+        "credibility_trigger_kind": "funding_specification",
+        "credibility_trigger_precision": "month",
+        "opening": "2012-12-09",
+        "opening_precision": "day"
+      },
+      "treated_stations": [
+        {"name": "Wandsworth Road",      "outcode": "SW8",  "lat": 51.46910, "lng": -0.13160, "kind": "upgrade"},
+        {"name": "Clapham High Street",  "outcode": "SW4",  "lat": 51.46540, "lng": -0.13100, "kind": "upgrade"},
+        {"name": "Denmark Hill",         "outcode": "SE5",  "lat": 51.46840, "lng": -0.08900, "kind": "upgrade"},
+        {"name": "Peckham Rye",          "outcode": "SE15", "lat": 51.47070, "lng": -0.06960, "kind": "upgrade"},
+        {"name": "Queens Road Peckham",  "outcode": "SE15", "lat": 51.47330, "lng": -0.05990, "kind": "upgrade"}
+      ],
+      "treated_outcodes": ["SW4", "SW8", "SE5", "SE15"],
+      "notes": "Service-pattern upgrade only: existing British Rail stations gained London Overground turn-up-and-go frequency replacing peak-only Southern service. Originally scheduled for May 2012 (Olympics); slipped to December 2012."
+    },
+    {
+      "id": "northern-line-battersea",
+      "name": "Northern Line extension to Battersea",
+      "kind": "new-station",
+      "dates": {
+        "announcement": "2010-11-01",
+        "announcement_precision": "month",
+        "credibility_trigger": "2012-12-01",
+        "credibility_trigger_kind": "funding_agreement",
+        "credibility_trigger_precision": "month",
+        "opening": "2021-09-20",
+        "opening_precision": "day"
+      },
+      "treated_stations": [
+        {"name": "Nine Elms",               "outcode": "SW8",  "lat": 51.48430, "lng": -0.12710, "kind": "new"},
+        {"name": "Battersea Power Station", "outcode": "SW11", "lat": 51.47910, "lng": -0.14320, "kind": "new"}
+      ],
+      "treated_outcodes": ["SW8", "SW11"],
+      "notes": "Credibility trigger: 2012 Treasury / developer funding deal (tax-increment financing + £1bn loan). TWA order followed in Nov 2014. v1 deliberately excluded this from M2 because Nine Elms is a regeneration megaproject and the tube effect can't be separated; v2's matched-DiD + V2-3 placebo test treats the confound differently — the placebo will surface any treatment-confound problem."
+    },
+    {
+      "id": "elizabeth-line-central",
+      "name": "Elizabeth Line — central section",
+      "kind": "service-upgrade",
+      "dates": {
+        "announcement": "2007-07-26",
+        "announcement_precision": "day",
+        "credibility_trigger": "2007-10-04",
+        "credibility_trigger_kind": "funding_agreement",
+        "credibility_trigger_precision": "day",
+        "opening": "2022-05-24",
+        "opening_precision": "day"
+      },
+      "treated_stations": [
+        {"name": "Paddington (Elizabeth Line)",            "outcode": "W2",  "lat": 51.51690, "lng": -0.17690, "kind": "new"},
+        {"name": "Bond Street",                            "outcode": "W1",  "lat": 51.51420, "lng": -0.14880, "kind": "new"},
+        {"name": "Tottenham Court Road (Elizabeth Line)",  "outcode": "W1",  "lat": 51.51600, "lng": -0.12970, "kind": "new"},
+        {"name": "Farringdon (Elizabeth Line)",            "outcode": "EC1", "lat": 51.52020, "lng": -0.10530, "kind": "new"},
+        {"name": "Liverpool Street (Elizabeth Line)",      "outcode": "EC2", "lat": 51.51810, "lng": -0.08230, "kind": "new"},
+        {"name": "Whitechapel (Elizabeth Line)",           "outcode": "E1",  "lat": 51.51910, "lng": -0.06120, "kind": "new"},
+        {"name": "Canary Wharf (Elizabeth Line)",          "outcode": "E14", "lat": 51.50540, "lng": -0.01820, "kind": "new"},
+        {"name": "Custom House",                           "outcode": "E16", "lat": 51.50930, "lng":  0.02650, "kind": "new"},
+        {"name": "Woolwich (Elizabeth Line)",              "outcode": "SE18","lat": 51.49020, "lng":  0.06970, "kind": "new"},
+        {"name": "Abbey Wood (Elizabeth Line)",            "outcode": "SE2", "lat": 51.49060, "lng":  0.12090, "kind": "new"}
+      ],
+      "treated_outcodes": ["W1", "W2", "EC1", "EC2", "E1", "E14", "E16", "SE2", "SE18"],
+      "notes": "The 2007-10-04 funding agreement (Gordon Brown's £15.9bn announcement) precedes the 2008-07-22 Royal Assent for the Crossrail Act 2008 and is the earlier credibility trigger. Bond Street platforms actually opened 2022-10-24 (delayed); we use the headline 2022-05-24 opening for the event. Many treated outcodes (W1, EC1, E1, E14, SE18) already had tube service — the Elizabeth Line is a service-upgrade on those, hence the kind."
+    },
+    {
+      "id": "elizabeth-line-through",
+      "name": "Elizabeth Line — full through-running",
+      "kind": "service-upgrade",
+      "dates": {
+        "announcement": "2007-07-26",
+        "announcement_precision": "day",
+        "credibility_trigger": "2007-10-04",
+        "credibility_trigger_kind": "funding_agreement",
+        "credibility_trigger_precision": "day",
+        "opening": "2023-05-21",
+        "opening_precision": "day"
+      },
+      "treated_stations": [
+        {"name": "Forest Gate",  "outcode": "E7",  "lat": 51.54950, "lng": 0.02440, "kind": "upgrade"},
+        {"name": "Manor Park",   "outcode": "E12", "lat": 51.55190, "lng": 0.04630, "kind": "upgrade"},
+        {"name": "Seven Kings",  "outcode": "IG3", "lat": 51.56370, "lng": 0.09540, "kind": "upgrade"},
+        {"name": "Gidea Park",   "outcode": "RM2", "lat": 51.58370, "lng": 0.20300, "kind": "upgrade"},
+        {"name": "Southall",     "outcode": "UB1", "lat": 51.50760, "lng": -0.37790, "kind": "upgrade"}
+      ],
+      "treated_outcodes": ["E7", "E12", "IG3", "RM2", "UB1"],
+      "notes": "Outer existing-station service-upgrade event. NOT independent of elizabeth-line-central — same announcement date, same credibility trigger, opening one year apart. Design doc V2-1 §: the two events may be merged for leave-one-event-out analysis, so the effective independent-event count across the panel is 6-7 rather than 8."
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # Data — HM Land Registry Price Paid Data is 5+ GB and re-downloadable. Never commit.
-data/
+# Use data/* (not data/) so a !data/events.json exception below can take effect:
+# git cannot re-include a file inside a directory-level ignore.
+data/*
+# events.json is curated V2-1 panel data, not raw input — it MUST be in git.
+!data/events.json
 
 # Python
 venv/

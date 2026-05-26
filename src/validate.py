@@ -56,6 +56,20 @@ _UNSAFE_SCRIPT_END = re.compile(r"</script", re.IGNORECASE)
 # the gate would catch it before downstream pipelines train on bad data.
 M25_NULL_RATIO_THRESHOLD = 0.01
 
+# V2-1: events.json schema constants. The curated panel must have ≥8 events
+# (design doc §V2-1) with valid kinds, triggers, and UK outcodes.
+EVENTS_MIN_COUNT = 8
+EVENT_KINDS = {"new-station", "service-upgrade", "mixed"}
+TRIGGER_KINDS = {
+    "funding_agreement", "funding_restructure", "funding_specification",
+    "royal_assent", "twa_order", "construction_contract",
+}
+PRECISION_VALUES = {"day", "month", "year"}
+_OUTCODE_RE = re.compile(r"[A-Z]{1,2}[0-9][A-Z0-9]?")
+# London-ish lat/lng box: catches a station mistyped to Manchester or the
+# southern hemisphere. M25 spans roughly (51.25, -0.55) to (51.70, 0.30).
+LON_BOX = (51.20, 51.75, -0.55, 0.35)  # (lat_min, lat_max, lng_min, lng_max)
+
 _failures = []
 _passed = 0
 
@@ -149,6 +163,75 @@ def _validate_m4_data_json():
     check(len(m4["areas"]) > 0, "m4_data.json: no areas")
 
 
+def _validate_events():
+    """data/events.json — the V2-1 curated event panel.
+
+    Asserts the structural invariants the model depends on: ≥8 events, three
+    dates per event in chronological order, valid kind / trigger taxonomy,
+    UK-shape outcodes, station coords inside the M25-ish bounding box, and no
+    duplicate event ids.
+    """
+    from datetime import date
+
+    p = DATA / "events.json"
+    check(p.exists(), f"events.json: present at {p}")
+    if not p.exists():
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"events.json: invalid JSON ({e})")
+        return
+
+    events = d.get("events", [])
+    check(len(events) >= EVENTS_MIN_COUNT,
+          f"events.json: ≥{EVENTS_MIN_COUNT} events (got {len(events)})")
+
+    seen_ids = set()
+    lat_min, lat_max, lng_min, lng_max = LON_BOX
+    for ev in events:
+        eid = ev.get("id", "?")
+        # id uniqueness
+        check(eid not in seen_ids, f"events.json: duplicate event id '{eid}'")
+        seen_ids.add(eid)
+        # kind
+        check(ev.get("kind") in EVENT_KINDS,
+              f"events.json/{eid}: kind in {sorted(EVENT_KINDS)} "
+              f"(got {ev.get('kind')!r})")
+        # dates: present, valid ISO, chronologically ordered
+        dates = ev.get("dates", {})
+        try:
+            ann = date.fromisoformat(dates["announcement"])
+            ct = date.fromisoformat(dates["credibility_trigger"])
+            op = date.fromisoformat(dates["opening"])
+            check(ann <= ct <= op,
+                  f"events.json/{eid}: dates must satisfy "
+                  f"announcement ({ann}) <= credibility_trigger ({ct}) "
+                  f"<= opening ({op})")
+        except (KeyError, TypeError, ValueError) as e:
+            check(False, f"events.json/{eid}: malformed dates ({e})")
+        # trigger kind taxonomy
+        check(dates.get("credibility_trigger_kind") in TRIGGER_KINDS,
+              f"events.json/{eid}: credibility_trigger_kind in "
+              f"{sorted(TRIGGER_KINDS)} (got {dates.get('credibility_trigger_kind')!r})")
+        # treated_outcodes: non-empty, UK-shape
+        ocs = ev.get("treated_outcodes", [])
+        check(len(ocs) > 0, f"events.json/{eid}: ≥1 treated outcode")
+        for oc in ocs:
+            check(_OUTCODE_RE.fullmatch(str(oc)) is not None,
+                  f"events.json/{eid}: outcode '{oc}' matches UK shape")
+        # treated_stations: non-empty, coords inside London-ish box
+        stations = ev.get("treated_stations", [])
+        check(len(stations) > 0, f"events.json/{eid}: ≥1 treated station")
+        for s in stations:
+            name = s.get("name", "?")
+            lat, lng = s.get("lat"), s.get("lng")
+            ok = (isinstance(lat, (int, float)) and isinstance(lng, (int, float))
+                  and lat_min <= lat <= lat_max and lng_min <= lng <= lng_max)
+            check(ok, f"events.json/{eid}: station '{name}' coords "
+                      f"({lat}, {lng}) outside London box {LON_BOX}")
+
+
 def _validate_m25_parquet():
     """data/m25.parquet — the v2 working set (optional until build_parquet runs)."""
     parquet = DATA / "m25.parquet"
@@ -182,6 +265,7 @@ def main():
         ("m3_data.json", _validate_m3_data_json),
         ("m4_data.json", _validate_m4_data_json),
         ("m25.parquet", _validate_m25_parquet),
+        ("events.json", _validate_events),
     ]:
         try:
             fn()
