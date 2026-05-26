@@ -25,6 +25,13 @@ build_m1 and build_m2 use different thresholds for it, so it is not genuinely
 shared — each pipeline keeps its own. Only match_controls (the selection step)
 is common, and the characterization test in tests/test_ppd.py pins it to v1's
 output.
+
+V2-0 /review hardening (2026-05-22):
+- outcode_medians validates every parameter before it reaches the f-string SQL
+  query (UK outward-code shape on outcodes, type/value checks on the filters).
+- match_controls rejects degenerate pools (size, finiteness, zero-variance)
+  loudly instead of silently producing nan/inf z-scores.
+Both close latent risks that V2-1's external data would otherwise hit.
 """
 from __future__ import annotations
 
@@ -46,6 +53,12 @@ PPD_NAMES = [
 
 # Charing Cross — the conventional centre of London, for distance-to-centre.
 CENTRE = (51.5074, -0.1278)
+
+# UK outward-code shape: 1-2 letters, a digit, optional letter or digit.
+# Matches "E7", "KT3", "SW19", "EC1A", "CR0". outcode_medians validates every
+# input against this so a future caller passing externally-derived outcodes
+# cannot inject SQL through the f-string query.
+_OUTCODE_RE = re.compile(r"[A-Z]{1,2}[0-9][A-Z0-9]?")
 
 
 # --- geography ------------------------------------------------------------
@@ -83,7 +96,32 @@ def outcode_medians(data_path, outcodes, year_min, year_max,
     old_new     "N" existing homes, "Y" new-builds, None = both. v2 keeps "N"
                 only for the V2-3 diff-in-differences; the valuation model
                 passes None to include new-builds.
+
+    Every parameter is validated before it flows into the SQL query — see the
+    `# input validation` block below. Callers passing anything other than well-
+    shaped UK outward codes, integer years, or known filter values get a clean
+    ValueError instead of a silently-composed query.
     """
+    # --- input validation (SQL-injection defence) ---
+    bad_outcodes = [o for o in outcodes if not _OUTCODE_RE.fullmatch(str(o))]
+    if bad_outcodes:
+        raise ValueError(
+            f"outcode_medians: outcodes must match UK outward-code shape "
+            f"(1-2 letters + digit + optional letter/digit); rejected: "
+            f"{bad_outcodes!r}")
+    if not (isinstance(year_min, int) and isinstance(year_max, int)):
+        raise ValueError(
+            f"outcode_medians: year_min and year_max must be int; got "
+            f"{type(year_min).__name__} / {type(year_max).__name__}")
+    if category not in (None, "A", "B"):
+        raise ValueError(
+            f"outcode_medians: category must be None, 'A' or 'B'; got "
+            f"{category!r}")
+    if old_new not in (None, "N", "Y"):
+        raise ValueError(
+            f"outcode_medians: old_new must be None, 'N' or 'Y'; got "
+            f"{old_new!r}")
+
     names = "[" + ", ".join(f"'{n}'" for n in PPD_NAMES) + "]"
     ocs = ", ".join(f"'{o}'" for o in outcodes)
     where = [
@@ -125,11 +163,34 @@ def match_controls(target, pool, dist, pre_price, k):
     dist        {outcode: distance-to-centre km} for target and all pool members
     pre_price   {outcode: pre-treatment mean price} likewise
     k           number of controls to return
+
+    Degenerate cases raise ValueError rather than silently producing nan/inf
+    z-scores: pool too small, non-finite distances or prices, zero variance.
     """
-    d_vals = np.array([dist[c] for c in pool])
-    p_vals = np.array([pre_price[c] for c in pool])
+    # --- guards (silent-nan / wrong-result defence) ---
+    if len(pool) < max(2, k):
+        raise ValueError(
+            f"match_controls: pool size {len(pool)} < max(2, k={k}); need "
+            f"at least max(2, k) members for stable std and top-k selection")
+    d_vals_raw = [dist[c] for c in pool]
+    p_vals_raw = [pre_price[c] for c in pool]
+    if not all(math.isfinite(v) for v in d_vals_raw):
+        raise ValueError("match_controls: non-finite distance in pool")
+    if not all(math.isfinite(v) for v in p_vals_raw):
+        raise ValueError("match_controls: non-finite pre_price in pool")
+    if not (math.isfinite(dist[target]) and math.isfinite(pre_price[target])):
+        raise ValueError(
+            f"match_controls: non-finite dist or pre_price for target "
+            f"{target!r}")
+
+    d_vals = np.array(d_vals_raw)
+    p_vals = np.array(p_vals_raw)
     d_mean, d_std = d_vals.mean(), d_vals.std()
     p_mean, p_std = p_vals.mean(), p_vals.std()
+    if d_std == 0 or p_std == 0:
+        raise ValueError(
+            "match_controls: pool has zero variance in distance or price; "
+            "z-scoring would divide by zero and the sort would be arbitrary")
 
     def z(oc):
         return ((dist[oc] - d_mean) / d_std, (pre_price[oc] - p_mean) / p_std)
@@ -162,6 +223,9 @@ def normalise_address(paon="", saon="", street=""):
     saon    Secondary Addressable Object Name (flat/unit), often empty
     street  street name
     """
+    # saon precedes paon in the concatenation so "FLAT 2" + "14" + "HIGH STREET"
+    # reads naturally as "flat 2 14 high street" — matches how UK addresses are
+    # written and keeps flat-distinct keys (flat 2 vs flat 5 at the same building).
     parts = [str(p or "").strip() for p in (saon, paon, street)]
     key = " ".join(p for p in parts if p).lower()
     key = _UNIT_WORDS.sub("flat", key)

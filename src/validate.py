@@ -18,15 +18,43 @@ the EPC match rate).
                               |
                               v
                          bundle.py  -->  self-contained web/ pages
+
+V2-0 /review hardening (2026-05-22):
+- The `</script>` guard uses a case-insensitive regex; the HTML5 parser ends a
+  <script> on any-case "</script" + terminator, so the literal substring check
+  the first cut used would have missed "</Script>", "</SCRIPT>", etc.
+- Each artifact section runs inside try/except so ImportError, DuckDB
+  exceptions, UnicodeDecodeError all become FAIL lines instead of crash
+  traces. The gate's "fail loudly with a FAIL line" contract is now uniform.
+- The m25.parquet section adds a NULL-ratio invariant; today's pipeline
+  produces 0 NULLs, but a future HMLR column-shift or schema break would
+  silently inflate the ratio and this guard catches it before it ships.
 """
 import json
 import math
+import re
 import sys
 from pathlib import Path
+
+import duckdb
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
 DATA = ROOT / "data"
+
+# Expected counts pinned to build_m1.py's CORRIDOR / CONTROL_POOL / MATCH_K.
+EXPECTED_CORRIDOR_COUNT = 7
+EXPECTED_CONTROLS_COUNT = 14
+EXPECTED_MATCHED_CONTROLS_PER_CORRIDOR = 4
+
+# HTML5 closes <script> on any-case "</script" + terminator. Catch all variants
+# before bundle.py inlines a JSON artifact into a page.
+_UNSAFE_SCRIPT_END = re.compile(r"</script", re.IGNORECASE)
+
+# Acceptable NULL-rate in m25.parquet's price/date columns. Today's pipeline
+# yields 0 NULLs; an HMLR column-shift or schema break would push this up and
+# the gate would catch it before downstream pipelines train on bad data.
+M25_NULL_RATIO_THRESHOLD = 0.01
 
 _failures = []
 _passed = 0
@@ -63,8 +91,8 @@ def validate_json_artifact(path, required_keys):
         return None
     check(True, f"{name}: present")
     text = path.read_text()
-    check("</script>" not in text,
-          f"{name}: contains '</script>' — unsafe to inline into a page")
+    check(not _UNSAFE_SCRIPT_END.search(text),
+          f"{name}: contains a '</script' variant — unsafe to inline into a page")
     try:
         data = json.loads(text)
     except json.JSONDecodeError as e:
@@ -78,51 +106,88 @@ def validate_json_artifact(path, required_keys):
     return data
 
 
-def main():
-    """Run every invariant. Exit non-zero (fail the build) if any fails."""
-    global _failures, _passed
-    _failures, _passed = [], 0
+# --- per-artifact sections (each wrapped in try/except by main) -----------
 
-    # web/data.json — the M1 corridor map
+def _validate_data_json():
+    """web/data.json — the M1 corridor map."""
     d = validate_json_artifact(WEB / "data.json",
                                ["meta", "corridor", "controls"])
-    if d:
-        check(len(d["corridor"]) == 7,
-              "data.json: expected 7 corridor outcodes")
-        check(len(d["controls"]) == 14,
-              "data.json: expected 14 control outcodes")
-        plays = {"clean", "priced-up", "unmeasurable"}
-        for r in d["corridor"]:
-            oc = r.get("outcode")
-            check(r.get("play_quality") in plays,
-                  f"data.json: {oc} bad play_quality {r.get('play_quality')!r}")
-            check(len(r.get("matched_controls", [])) == 4,
-                  f"data.json: {oc} should have 4 matched controls")
+    if not d:
+        return
+    check(len(d["corridor"]) == EXPECTED_CORRIDOR_COUNT,
+          f"data.json: expected {EXPECTED_CORRIDOR_COUNT} corridor outcodes")
+    check(len(d["controls"]) == EXPECTED_CONTROLS_COUNT,
+          f"data.json: expected {EXPECTED_CONTROLS_COUNT} control outcodes")
+    plays = {"clean", "priced-up", "unmeasurable"}
+    for r in d["corridor"]:
+        oc = r.get("outcode")
+        check(r.get("play_quality") in plays,
+              f"data.json: {oc} bad play_quality {r.get('play_quality')!r}")
+        check(len(r.get("matched_controls", [])) == EXPECTED_MATCHED_CONTROLS_PER_CORRIDOR,
+              f"data.json: {oc} should have {EXPECTED_MATCHED_CONTROLS_PER_CORRIDOR} matched controls")
 
-    # web/m3_data.json — the M25-wide hex map
+
+def _validate_m3_data_json():
+    """web/m3_data.json — the M25-wide hex map."""
     m3 = validate_json_artifact(WEB / "m3_data.json",
                                 ["meta", "hexes", "infrastructure"])
-    if m3:
-        check(len(m3["hexes"]) > 0, "m3_data.json: no hexes")
-        neg = sum(1 for h in m3["hexes"]
-                  if not isinstance(h.get("potential_uplift"), (int, float))
-                  or h.get("potential_uplift") < 0)
-        check(neg == 0, f"m3_data.json: {neg} hexes with a bad potential_uplift")
+    if not m3:
+        return
+    check(len(m3["hexes"]) > 0, "m3_data.json: no hexes")
+    neg = sum(1 for h in m3["hexes"]
+              if not isinstance(h.get("potential_uplift"), (int, float))
+              or h.get("potential_uplift") < 0)
+    check(neg == 0, f"m3_data.json: {neg} hexes with a bad potential_uplift")
 
-    # web/m4_data.json — the time machine
+
+def _validate_m4_data_json():
+    """web/m4_data.json — the time machine."""
     m4 = validate_json_artifact(WEB / "m4_data.json",
                                 ["meta", "areas", "timeline"])
-    if m4:
-        check(len(m4["areas"]) > 0, "m4_data.json: no areas")
+    if not m4:
+        return
+    check(len(m4["areas"]) > 0, "m4_data.json: no areas")
 
-    # data/m25.parquet — the v2 working set (optional until build_parquet runs)
+
+def _validate_m25_parquet():
+    """data/m25.parquet — the v2 working set (optional until build_parquet runs)."""
     parquet = DATA / "m25.parquet"
-    if parquet.exists():
-        import duckdb
-        rows = duckdb.sql(f"SELECT count(*) FROM '{parquet}'").fetchone()[0]
-        check(rows > 0, "m25.parquet: 0 rows")
-    else:
+    if not parquet.exists():
         print("note: data/m25.parquet not built yet — run src/build_parquet.py")
+        return
+    rows = duckdb.sql(f"SELECT count(*) FROM '{parquet}'").fetchone()[0]
+    check(rows > 0, "m25.parquet: 0 rows")
+    if rows > 0:
+        nulls = duckdb.sql(
+            f"SELECT count(*) FROM '{parquet}' "
+            f"WHERE price IS NULL OR date IS NULL"
+        ).fetchone()[0]
+        ratio = nulls / rows
+        check(ratio < M25_NULL_RATIO_THRESHOLD,
+              f"m25.parquet: {nulls:,} / {rows:,} rows have NULL price or date "
+              f"({ratio*100:.3f}%) — over the "
+              f"{M25_NULL_RATIO_THRESHOLD*100:.0f}% threshold")
+
+
+def main():
+    """Run every invariant. Exit non-zero (fail the build) if any fails."""
+    global _passed
+    _failures.clear()
+    _passed = 0
+
+    # Each section wrapped so transient crashes (ImportError, DuckDB exception,
+    # UnicodeDecodeError) become FAIL lines rather than uncaught traces.
+    for label, fn in [
+        ("data.json", _validate_data_json),
+        ("m3_data.json", _validate_m3_data_json),
+        ("m4_data.json", _validate_m4_data_json),
+        ("m25.parquet", _validate_m25_parquet),
+    ]:
+        try:
+            fn()
+        except Exception as e:
+            check(False, f"{label}: validation crashed: "
+                         f"{type(e).__name__}: {e}")
 
     total = _passed + len(_failures)
     if _failures:

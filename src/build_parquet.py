@@ -77,7 +77,12 @@ def main():
         f"SELECT count(*) FROM '{OUT}' WHERE price IS NULL OR date IS NULL"
     ).fetchone()[0]
     size_mb = OUT.stat().st_size / 1e6
-    print(f"\nWrote {OUT.relative_to(ROOT)} — {n:,} rows, {yr[0]}-{yr[1]}, "
+    # OUT may be monkeypatched outside ROOT in tests; fall back gracefully.
+    try:
+        rel = OUT.relative_to(ROOT)
+    except ValueError:
+        rel = OUT
+    print(f"\nWrote {rel} — {n:,} rows, {yr[0]}-{yr[1]}, "
           f"{size_mb:.0f} MB ({nulls:,} rows with a null price/date)")
 
     by_area = duckdb.sql(
