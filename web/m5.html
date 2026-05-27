@@ -11,7 +11,7 @@
     --pos: #c1121f;        /* over-priced residual: warm red */
     --neg: #1d5a8a;        /* under-priced residual: cool blue */
     --neutral: #eef0f2;
-    --treated: #2aa7a0;    /* event-treated outcode ring */
+    --treated: #e76f51;    /* event-treated station — warm coral */
     --bg: #fafbfc;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -40,6 +40,18 @@
     font-size: 12.5px; line-height: 1.55;
   }
   .verdict strong { color: #6b4f00; }
+  /* /design-review fix: verdict was always-prominent (~30% panel height).
+     Now click-to-collapse — header line stays visible, body folds away. */
+  .verdict-header {
+    cursor: pointer; user-select: none;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .verdict-header .chevron {
+    font-size: 11px; color: #6b4f00; transition: transform .15s ease;
+  }
+  .verdict.collapsed .verdict-body { display: none; }
+  .verdict.collapsed .verdict-header .chevron { transform: rotate(-90deg); }
+  .verdict-body { margin-top: 6px; }
 
   /* ── layer toggle ────────────────────────────────────────────── */
   .layers {
@@ -117,9 +129,14 @@
   <div class="sub">V2 consolidated map — residuals, repeat-sales, journey-times, events</div>
 
   <div class="verdict" id="verdict">
-    <strong>Tool positioning: screen-and-flag</strong> (not buy-signal).
-    The V2-3 honesty gate found:
-    <span id="verdict-detail">Loading…</span>
+    <div class="verdict-header" id="verdict-toggle">
+      <span><strong>Tool positioning: screen-and-flag</strong> (not buy-signal)</span>
+      <span class="chevron" aria-hidden="true">▾</span>
+    </div>
+    <div class="verdict-body">
+      The V2-3 honesty gate found:
+      <span id="verdict-detail">Loading…</span>
+    </div>
   </div>
 
   <div class="layers">
@@ -128,14 +145,14 @@
       <span class="desc">Residual surface (£/m²)
         <span class="tag">Hedonic baseline residuals from V2-2 GBT</span></span></label>
     <label class="layer-opt"><input type="radio" name="layer" value="repeat-sales">
-      <span class="desc">Repeat-sales growth (latest year)
-        <span class="tag">Mix-free Case-Shiller-style index</span></span></label>
+      <span class="desc">Repeat-sales growth (recent median)
+        <span class="tag">Case-Shiller-style, median of last 3 full years</span></span></label>
     <label class="layer-opt"><input type="radio" name="layer" value="journey-time">
       <span class="desc">Journey-time to Charing Cross
         <span class="tag">TfL peak Mon 09:00 — true transit minutes</span></span></label>
     <label class="layer-opt"><input type="radio" name="layer" value="confidence">
       <span class="desc">Confidence (EPC match rate)
-        <span class="tag">Per-outcode EPC coverage — low = greyed out</span></span></label>
+        <span class="tag">Per-outcode EPC coverage — pale = low, teal = high</span></span></label>
   </div>
 
   <label class="layer-opt" style="margin-top: 4px; padding: 6px 0;
@@ -268,11 +285,24 @@
       if (metric === "repeat-sales") {
         const series = DATA.repeat_sales.by_outcode[outcode];
         if (series && series.length) {
-          const latest = series[series.length - 1];
-          value = latest[1];  // growth
-          // ±10% / yr saturates the ramp.
-          color = divergingColor((value - 0.04) / 0.10);
-          label = (value * 100).toFixed(1) + "%/yr (" + latest[0] + ")";
+          // /design-review fix: don't use series[-1] — that's the current
+          // partial year (e.g. 2026-Jan-to-May), with thin n_pairs and
+          // mean reversion artefacts that flatten the colour to ~all blue.
+          // Use the MEDIAN of the last 3 FULL years instead (slice [-4, -1]
+          // drops the partial last element). The ramp is now centred on
+          // the actual M25 distribution (~+3.5%/yr median, ±3% saturates).
+          const stable = series.slice(-4, -1);
+          if (stable.length) {
+            const sorted = stable.map(s => s[1]).sort((a, b) => a - b);
+            const mid = Math.floor(sorted.length / 2);
+            value = sorted.length % 2
+              ? sorted[mid]
+              : (sorted[mid - 1] + sorted[mid]) / 2;
+            color = divergingColor((value - 0.035) / 0.03);
+            const yrs = stable.map(s => s[0]);
+            label = (value * 100).toFixed(1) + "%/yr (median " +
+                    yrs[0] + "–" + yrs[yrs.length - 1] + ")";
+          }
         }
       } else if (metric === "journey-time") {
         const jt = DATA.journey_times_peak[outcode];
@@ -285,9 +315,19 @@
       } else if (metric === "confidence") {
         if (c.epc_match_rate != null) {
           value = c.epc_match_rate;
-          // 100% -> dark/saturated, 0% -> light. Use grey gradient.
-          const g = Math.round(220 - value * 180);
-          color = "rgb(" + g + "," + g + "," + g + ")";
+          // /design-review fix: real M25 EPC-match distribution is
+          // median ~25%, p95 ~33%, max 99% (most outcodes cluster 15-30%).
+          // The old grey gradient (220 - value*180) mapped 25% -> rgb(175,
+          // 175, 175) — barely darker than the desaturated OSM basemap.
+          // Switch to a sequential teal: light cream -> deep teal, with
+          // the ramp saturating at 50% so the meaningful range uses full
+          // contrast. Sequential (not diverging) because "more EPC match"
+          // is monotonically better — there is no neutral midpoint.
+          const t = Math.min(value, 0.5) / 0.5;
+          const r = Math.round(247 + (29  - 247) * t);
+          const g = Math.round(243 + (109 - 243) * t);
+          const b = Math.round(232 + (103 - 232) * t);
+          color = "rgb(" + r + "," + g + "," + b + ")";
           label = (value * 100).toFixed(0) + "% EPC match";
         }
       }
@@ -360,17 +400,35 @@
   function updateLegend(name) {
     const titles = {
       "residual": "Residual % vs hedonic baseline",
-      "repeat-sales": "Annualised growth (latest year)",
+      "repeat-sales": "Annualised growth (median, last 3 full yr)",
       "journey-time": "Peak-hour journey to Charing Cross",
       "confidence": "EPC match rate (per outcode)"
     };
     const labels = {
       "residual": ["−25%", "0%", "+25%"],
-      "repeat-sales": ["−10%/yr", "+4%/yr", "+10%/yr"],
+      // /design-review fix: ramp was ±10% off +4% — real M25 distribution
+      // is ~+0.5% to +6.5%/yr; tighten so the colour actually varies.
+      "repeat-sales": ["+0.5%/yr", "+3.5%/yr", "+6.5%/yr"],
       "journey-time": ["90+ min", "50 min", "10 min"],
-      "confidence": ["0%", "50%", "100%"]
+      // Sequential ramp (light cream → deep teal); legend labels reflect
+      // the actual data band (0-50%), not the theoretical [0, 100%].
+      "confidence": ["0%", "25%", "50%+"]
+    };
+    // /design-review fix: the ramp <div> CSS is a hardcoded diverging
+    // gradient. For the confidence layer (sequential) we override it with
+    // a light-cream-to-deep-teal gradient so legend and dots agree.
+    const rampGradients = {
+      "residual":
+        "linear-gradient(90deg, var(--neg), #b6c7d4, var(--neutral), #f6c89e, var(--pos))",
+      "repeat-sales":
+        "linear-gradient(90deg, var(--neg), #b6c7d4, var(--neutral), #f6c89e, var(--pos))",
+      "journey-time":
+        "linear-gradient(90deg, var(--neg), #b6c7d4, var(--neutral), #f6c89e, var(--pos))",
+      "confidence":
+        "linear-gradient(90deg, rgb(247,243,232), rgb(138,176,173), rgb(29,109,103))"
     };
     document.getElementById("legend-title").textContent = titles[name];
+    document.querySelector(".ramp").style.backgroundImage = rampGradients[name];
     const lbls = labels[name];
     document.getElementById("ramp-lbl").innerHTML =
       "<span>" + lbls[0] + "</span><span>" + lbls[1] + "</span><span>" +
@@ -408,13 +466,18 @@
     });
 
     // Event stations (always-on overlay if checkbox checked).
+    // /design-review fix: r=5 made stations smaller than the data-point dots
+    // (r=7), so they receded; and teal 42,167,160 was nearly identical to
+    // the confidence layer's deep-teal saturation, so they vanished in the
+    // noise. Now r=9 + warm coral + thicker stroke — distinct from any
+    // data-layer encoding, reading as an annotation (not a data point).
     map.addLayer({
       id: "event-stations", type: "circle", source: "event-stations",
       paint: {
-        "circle-radius": 5,
-        "circle-color": "rgba(42,167,160,0.85)",
+        "circle-radius": 9,
+        "circle-color": "#e76f51",
         "circle-stroke-color": "#ffffff",
-        "circle-stroke-width": 2,
+        "circle-stroke-width": 2.5,
         "circle-opacity": 1
       }
     });
@@ -477,6 +540,10 @@
   // ── UI controls ────────────────────────────────────────────
   document.querySelectorAll('input[name="layer"]').forEach(r => {
     r.addEventListener("change", () => applyLayer(r.value));
+  });
+  // /design-review fix: verdict collapse-on-click.
+  document.getElementById("verdict-toggle").addEventListener("click", () => {
+    document.getElementById("verdict").classList.toggle("collapsed");
   });
   document.getElementById("events-toggle").addEventListener("change", e => {
     eventsVisible = e.target.checked;
