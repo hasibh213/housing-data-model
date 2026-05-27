@@ -391,6 +391,43 @@ def _validate_v2_residual_surface():
           f"v2_residual_surface.parquet: {outliers} hexes outside LON_BOX")
 
 
+def _validate_v2_placebo():
+    """analysis/v2_placebo.json — V2-3 placebo (honesty gate).
+
+    Asserts the artifact has the design-doc-mandated structure (treated +
+    placebo corridors with residuals, pass_condition with all four flags,
+    bootstrap envelope). The pass/fail VALUE is reported but not asserted —
+    a FAIL is a meaningful finding, not a build break (it triggers a
+    downgrade decision per design doc, not a re-run).
+    """
+    p = ROOT / "analysis" / "v2_placebo.json"
+    if not p.exists():
+        print("note: analysis/v2_placebo.json not built — "
+              "run src/build_v2_placebo.py")
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"v2_placebo.json: invalid JSON ({e})")
+        return
+    for k in ("treated_corridor", "placebo_corridor", "pass_condition",
+              "matching", "bootstrap"):
+        check(k in d, f"v2_placebo.json: missing top-level '{k}'")
+    pc = d.get("pass_condition", {})
+    for k in ("ci_straddles_zero", "below_treated_third",
+              "below_absolute_floor", "overall_pass"):
+        check(k in pc, f"v2_placebo.json: missing pass_condition.{k}")
+    ci = d.get("placebo_corridor", {}).get("mean_residual_ci_95")
+    check(isinstance(ci, list) and len(ci) == 2,
+          f"v2_placebo.json: placebo_corridor.mean_residual_ci_95 must be [low, high]")
+    n_treated = d.get("treated_corridor", {}).get("transaction_count")
+    n_placebo = d.get("placebo_corridor", {}).get("transaction_count")
+    check(isinstance(n_treated, int) and n_treated > 0,
+          f"v2_placebo.json: treated_corridor.transaction_count empty")
+    check(isinstance(n_placebo, int) and n_placebo > 0,
+          f"v2_placebo.json: placebo_corridor.transaction_count empty")
+
+
 def _validate_v2_spreg_coefficients():
     """analysis/v2_spreg_coefficients.json — V2-2 interpretable spreg table."""
     p = ROOT / "analysis" / "v2_spreg_coefficients.json"
@@ -530,6 +567,7 @@ def main():
         ("v2_model_metrics.json", _validate_v2_model_metrics),
         ("v2_residual_surface.parquet", _validate_v2_residual_surface),
         ("v2_spreg_coefficients.json", _validate_v2_spreg_coefficients),
+        ("v2_placebo.json", _validate_v2_placebo),
     ]:
         try:
             fn()

@@ -63,6 +63,33 @@ def test_validate_v2_spreg_passes_on_live_file():
     assert validate._failures == [], validate._failures
 
 
+def test_validate_v2_placebo_passes_on_live_file():
+    """The placebo gate's STRUCTURE passes even when its PASS_CONDITION fails.
+    Whether the model's residuals actually pass the honesty test is reported,
+    not asserted — a downgrade trigger is not a build break."""
+    if not (ROOT / "analysis" / "v2_placebo.json").exists():
+        pytest.skip("v2_placebo.json not built")
+    validate._validate_v2_placebo()
+    assert validate._failures == [], validate._failures
+
+
+def test_validate_v2_placebo_flags_missing_pass_condition(tmp_path, monkeypatch):
+    """A placebo file without pass_condition fails the structural gate."""
+    (tmp_path / "analysis").mkdir()
+    p = tmp_path / "analysis" / "v2_placebo.json"
+    p.write_text(json.dumps({
+        "treated_corridor": {"transaction_count": 100, "outcodes": []},
+        "placebo_corridor": {"transaction_count": 100, "outcodes": [],
+                             "mean_residual_ci_95": [-100, 100]},
+        # pass_condition omitted
+        "matching": {}, "bootstrap": {},
+    }))
+    monkeypatch.setattr(validate, "ROOT", tmp_path)
+    validate._validate_v2_placebo()
+    assert any("pass_condition" in f for f in validate._failures), \
+        validate._failures
+
+
 # ----- v2_predictions failure modes --------------------------------------
 
 def test_validate_v2_predictions_missing_file_is_noted_not_failed(tmp_path,
