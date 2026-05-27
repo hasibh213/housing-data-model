@@ -39,8 +39,23 @@ import duckdb
 import numpy as np
 import pandas as pd
 import verde
+from pyproj import Transformer
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.preprocessing import OrdinalEncoder
+
+# V2-3 /review fix: project geographic (lng, lat) -> British National Grid
+# (EPSG:27700) metres before passing to verde.BlockKFold. EPSG:27700 is the
+# canonical UK projected CRS; passing degrees as if they were metres gave
+# anisotropic blocks (~3.5 km E-W × 5.5 km N-S at London latitude) and a
+# silently wrong spacing claim.
+_WGS84_TO_BNG = Transformer.from_crs(
+    "EPSG:4326", "EPSG:27700", always_xy=True)
+
+
+def project_to_bng(lat, lng):
+    """Return (easting_m, northing_m) on British National Grid for (lat, lng)."""
+    east, north = _WGS84_TO_BNG.transform(lng, lat)  # always_xy: input (lng, lat)
+    return east, north
 
 ROOT = Path(__file__).resolve().parent.parent
 M25_TXNS = ROOT / "data" / "m25_transactions_epc.parquet"
@@ -50,9 +65,13 @@ JOURNEY_TIMES = ROOT / "data" / "outcode_journey_times.json"     # V2-4 proper
 OUT_PREDICTIONS = ROOT / "data" / "v2_predictions.parquet"
 OUT_METRICS = ROOT / "analysis" / "v2_model_metrics.json"
 
-# verde.BlockKFold params. 0.05° ≈ 5 km blocks across the M25's ~75x75 km
-# footprint -> ~225 blocks, plenty of headroom for 5 folds.
-CV_SPACING_DEG = 0.05
+# verde.BlockKFold params. We project (lat, lng) to British National Grid
+# (EPSG:27700) metres before passing to verde — geographic degrees would be
+# anisotropic at London's latitude (0.05° lng ≈ 3.5 km, 0.05° lat ≈ 5.5 km).
+# V2-3 /review fix: the prior 0.05° spacing-in-degrees gave 1.6:1 stretched
+# blocks; spacing-in-metres on projected coords gives square blocks. 5000 m
+# across the M25's ~75x75 km footprint -> ~225 blocks, plenty for 5 folds.
+CV_SPACING_M = 5000  # 5 km in BNG metres
 CV_N_SPLITS = 5
 CV_SEED = 42
 
@@ -206,20 +225,26 @@ def load_data():
 
 
 def assign_spatial_folds(txns, centroids):
-    """Outcode-level BlockKFold -> per-transaction fold id."""
+    """Outcode-level BlockKFold -> per-transaction fold id.
+
+    V2-3 /review fix: projects centroids to British National Grid (EPSG:27700)
+    metres before passing to verde. The prior version passed (lng, lat) in
+    degrees and treated them as if metric; that gave anisotropic 1.6:1 blocks
+    at London latitude. BNG eastings/northings are honestly metric so a
+    square 5 km spacing actually means 5 km E-W AND 5 km N-S.
+    """
     unique_outcodes = sorted(txns["outcode"].unique())
     coords = np.array([
-        [centroids[o]["lng"], centroids[o]["lat"]] for o in unique_outcodes
+        project_to_bng(centroids[o]["lat"], centroids[o]["lng"])
+        for o in unique_outcodes
     ])
-    # verde wants (easting, northing) i.e. (lng, lat). spacing is in the same
-    # unit — degrees here.
     bkf = verde.BlockKFold(
-        spacing=CV_SPACING_DEG, n_splits=CV_N_SPLITS,
+        spacing=CV_SPACING_M, n_splits=CV_N_SPLITS,
         shuffle=True, random_state=CV_SEED,
     )
     outcode_to_fold = {}
     # verde.BlockKFold follows sklearn's split(X, ...) convention: X is
-    # (n_samples, 2) with columns (longitude, latitude).
+    # (n_samples, 2). With BNG, columns are (easting_m, northing_m).
     for fold_id, (_train_idx, test_idx) in enumerate(bkf.split(coords)):
         for idx in test_idx:
             outcode_to_fold[unique_outcodes[idx]] = fold_id
@@ -354,7 +379,7 @@ def main():
         ] + ["jt_min_peak_min", "jt_mean_peak_min"],
         "cv": {
             "method": "verde.BlockKFold",
-            "spacing_deg": CV_SPACING_DEG,
+            "spacing_m_bng": CV_SPACING_M,
             "n_splits": CV_N_SPLITS,
             "shuffle": True,
             "random_state": CV_SEED,

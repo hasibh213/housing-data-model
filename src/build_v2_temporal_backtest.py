@@ -134,28 +134,56 @@ def main():
           f"{len(train_txns):,}")
 
     # ----- features + log-target -----
+    # V2-3 /review fix: drop V2-4 journey-time features from the backtest.
+    # The TfL Journey Planner journey-times are pinned to a 2026-06-01 travel
+    # date (post-Crossrail, post-NLE-Battersea, post-Elizabeth-Line-through).
+    # Including them in a model claiming to 'predict 2024 appreciation from
+    # 2019 residuals' would be forward-looking leakage — the model knows
+    # which areas had Crossrail by 2024, which is part of what 'appreciation'
+    # is supposed to be testing. Backtest uses only the always-historical
+    # feature set: categoricals + V2-3 polynomial spatial + V2-4-lite
+    # haversine to nearest 2024-era station list.
+    BACKTEST_NUM_FEATURES = [f for f in bvm.NUM_FEATURES
+                             if not f.startswith("jt_")]
+    print(f"  backtest feature set: {len(bvm.CAT_FEATURES)} categorical + "
+          f"{len(BACKTEST_NUM_FEATURES)} numeric (dropped "
+          f"{len(bvm.NUM_FEATURES) - len(BACKTEST_NUM_FEATURES)} jt_* "
+          f"forward-looking features)")
     cats = train_txns[bvm.CAT_FEATURES].fillna("__missing__").astype(str)
     enc = OrdinalEncoder(
         handle_unknown="use_encoded_value", unknown_value=-1, dtype=np.int32)
     X_cat = pd.DataFrame(
         enc.fit_transform(cats), columns=bvm.CAT_FEATURES,
         index=train_txns.index)
-    X = pd.concat([X_cat, train_txns[bvm.NUM_FEATURES]], axis=1)
+    X = pd.concat([X_cat, train_txns[BACKTEST_NUM_FEATURES]], axis=1)
     y_raw = train_txns["price_per_sqm"].astype(float).values
     y_fit = np.log(y_raw) if bvm.TARGET_LOG_TRANSFORM else y_raw
 
     # ----- spatial CV on the truncated training set -----
+    # V2-3 /review fix: project to BNG (mirrors build_v2_model.assign_spatial_folds).
+    # Geographic degrees as if metric produced anisotropic 1.6:1 blocks at
+    # London latitude.
     unique_outcodes = sorted(train_txns["outcode"].unique())
     coords = np.array([
-        [centroids[o]["lng"], centroids[o]["lat"]] for o in unique_outcodes])
-    bkf = verde.BlockKFold(spacing=bvm.CV_SPACING_DEG,
+        bvm.project_to_bng(centroids[o]["lat"], centroids[o]["lng"])
+        for o in unique_outcodes])
+    bkf = verde.BlockKFold(spacing=bvm.CV_SPACING_M,
                            n_splits=bvm.CV_N_SPLITS,
                            shuffle=True, random_state=bvm.CV_SEED)
     outcode_to_fold = {}
     for fold_id, (_train, test) in enumerate(bkf.split(coords)):
         for idx in test:
             outcode_to_fold[unique_outcodes[idx]] = fold_id
-    train_txns["fold"] = train_txns["outcode"].map(outcode_to_fold)
+    # V2-3 /review fix: mirror build_v2_model.assign_spatial_folds's
+    # missing-outcode assertion. Without it, verde silently dropping any
+    # outcode would yield NaN in fold, the != fold_id mask becomes False
+    # for those rows, and the model trains on a partial set without warning.
+    missing = [o for o in unique_outcodes if o not in outcode_to_fold]
+    if missing:
+        raise RuntimeError(
+            f"BlockKFold left {len(missing)} outcodes unassigned in the "
+            f"temporal backtest: {missing[:5]}{'...' if len(missing) > 5 else ''}")
+    train_txns["fold"] = train_txns["outcode"].map(outcode_to_fold).astype(int)
 
     print(f"  spatial-CV folds on training set:")
     for fold_id, n in train_txns["fold"].value_counts().sort_index().items():

@@ -39,17 +39,14 @@ import duckdb
 import numpy as np
 import pandas as pd
 
-import ppd  # haversine_km for the Zone-1 distance axis
-
 ROOT = Path(__file__).resolve().parent.parent
 PREDICTIONS = ROOT / "data" / "v2_predictions.parquet"
 TXNS_EPC = ROOT / "data" / "m25_transactions_epc.parquet"
+M25_PARQUET = ROOT / "data" / "m25.parquet"  # raw PPD (no EPC join)
 CENTROIDS = ROOT / "data" / "outcode_centroids.json"
 EVENTS = ROOT / "data" / "events.json"
 OUT = ROOT / "analysis" / "v2_placebo.json"
 
-# Charing Cross — the conventional London centre / "Zone 1 anchor".
-ZONE1 = (51.5074, -0.1278)
 K_PLACEBO = 20             # top-K most-similar non-treated outcodes
 BOOTSTRAP_N = 1000
 BOOTSTRAP_SEED = 42
@@ -102,19 +99,24 @@ def main():
     print(f"Candidate placebo pool: {len(candidate_outcodes)} outcodes "
           f"(of {len(all_outcodes)} total)")
 
-    # ----- 5-axis features per outcode -----
-    # 1. baseline £/m² — pre-2008 mean (no EPC era; least confounded by
-    #    treatment effects since most events post-date 2008)
+    # ----- 4-axis features per outcode (V2-3 /review fix) -----
+    # 1. baseline_price_log — pre-2008 median sale price (LOG-£) from raw PPD,
+    #    NOT EPC-joined. Previous version used £/m² from m25_transactions_epc
+    #    which is forward-conditional on having a later EPC. Raw price has its
+    #    own confound (composition), but composition is partially captured by
+    #    axis #2 (pct_flat). Log-transform handles the skew across outcodes.
     # 2. pct_flat — share of transactions that are flats (property_type='F')
-    # 3. mean_age_year — derived from EPC construction_age_band (categorical
-    #    bands map to mid-year numeric)
-    # 4. dist_zone1_km — Charing Cross haversine
-    # 5. epc_match_rate — has_epc share per outcode
+    # 3. mean_age_year — derived from EPC construction_age_band (mid-year)
+    # 4. epc_match_rate — has_epc share per outcode
+    #
+    # REMOVED axis: dist_zone1_km. It was collinear with the V2-4 journey-time
+    # features the GBT model uses — selecting placebos on a subset of model
+    # features guarantees they look similar in feature space, exactly where
+    # residuals get determined. Dropping it preserves independence of the
+    # honesty gate from the model's spatial input.
     def midyear(band):
         if not isinstance(band, str):
             return np.nan
-        # bands are like '1900-1929', '1965-1975', 'England and Wales:
-        # before 1900', etc.
         digits = [int(s) for s in band.replace("-", " ").split() if s.isdigit()]
         if not digits:
             return 1900 if "before" in band.lower() else np.nan
@@ -125,32 +127,29 @@ def main():
     txns_with_age["is_flat"] = (txns_with_age["property_type"] == "F").astype(int)
     txns_with_age["is_match"] = txns_with_age["has_epc"].astype(int)
 
+    # Pre-2008 baseline from RAW PPD (no EPC join, no forward-conditioning).
     pre08_baseline = duckdb.sql(f"""
-        SELECT outcode, median(price_per_sqm) AS baseline_pricesqm
-        FROM '{TXNS_EPC}'
-        WHERE year < 2008 AND price_per_sqm IS NOT NULL AND price_per_sqm > 0
+        SELECT outcode,
+               ln(median(CAST(price AS DOUBLE))) AS baseline_price_log
+        FROM '{M25_PARQUET}'
+        WHERE year < 2008 AND price IS NOT NULL AND price > 0
         GROUP BY outcode
-    """).df().set_index("outcode")["baseline_pricesqm"]
+    """).df().set_index("outcode")["baseline_price_log"]
 
     feat_df = txns_with_age.groupby("outcode").agg(
         pct_flat=("is_flat", "mean"),
         mean_age=("age_year", "mean"),
         epc_match_rate=("is_match", "mean"),
     )
-    feat_df["baseline_pricesqm"] = pre08_baseline.reindex(feat_df.index)
-    feat_df["dist_zone1_km"] = pd.Series({
-        oc: ppd.haversine_km(c["lat"], c["lng"], *ZONE1)
-        for oc, c in centroids.items()
-    }).reindex(feat_df.index)
+    feat_df["baseline_price_log"] = pre08_baseline.reindex(feat_df.index)
 
     feat_df = feat_df.dropna(subset=[
-        "baseline_pricesqm", "pct_flat", "mean_age",
-        "dist_zone1_km", "epc_match_rate",
+        "baseline_price_log", "pct_flat", "mean_age", "epc_match_rate",
     ])
-    print(f"\nFeature matrix: {len(feat_df)} outcodes with all 5 axes")
+    print(f"\nFeature matrix: {len(feat_df)} outcodes with all 4 axes")
 
-    feature_cols = ["baseline_pricesqm", "pct_flat", "mean_age",
-                    "dist_zone1_km", "epc_match_rate"]
+    feature_cols = ["baseline_price_log", "pct_flat", "mean_age",
+                    "epc_match_rate"]
 
     # ----- z-score the features for fair Euclidean distance -----
     mu = feat_df[feature_cols].mean()
@@ -171,8 +170,9 @@ def main():
     placebo_outcodes = nearest.index.tolist()
     print(f"\nTop {K_PLACEBO} matched placebo outcodes:")
     for oc, d in nearest.items():
+        baseline_price = np.exp(feat_df.loc[oc, 'baseline_price_log'])
         print(f"  {oc:<6} dist_to_treated_centroid={d:.3f}  "
-              f"baseline=£{feat_df.loc[oc,'baseline_pricesqm']:,.0f}/m²")
+              f"baseline_price=£{baseline_price:,.0f}")
 
     # ----- residual stats: treated vs placebo -----
     treated_resid = treated["residual"].values
@@ -189,16 +189,38 @@ def main():
     print(f"  Placebo set:   n={len(placebo_resid):>9,}  "
           f"mean_residual={placebo_mean:+,.1f} £/m²")
 
-    # ----- bootstrap 95% CI on placebo mean -----
-    print(f"\nBootstrapping placebo mean ({BOOTSTRAP_N} resamples) ...")
+    # ----- cluster bootstrap 95% CI on placebo mean -----
+    # V2-3 /review fix: residuals within an outcode are highly correlated
+    # (shared centroid + features + spatial fixed effect). i.i.d. row-level
+    # resampling treats ~278k transactions as ~278k independent observations
+    # and produces a bootstrap SE of σ/√n that is ~120× too small. Honest
+    # uncertainty comes from resampling the ~K=20 placebo outcodes as a unit.
+    # Result: a CI roughly √(rows / outcodes) ≈ 100× wider, almost certainly
+    # straddling zero — which is the right behaviour given how few clusters
+    # are actually in the placebo.
+    print(f"\nCluster-bootstrapping placebo mean ({BOOTSTRAP_N} resamples, "
+          f"outcode-clustered) ...")
     rng = np.random.default_rng(BOOTSTRAP_SEED)
     boots = np.empty(BOOTSTRAP_N)
-    n = len(placebo_resid)
+    # Pre-collect placebo residuals grouped by outcode (each outcode is one
+    # cluster).
+    placebo_by_outcode = {
+        oc: grp["residual"].values
+        for oc, grp in placebo.groupby("outcode")
+    }
+    cluster_keys = list(placebo_by_outcode.keys())
+    n_clusters = len(cluster_keys)
     for i in range(BOOTSTRAP_N):
-        idx = rng.integers(0, n, size=n)
-        boots[i] = placebo_resid[idx].mean()
+        # Sample WITH REPLACEMENT at the cluster level, then pool all the
+        # sampled-cluster residuals for the mean.
+        sampled = rng.choice(n_clusters, size=n_clusters, replace=True)
+        pooled = np.concatenate([
+            placebo_by_outcode[cluster_keys[k]] for k in sampled
+        ])
+        boots[i] = pooled.mean()
     ci_low, ci_high = float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))
-    print(f"  Placebo mean 95% CI: [{ci_low:+,.1f}, {ci_high:+,.1f}] £/m²")
+    print(f"  Placebo mean 95% CI (cluster bootstrap on {n_clusters} outcodes): "
+          f"[{ci_low:+,.1f}, {ci_high:+,.1f}] £/m²")
 
     # ----- absolute floor: 5% of placebo's median local £/m² -----
     placebo_median_local_pricesqm = float(np.median(placebo["price_per_sqm"]))
@@ -213,7 +235,14 @@ def main():
     below_treated_third = placebo_abs < treated_third
     below_floor = placebo_abs < absolute_floor
     more_lenient_pass = below_treated_third or below_floor
-    overall_pass = ci_straddles_zero and more_lenient_pass
+    # V2-3 /review fix: explicit direction check. The design's premise is
+    # 'transport-event areas trade ABOVE their hedonic baseline' i.e. positive
+    # treated residual. A negative treated_mean falsifies the premise and must
+    # not be laundered into a 'pass' by the abs()-based magnitude check.
+    treated_direction_ok = treated_mean > 0
+    overall_pass = (ci_straddles_zero
+                    and more_lenient_pass
+                    and treated_direction_ok)
 
     print(f"\n{'='*68}")
     print(f"Placebo pass condition")
@@ -227,7 +256,10 @@ def main():
     print(f"      |placebo| ({placebo_abs:,.1f}) < absolute floor "
           f"({absolute_floor:,.1f}):  "
           f"{'PASS' if below_floor else 'FAIL'}")
-    print(f"  (a) AND (b lenient):                          "
+    print(f"  (c) treated direction is positive "
+          f"(treated_mean={treated_mean:+,.1f}):  "
+          f"{'PASS' if treated_direction_ok else 'FAIL (premise falsified)'}")
+    print(f"  (a) AND (b lenient) AND (c):                  "
           f"{'PASS' if overall_pass else 'FAIL'}")
 
     if not overall_pass:
@@ -274,11 +306,14 @@ def main():
             "below_treated_third": below_treated_third,
             "below_absolute_floor": below_floor,
             "absolute_floor_pricesqm": absolute_floor,
+            "treated_direction_ok": treated_direction_ok,
             "overall_pass": overall_pass,
         },
         "bootstrap": {
             "n_resamples": BOOTSTRAP_N,
             "seed": BOOTSTRAP_SEED,
+            "method": "cluster_outcode",
+            "n_clusters": int(n_clusters),
         },
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)

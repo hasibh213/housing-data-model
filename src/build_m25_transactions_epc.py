@@ -104,70 +104,85 @@ def main():
     ]
     epc_df["join_key"] = epc_df["postcode"] + "|" + epc_df["addr_key"]
 
-    # ----- aggregate per (postcode, addr_key) BEFORE joining to PPD -----
-    # Median floor area; floor-area disagreement; certificate count.
-    print("Aggregating EPC per property ...")
-    agg = epc_df.groupby("join_key").agg(
-        epc_count=("certificate_number", "size"),
-        epc_median_floor_area=("total_floor_area", "median"),
-        _fa_min=("total_floor_area", "min"),
-        _fa_max=("total_floor_area", "max"),
-    ).reset_index()
-    agg["epc_floor_area_disagreement_pct"] = (
-        (agg["_fa_max"] - agg["_fa_min"]) / agg["epc_median_floor_area"]
-    ).where(agg["epc_count"] > 1, 0.0)
-    agg = agg.drop(columns=["_fa_min", "_fa_max"])
-
-    # ----- DuckDB join: PPD LEFT JOIN EPC, pick nearest-date per txn -----
-    # Register the two DataFrames so DuckDB can do the heavy work.
-    print("Joining PPD <-> EPC (date-nearest per transaction) ...")
+    # ----- V2-3 /review fix: point-in-time EPC join -----
+    # The previous join picked the NEAREST EPC by date in either direction —
+    # which back-applied future EPC floor areas to pre-2008 (and other earlier)
+    # sales, silently using post-sale building surveys to define the training
+    # target. For converted / extended / re-built properties the back-applied
+    # floor area is factually wrong, contaminating £/m² for ~1.4M training
+    # rows.
+    #
+    # The honest rule: a sale's EPC features must come from an EPC that
+    # EXISTED at sale time (inspection_date <= sale_date). For sales with no
+    # such EPC, has_epc = False — the model treats them as no-EPC. Pre-2011
+    # sales lose has_epc = True entirely (no EPCs predate them), which
+    # roughly halves the matched training set — that drop is honest signal,
+    # not a regression.
+    print("Joining PPD <-> EPC (point-in-time: inspection_date <= sale_date) ...")
     con = duckdb.connect()
     con.register("ppd_df", ppd_df)
     con.register("epc_df", epc_df[[
-        "certificate_number", "inspection_date", "current_energy_rating",
-        "current_energy_efficiency", "epc_property_type",
-        "construction_age_band", "built_form", "tenure", "transaction_type",
-        "uprn", "join_key",
+        "certificate_number", "inspection_date", "total_floor_area",
+        "current_energy_rating", "current_energy_efficiency",
+        "epc_property_type", "construction_age_band", "built_form",
+        "tenure", "transaction_type", "uprn", "join_key",
     ]])
-    con.register("agg_df", agg)
 
     con.sql(f"""
         COPY (
-            WITH joined AS (
+            WITH valid_epcs AS (
+                -- EPCs in force at sale time: inspection_date <= sale_date.
+                -- This is the V2-3 /review point-in-time guard.
                 SELECT
-                    p.*,
-                    e.certificate_number,
-                    e.inspection_date,
-                    e.current_energy_rating,
-                    e.current_energy_efficiency,
-                    e.epc_property_type,
-                    e.construction_age_band,
-                    e.built_form,
-                    e.tenure,
+                    p.transaction_id, p.date AS sale_date, p.join_key,
+                    e.certificate_number, e.inspection_date,
+                    e.total_floor_area,
+                    e.current_energy_rating, e.current_energy_efficiency,
+                    e.epc_property_type, e.construction_age_band,
+                    e.built_form, e.tenure,
                     e.transaction_type AS epc_transaction_type,
                     e.uprn AS epc_uprn,
-                    -- nearest-date rank per PPD transaction. CAST both sides
-                    -- to DATE: production parquets already are DATE but the
-                    -- test fixture's parquet has VARCHAR / TIMESTAMP, so
-                    -- date_diff fails without the cast.
-                    row_number() OVER (
-                        PARTITION BY p.transaction_id
-                        ORDER BY abs(date_diff('day',
-                                               CAST(p.date AS DATE),
-                                               CAST(e.inspection_date AS DATE))) NULLS LAST
-                    ) AS _rn
+                    date_diff('day',
+                              CAST(e.inspection_date AS DATE),
+                              CAST(p.date AS DATE)) AS epc_date_diff_days
                 FROM ppd_df p
-                LEFT JOIN epc_df e ON p.join_key = e.join_key
+                JOIN epc_df e ON p.join_key = e.join_key
+                WHERE CAST(e.inspection_date AS DATE) <= CAST(p.date AS DATE)
             ),
-            picked AS (
-                SELECT * FROM joined WHERE _rn = 1
-            )
+            -- Per-transaction aggregates over ONLY the in-force EPCs.
+            per_txn_agg AS (
+                SELECT
+                    transaction_id,
+                    count(*) AS epc_count,
+                    median(total_floor_area) AS epc_median_floor_area,
+                    CASE
+                        WHEN count(*) > 1 AND median(total_floor_area) > 0
+                        THEN (max(total_floor_area) - min(total_floor_area))
+                             / median(total_floor_area)
+                        ELSE 0
+                    END AS epc_floor_area_disagreement_pct
+                FROM valid_epcs
+                WHERE total_floor_area IS NOT NULL AND total_floor_area > 0
+                GROUP BY transaction_id
+            ),
+            -- Pick the most recent in-force EPC per transaction (the EPC that
+            -- was effectively current at sale). With inspection_date <= sale_date
+            -- the smallest epc_date_diff_days is the most recent.
+            ranked AS (
+                SELECT v.*,
+                       row_number() OVER (
+                           PARTITION BY v.transaction_id
+                           ORDER BY v.epc_date_diff_days ASC
+                       ) AS _rn
+                FROM valid_epcs v
+            ),
+            picked AS (SELECT * FROM ranked WHERE _rn = 1)
             SELECT
-                pk.transaction_id, pk.price, pk.date, pk.year,
-                pk.postcode, pk.outcode, pk.area,
-                pk.paon, pk.saon, pk.street, pk.locality,
-                pk.property_type, pk.old_new, pk.duration, pk.ppd_category,
-                -- EPC features (NULL where unmatched)
+                p.transaction_id, p.price, p.date, p.year,
+                p.postcode, p.outcode, p.area,
+                p.paon, p.saon, p.street, p.locality,
+                p.property_type, p.old_new, p.duration, p.ppd_category,
+                -- EPC features (NULL where no in-force EPC at sale)
                 pk.certificate_number          AS epc_certificate_number,
                 pk.inspection_date             AS epc_inspection_date,
                 pk.current_energy_rating       AS epc_current_energy_rating,
@@ -185,13 +200,12 @@ def main():
                                                AS epc_floor_area_disagrees,
                 pk.certificate_number IS NOT NULL              AS has_epc,
                 CASE WHEN a.epc_median_floor_area > 0
-                     THEN pk.price / a.epc_median_floor_area
+                     THEN p.price / a.epc_median_floor_area
                      ELSE NULL END             AS price_per_sqm,
-                date_diff('day',
-                          CAST(pk.inspection_date AS DATE),
-                          CAST(pk.date AS DATE))                 AS epc_date_diff_days
-            FROM picked pk
-            LEFT JOIN agg_df a ON pk.join_key = a.join_key
+                pk.epc_date_diff_days
+            FROM ppd_df p
+            LEFT JOIN picked pk ON p.transaction_id = pk.transaction_id
+            LEFT JOIN per_txn_agg a ON p.transaction_id = a.transaction_id
         ) TO '{OUT}' (FORMAT parquet)
     """)
 

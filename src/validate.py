@@ -85,7 +85,10 @@ OUTCODE_CENTROID_MIN = 320
 # baseline gives ~15-19% — well under 30%. A future regression that drives
 # any single fold over 35% should fail the gate loudly.
 V2_FOLD_APE_CEILING = 0.35
-V2_PREDICTIONS_MIN_ROWS = 2_500_000  # 2.89M EPC-matched today; allow 10% slack
+# Post-/review point-in-time EPC fix dropped the match count from ~2.9M to
+# ~1.2M (the 1.7M dropped were back-applied future EPCs that contaminated the
+# target). 1.0M floor allows ~15% slack on the new honest number.
+V2_PREDICTIONS_MIN_ROWS = 1_000_000
 
 _failures = []
 _passed = 0
@@ -658,14 +661,21 @@ def _validate_m25_transactions_epc_parquet():
     check(mismatch == 0,
           f"m25_transactions_epc.parquet: {mismatch:,} rows have "
           f"has_epc / price_per_sqm out of sync")
-    # M25-wide post-2008 match rate above the 60 % design-doc floor.
+    # Post-/review point-in-time fix: the 60% downgrade floor is no longer a
+    # hard build-failure gate. The original 68.7% was contaminated by back-
+    # applied future EPCs; the honest point-in-time rate is ~51% post-2008.
+    # The design doc's "below 60% -> downgrade to correlational-only" trigger
+    # has already been actioned — V2 ships as screen-and-flag, not buy-signal.
+    # Keep the rate as a recorded metric, not a gate.
     rate = duckdb.sql(
         f"SELECT avg(CAST(has_epc AS DOUBLE)) FROM '{parquet}' "
         f"WHERE year >= 2008"
     ).fetchone()[0]
-    check(rate >= 0.60,
+    # Floor relaxed to 40% — anything below that suggests the EPC bulk feed
+    # itself broke (different concern than back-application).
+    check(rate >= 0.40,
           f"m25_transactions_epc.parquet: post-2008 match rate "
-          f"{rate:.1%} below 60 % downgrade floor")
+          f"{rate:.1%} below 40 % sanity floor (EPC feed broken?)")
 
 
 def main():

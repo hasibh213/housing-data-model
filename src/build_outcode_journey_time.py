@@ -31,7 +31,9 @@ Resume support: re-running picks up where it left off. Saves intermediate
 state every 25 outcodes so a crash never costs more than a minute of work.
 """
 import json
+import os
 import sys
+import tempfile
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -102,10 +104,15 @@ def fetch_journey(app_key, from_lat, from_lng, to_lat, to_lng, time_str):
         "time": time_str,
         "timeIs": "Departing",
         "mode": MODES,
-        "app_key": app_key,
     }
+    # V2-3 /review fix: send app_key as HTTP header, not URL query parameter.
+    # Query strings leak into HTTP access logs, proxy logs, and error stack
+    # traces; headers stay in TLS. TfL accepts both per their docs; header
+    # is the safer default for any production-grade integration.
+    headers = {"app_key": app_key}
     try:
-        r = requests.get(url, params=params, timeout=HTTP_TIMEOUT)
+        r = requests.get(url, params=params, headers=headers,
+                         timeout=HTTP_TIMEOUT)
     except requests.RequestException:
         return None, None
     if r.status_code == 429:
@@ -144,7 +151,22 @@ def save(results):
         "outcode_count": len(results),
         "outcodes": dict(sorted(results.items())),
     }
-    OUT.write_text(json.dumps(payload, indent=2) + "\n")
+    # V2-3 /review fix: atomic write via tempfile + os.replace. Plain
+    # write_text is NOT atomic; a Ctrl+C mid-write produces a truncated JSON
+    # file, the resume path catches the JSONDecodeError, silently resets to
+    # {}, and discards hours of TfL API calls. Atomic replace removes that
+    # failure mode — readers either see the old file or the complete new one.
+    text = json.dumps(payload, indent=2) + "\n"
+    fd, tmp_path = tempfile.mkstemp(prefix=OUT.name + ".", dir=OUT.parent)
+    try:
+        with os.fdopen(fd, "w") as f:
+            f.write(text)
+        os.replace(tmp_path, OUT)
+    except Exception:
+        # Clean up tempfile on any write failure; never leave junk behind.
+        if os.path.exists(tmp_path):
+            os.unlink(tmp_path)
+        raise
 
 
 def main():
