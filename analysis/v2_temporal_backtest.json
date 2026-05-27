@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-05-27T10:10:07Z",
+  "generated_utc": "2026-05-27T13:36:58Z",
   "split": {
     "T": 2019,
     "T_plus_N": 2024,
@@ -15,9 +15,9 @@
   },
   "correlation": {
     "n_outcodes": 290,
-    "spearman_rho": -0.12998153653883293,
-    "parametric_p_two_sided": 0.02687395342573704,
-    "permutation_p_one_sided": 0.989010989010989,
+    "spearman_rho": -0.09710206074860048,
+    "parametric_p_two_sided": 0.09887160031205344,
+    "permutation_p_one_sided": 0.958041958041958,
     "permutation_n": 1000,
     "permutation_seed": 42
   },
@@ -29,7 +29,7 @@
   "per_outcode": [
     {
       "outcode": "BR1",
-      "mean_residual_at_T": -326.59622858236423,
+      "mean_residual_at_T": -13.00278182507398,
       "n_at_T": 685,
       "median_pricesqm_T": 4816.467889908256,
       "median_pricesqm_TN": 5516.959064327485,
@@ -37,7 +37,7 @@
     },
     {
       "outcode": "BR2",
-      "mean_residual_at_T": -370.1663176466035,
+      "mean_residual_at_T": 173.27755941404615,
       "n_at_T": 654,
       "median_pricesqm_T": 4948.484848484848,
       "median_pricesqm_TN": 5638.584474885844,
@@ -45,7 +45,7 @@
     },
     {
       "outcode": "BR3",
-      "mean_residual_at_T": 389.68023094650584,
+      "mean_residual_at_T": 372.93511366510376,
       "n_at_T": 663,
       "median_pricesqm_T": 5268.90756302521,
       "median_pricesqm_TN": 5841.584158415842,
@@ -53,7 +53,7 @@
     },
     {
       "outcode": "BR4",
-      "mean_residual_at_T": -182.12678062906713,
+      "mean_residual_at_T": 218.23626698435297,
       "n_at_T": 235,
       "median_pricesqm_T": 4986.363636363636,
       "median_pricesqm_TN": 5615.856962253928,
@@ -61,7 +61,7 @@
     },
     {
       "outcode": "BR5",
-      "mean_residual_at_T": -439.1539017218699,
+      "mean_residual_at_T": -648.0560517769838,
       "n_at_T": 439,
       "median_pricesqm_T": 4225.352112676056,
       "median_pricesqm_TN": 5054.951690821256,
@@ -69,7 +69,7 @@
     },
     {
       "outcode": "BR6",
-      "mean_residual_at_T": 440.8028302050921,
+      "mean_residual_at_T": 624.2792825972741,
       "n_at_T": 612,
       "median_pricesqm_T": 5014.3678160919535,
       "median_pricesqm_TN": 5743.801652892562,
@@ -77,7 +77,7 @@
     },
     {
       "outcode": "BR7",
-      "mean_residual_at_T": 802.2175862166114,
+      "mean_residual_at_T": 918.5194816179641,
       "n_at_T": 285,
       "median_pricesqm_T": 5486.486486486487,
       "median_pricesqm_TN": 6199.557522123894,
@@ -85,7 +85,7 @@
     },
     {
       "outcode": "BR8",
-      "mean_residual_at_T": -400.7840425550755,
+      "mean_residual_at_T": -732.7609925009921,
       "n_at_T": 297,
       "median_pricesqm_T": 4166.666666666667,
       "median_pricesqm_TN": 4684.175531914894,
@@ -93,7 +93,7 @@
     },
     {
       "outcode": "CR0",
-      "mean_residual_at_T": -64.38778693041878,
+      "mean_residual_at_T": 27.844434428919605,
       "n_at_T": 1606,
       "median_pricesqm_T": 4621.904101446404,
       "median_pricesqm_TN": 4830.5084745762715,
@@ -101,7 +101,7 @@
     },
     {
       "outcode": "CR2",
-      "mean_residual_at_T": 850.223269129776,
+      "mean_residual_at_T": 913.9451766218144,
       "n_at_T": 685,
       "median_pricesqm_T": 4788.732394366197,
       "median_pricesqm_TN": 5017.543859649123,
@@ -109,7 +109,7 @@
     },
     {
       "outcode": "CR3",
-      "mean_residual_at_T": -9.740466828612256,
+      "mean_residual_at_T": -390.25531685684297,
       "n_at_T": 372,
       "median_pricesqm_T": 4351.05785958808,
       "median_pricesqm_TN": 4792.740549828179,
@@ -117,7 +117,7 @@
     },
     {
       "outcode": "CR4",
-      "mean_residual_at_T": 134.07446989700563,
+      "mean_residual_at_T": -487.15186565780647,
       "n_at_T": 481,
       "median_pricesqm_T": 4666.666666666667,
       "median_pricesqm_TN": 5322.580645161291,
@@ -125,7 +125,7 @@
     },
     {
       "outcode": "CR5",
-      "mean_residual_at_T": -321.67898270293307,
+      "mean_residual_at_T": -263.3721676906856,
       "n_at_T": 537,
       "median_pricesqm_T": 4687.5,
       "median_pricesqm_TN": 5154.639175257732,
@@ -133,7 +133,7 @@
     },
     {
       "outcode": "CR6",
-      "mean_residual_at_T": 280.1459117855125,
+      "mean_residual_at_T": 523.5855602816008,
       "n_at_T": 155,
       "median_pricesqm_T": 4883.720930232558,
       "median_pricesqm_TN": 5333.333333333333,
@@ -141,7 +141,7 @@
     },
     {
       "outcode": "CR7",
-      "mean_residual_at_T": -515.1764296114111,
+      "mean_residual_at_T": -386.5230933861167,
       "n_at_T": 362,
       "median_pricesqm_T": 4069.06512605042,
       "median_pricesqm_TN": 4477.101845522899,
@@ -149,7 +149,7 @@
     },
     {
       "outcode": "CR8",
-      "mean_residual_at_T": 427.6986030345019,
+      "mean_residual_at_T": 298.3124829864814,
       "n_at_T": 449,
       "median_pricesqm_T": 4572.0,
       "median_pricesqm_TN": 4973.23447742822,
@@ -157,7 +157,7 @@
     },
     {
       "outcode": "DA1",
-      "mean_residual_at_T": -471.3507158833398,
+      "mean_residual_at_T": -423.1796630780493,
       "n_at_T": 878,
       "median_pricesqm_T": 3849.3150684931506,
       "median_pricesqm_TN": 4562.341069291129,
@@ -165,7 +165,7 @@
     },
     {
       "outcode": "DA10",
-      "mean_residual_at_T": -276.59592204586215,
+      "mean_residual_at_T": -333.64955642934376,
       "n_at_T": 83,
       "median_pricesqm_T": 3411.764705882353,
       "median_pricesqm_TN": 4166.666666666667,
@@ -173,7 +173,7 @@
     },
     {
       "outcode": "DA11",
-      "mean_residual_at_T": 614.1518219718204,
+      "mean_residual_at_T": 386.350025855953,
       "n_at_T": 192,
       "median_pricesqm_T": 3315.340909090909,
       "median_pricesqm_TN": 3571.4285714285716,
@@ -181,7 +181,7 @@
     },
     {
       "outcode": "DA12",
-      "mean_residual_at_T": -424.48142873932295,
+      "mean_residual_at_T": -264.7295929278184,
       "n_at_T": 525,
       "median_pricesqm_T": 3315.7894736842104,
       "median_pricesqm_TN": 3953.5383029886634,
@@ -189,7 +189,7 @@
     },
     {
       "outcode": "DA14",
-      "mean_residual_at_T": 4.253981835912294,
+      "mean_residual_at_T": -155.86399444176905,
       "n_at_T": 285,
       "median_pricesqm_T": 4370.967741935484,
       "median_pricesqm_TN": 5115.384615384615,
@@ -197,7 +197,7 @@
     },
     {
       "outcode": "DA15",
-      "mean_residual_at_T": 353.1014485743936,
+      "mean_residual_at_T": 263.0187715503793,
       "n_at_T": 452,
       "median_pricesqm_T": 4779.235382308845,
       "median_pricesqm_TN": 5625.0,
@@ -205,7 +205,7 @@
     },
     {
       "outcode": "DA16",
-      "mean_residual_at_T": 203.95111784760044,
+      "mean_residual_at_T": 66.53268451657685,
       "n_at_T": 399,
       "median_pricesqm_T": 4500.0,
       "median_pricesqm_TN": 5157.417582417582,
@@ -213,7 +213,7 @@
     },
     {
       "outcode": "DA17",
-      "mean_residual_at_T": 175.41778677967176,
+      "mean_residual_at_T": -115.3491301082587,
       "n_at_T": 218,
       "median_pricesqm_T": 3782.4919441460797,
       "median_pricesqm_TN": 4510.63829787234,
@@ -221,7 +221,7 @@
     },
     {
       "outcode": "DA18",
-      "mean_residual_at_T": -486.2596762835797,
+      "mean_residual_at_T": -604.6832000656967,
       "n_at_T": 18,
       "median_pricesqm_T": 3013.4856300663228,
       "median_pricesqm_TN": 3043.478260869565,
@@ -229,7 +229,7 @@
     },
     {
       "outcode": "DA2",
-      "mean_residual_at_T": 12.205450303715068,
+      "mean_residual_at_T": 322.5546401129959,
       "n_at_T": 277,
       "median_pricesqm_T": 3961.038961038961,
       "median_pricesqm_TN": 4608.833129334966,
@@ -237,7 +237,7 @@
     },
     {
       "outcode": "DA3",
-      "mean_residual_at_T": 527.8478759610288,
+      "mean_residual_at_T": 612.7510553146603,
       "n_at_T": 56,
       "median_pricesqm_T": 4154.761904761905,
       "median_pricesqm_TN": 4763.1578947368425,
@@ -245,7 +245,7 @@
     },
     {
       "outcode": "DA5",
-      "mean_residual_at_T": 690.8834596826003,
+      "mean_residual_at_T": 605.8771242475334,
       "n_at_T": 299,
       "median_pricesqm_T": 4631.578947368421,
       "median_pricesqm_TN": 5410.9537378478035,
@@ -253,7 +253,7 @@
     },
     {
       "outcode": "DA6",
-      "mean_residual_at_T": 143.0357432890802,
+      "mean_residual_at_T": 280.0721463316029,
       "n_at_T": 113,
       "median_pricesqm_T": 4284.313725490196,
       "median_pricesqm_TN": 5211.805555555556,
@@ -261,7 +261,7 @@
     },
     {
       "outcode": "DA7",
-      "mean_residual_at_T": 269.32271283685174,
+      "mean_residual_at_T": 368.72615654456075,
       "n_at_T": 448,
       "median_pricesqm_T": 4504.811696122883,
       "median_pricesqm_TN": 5336.734693877551,
@@ -269,7 +269,7 @@
     },
     {
       "outcode": "DA8",
-      "mean_residual_at_T": -45.19476965545392,
+      "mean_residual_at_T": -175.83757482987863,
       "n_at_T": 456,
       "median_pricesqm_T": 3838.9976958525344,
       "median_pricesqm_TN": 4282.392026578073,
@@ -277,7 +277,7 @@
     },
     {
       "outcode": "DA9",
-      "mean_residual_at_T": 405.28019975745264,
+      "mean_residual_at_T": 107.09810482996343,
       "n_at_T": 276,
       "median_pricesqm_T": 3796.585648148148,
       "median_pricesqm_TN": 4269.911504424779,
@@ -285,7 +285,7 @@
     },
     {
       "outcode": "E1",
-      "mean_residual_at_T": 3126.365153675026,
+      "mean_residual_at_T": 2722.856151343194,
       "n_at_T": 754,
       "median_pricesqm_T": 11082.90378006873,
       "median_pricesqm_TN": 7375.0,
@@ -293,7 +293,7 @@
     },
     {
       "outcode": "E10",
-      "mean_residual_at_T": -104.87582146721336,
+      "mean_residual_at_T": 306.6912021661439,
       "n_at_T": 346,
       "median_pricesqm_T": 5666.248206599714,
       "median_pricesqm_TN": 6611.141206211629,
@@ -301,7 +301,7 @@
     },
     {
       "outcode": "E11",
-      "mean_residual_at_T": 676.3182254138226,
+      "mean_residual_at_T": 223.10384405350985,
       "n_at_T": 448,
       "median_pricesqm_T": 6026.708074534161,
       "median_pricesqm_TN": 7027.290311236153,
@@ -309,7 +309,7 @@
     },
     {
       "outcode": "E12",
-      "mean_residual_at_T": -753.0984896335224,
+      "mean_residual_at_T": -960.3123957567027,
       "n_at_T": 159,
       "median_pricesqm_T": 4306.930693069307,
       "median_pricesqm_TN": 4974.137931034483,
@@ -317,7 +317,7 @@
     },
     {
       "outcode": "E13",
-      "mean_residual_at_T": -801.6611450519152,
+      "mean_residual_at_T": -1501.7761316120116,
       "n_at_T": 276,
       "median_pricesqm_T": 4564.363143631436,
       "median_pricesqm_TN": 5026.315789473684,
@@ -325,7 +325,7 @@
     },
     {
       "outcode": "E14",
-      "mean_residual_at_T": 442.6764049972365,
+      "mean_residual_at_T": -2936.412285012857,
       "n_at_T": 1564,
       "median_pricesqm_T": 7583.655913978495,
       "median_pricesqm_TN": 7887.3239436619715,
@@ -333,7 +333,7 @@
     },
     {
       "outcode": "E15",
-      "mean_residual_at_T": -257.1759518877295,
+      "mean_residual_at_T": -437.0472909891562,
       "n_at_T": 662,
       "median_pricesqm_T": 6170.240326683625,
       "median_pricesqm_TN": 6213.592233009709,
@@ -341,7 +341,7 @@
     },
     {
       "outcode": "E16",
-      "mean_residual_at_T": 1288.0374774816103,
+      "mean_residual_at_T": 598.0143125611338,
       "n_at_T": 558,
       "median_pricesqm_T": 6512.784090909091,
       "median_pricesqm_TN": 6107.974910394265,
@@ -349,7 +349,7 @@
     },
     {
       "outcode": "E17",
-      "mean_residual_at_T": 1338.267648481799,
+      "mean_residual_at_T": 1224.4703964350722,
       "n_at_T": 1222,
       "median_pricesqm_T": 6250.0,
       "median_pricesqm_TN": 7284.033613445377,
@@ -357,7 +357,7 @@
     },
     {
       "outcode": "E18",
-      "mean_residual_at_T": 1098.018301618295,
+      "mean_residual_at_T": 507.6653575840602,
       "n_at_T": 188,
       "median_pricesqm_T": 5534.945054945055,
       "median_pricesqm_TN": 6370.37037037037,
@@ -365,7 +365,7 @@
     },
     {
       "outcode": "E1W",
-      "mean_residual_at_T": 1983.894311589067,
+      "mean_residual_at_T": 1920.1608439967572,
       "n_at_T": 196,
       "median_pricesqm_T": 8937.96992481203,
       "median_pricesqm_TN": 9959.016393442624,
@@ -373,7 +373,7 @@
     },
     {
       "outcode": "E2",
-      "mean_residual_at_T": 1334.715864759549,
+      "mean_residual_at_T": 2268.6862342660734,
       "n_at_T": 273,
       "median_pricesqm_T": 7887.3239436619715,
       "median_pricesqm_TN": 7804.109589041096,
@@ -381,7 +381,7 @@
     },
     {
       "outcode": "E20",
-      "mean_residual_at_T": 1307.5096090121683,
+      "mean_residual_at_T": 722.6607190090418,
       "n_at_T": 801,
       "median_pricesqm_T": 7474.5084745762715,
       "median_pricesqm_TN": 8509.803921568628,
@@ -389,7 +389,7 @@
     },
     {
       "outcode": "E3",
-      "mean_residual_at_T": 1951.0694300252762,
+      "mean_residual_at_T": 2020.5377880922736,
       "n_at_T": 689,
       "median_pricesqm_T": 6951.219512195122,
       "median_pricesqm_TN": 6743.802389869806,
@@ -397,7 +397,7 @@
     },
     {
       "outcode": "E4",
-      "mean_residual_at_T": -313.8026449759669,
+      "mean_residual_at_T": 337.2163300504705,
       "n_at_T": 702,
       "median_pricesqm_T": 5000.0,
       "median_pricesqm_TN": 5766.423357664234,
@@ -405,7 +405,7 @@
     },
     {
       "outcode": "E5",
-      "mean_residual_at_T": 1534.1976372674578,
+      "mean_residual_at_T": 1903.0432852610177,
       "n_at_T": 344,
       "median_pricesqm_T": 7281.010230179028,
       "median_pricesqm_TN": 7804.878048780488,
@@ -413,7 +413,7 @@
     },
     {
       "outcode": "E6",
-      "mean_residual_at_T": -792.67739434773,
+      "mean_residual_at_T": -857.066147450247,
       "n_at_T": 356,
       "median_pricesqm_T": 4301.700425106277,
       "median_pricesqm_TN": 4945.054945054945,
@@ -421,7 +421,7 @@
     },
     {
       "outcode": "E7",
-      "mean_residual_at_T": -85.9163604294626,
+      "mean_residual_at_T": -549.206709621763,
       "n_at_T": 212,
       "median_pricesqm_T": 5214.60843373494,
       "median_pricesqm_TN": 5789.473684210527,
@@ -429,7 +429,7 @@
     },
     {
       "outcode": "E8",
-      "mean_residual_at_T": 1141.0397218345913,
+      "mean_residual_at_T": 2489.2745926510834,
       "n_at_T": 302,
       "median_pricesqm_T": 7989.900162526121,
       "median_pricesqm_TN": 8782.051282051281,
@@ -437,7 +437,7 @@
     },
     {
       "outcode": "E9",
-      "mean_residual_at_T": 703.3816679745812,
+      "mean_residual_at_T": 1395.1352123316574,
       "n_at_T": 307,
       "median_pricesqm_T": 7938.775510204082,
       "median_pricesqm_TN": 7905.06329113924,
@@ -445,7 +445,7 @@
     },
     {
       "outcode": "EC1A",
-      "mean_residual_at_T": 168.73126013290684,
+      "mean_residual_at_T": -646.7179527954797,
       "n_at_T": 19,
       "median_pricesqm_T": 17549.019607843136,
       "median_pricesqm_TN": 11833.333333333334,
@@ -453,7 +453,7 @@
     },
     {
       "outcode": "EC1M",
-      "mean_residual_at_T": -1077.0553403614017,
+      "mean_residual_at_T": -208.40799592585833,
       "n_at_T": 13,
       "median_pricesqm_T": 11397.849462365592,
       "median_pricesqm_TN": 10507.305194805194,
@@ -461,7 +461,7 @@
     },
     {
       "outcode": "EC1N",
-      "mean_residual_at_T": -992.140082713746,
+      "mean_residual_at_T": -1477.8166343063506,
       "n_at_T": 27,
       "median_pricesqm_T": 11388.888888888889,
       "median_pricesqm_TN": 9967.741935483871,
@@ -469,7 +469,7 @@
     },
     {
       "outcode": "EC1R",
-      "mean_residual_at_T": 311.01487028285976,
+      "mean_residual_at_T": 1183.361089662713,
       "n_at_T": 15,
       "median_pricesqm_T": 11330.275229357798,
       "median_pricesqm_TN": 11388.888888888889,
@@ -477,7 +477,7 @@
     },
     {
       "outcode": "EC1V",
-      "mean_residual_at_T": 105.15571656735412,
+      "mean_residual_at_T": -702.363262214124,
       "n_at_T": 386,
       "median_pricesqm_T": 14069.945261717414,
       "median_pricesqm_TN": 12021.27659574468,
@@ -485,7 +485,7 @@
     },
     {
       "outcode": "EC1Y",
-      "mean_residual_at_T": -212.80000386277192,
+      "mean_residual_at_T": -241.41923337178312,
       "n_at_T": 32,
       "median_pricesqm_T": 11223.425458410842,
       "median_pricesqm_TN": 10252.322635135135,
@@ -493,7 +493,7 @@
     },
     {
       "outcode": "EC2A",
-      "mean_residual_at_T": 3671.901985062875,
+      "mean_residual_at_T": 6523.026292618088,
       "n_at_T": 44,
       "median_pricesqm_T": 16118.0,
       "median_pricesqm_TN": 10612.244897959185,
@@ -501,7 +501,7 @@
     },
     {
       "outcode": "EC2Y",
-      "mean_residual_at_T": 1616.6681053462619,
+      "mean_residual_at_T": 965.3088768517803,
       "n_at_T": 22,
       "median_pricesqm_T": 12525.641025641025,
       "median_pricesqm_TN": 12684.182015167931,
@@ -509,7 +509,7 @@
     },
     {
       "outcode": "EN1",
-      "mean_residual_at_T": 607.1921404847352,
+      "mean_residual_at_T": 379.0502785149466,
       "n_at_T": 494,
       "median_pricesqm_T": 4861.2362784471225,
       "median_pricesqm_TN": 5444.994499449946,
@@ -517,7 +517,7 @@
     },
     {
       "outcode": "EN10",
-      "mean_residual_at_T": 264.6305817867419,
+      "mean_residual_at_T": 210.89923220100695,
       "n_at_T": 191,
       "median_pricesqm_T": 4268.292682926829,
       "median_pricesqm_TN": 4951.923076923077,
@@ -525,7 +525,7 @@
     },
     {
       "outcode": "EN11",
-      "mean_residual_at_T": -75.47999423866516,
+      "mean_residual_at_T": -30.496588474398393,
       "n_at_T": 277,
       "median_pricesqm_T": 4094.8275862068967,
       "median_pricesqm_TN": 4651.271503365744,
@@ -533,7 +533,7 @@
     },
     {
       "outcode": "EN2",
-      "mean_residual_at_T": 674.2445295976971,
+      "mean_residual_at_T": 503.0319904464449,
       "n_at_T": 382,
       "median_pricesqm_T": 5468.75,
       "median_pricesqm_TN": 5897.64705882353,
@@ -541,7 +541,7 @@
     },
     {
       "outcode": "EN3",
-      "mean_residual_at_T": -346.16771362847743,
+      "mean_residual_at_T": -761.7570303813131,
       "n_at_T": 539,
       "median_pricesqm_T": 4425.287356321839,
       "median_pricesqm_TN": 4841.269841269841,
@@ -549,7 +549,7 @@
     },
     {
       "outcode": "EN4",
-      "mean_residual_at_T": 772.5566915393127,
+      "mean_residual_at_T": 618.8841970220266,
       "n_at_T": 211,
       "median_pricesqm_T": 5652.173913043478,
       "median_pricesqm_TN": 6752.374713396659,
@@ -557,7 +557,7 @@
     },
     {
       "outcode": "EN5",
-      "mean_residual_at_T": 862.2065763163882,
+      "mean_residual_at_T": 1123.8814490887107,
       "n_at_T": 355,
       "median_pricesqm_T": 5813.953488372093,
       "median_pricesqm_TN": 6388.888888888889,
@@ -565,7 +565,7 @@
     },
     {
       "outcode": "EN6",
-      "mean_residual_at_T": -118.54118664754297,
+      "mean_residual_at_T": 4.202298689471667,
       "n_at_T": 262,
       "median_pricesqm_T": 5347.300475903944,
       "median_pricesqm_TN": 5836.374695863747,
@@ -573,7 +573,7 @@
     },
     {
       "outcode": "EN8",
-      "mean_residual_at_T": -73.85065306768138,
+      "mean_residual_at_T": -468.81188499119145,
       "n_at_T": 176,
       "median_pricesqm_T": 4510.752160251375,
       "median_pricesqm_TN": 4787.234042553191,
@@ -581,7 +581,7 @@
     },
     {
       "outcode": "EN9",
-      "mean_residual_at_T": -200.29276338105097,
+      "mean_residual_at_T": -31.480512716609518,
       "n_at_T": 244,
       "median_pricesqm_T": 4098.611111111111,
       "median_pricesqm_TN": 4666.666666666667,
@@ -589,7 +589,7 @@
     },
     {
       "outcode": "HA0",
-      "mean_residual_at_T": 483.90042818589694,
+      "mean_residual_at_T": 74.9590836188368,
       "n_at_T": 232,
       "median_pricesqm_T": 5223.124593932731,
       "median_pricesqm_TN": 5900.0,
@@ -597,7 +597,7 @@
     },
     {
       "outcode": "HA1",
-      "mean_residual_at_T": 3.8428853143564137,
+      "mean_residual_at_T": -563.9753885785349,
       "n_at_T": 741,
       "median_pricesqm_T": 5924.528301886792,
       "median_pricesqm_TN": 5761.9047619047615,
@@ -605,7 +605,7 @@
     },
     {
       "outcode": "HA2",
-      "mean_residual_at_T": 753.2463192393759,
+      "mean_residual_at_T": 572.3010588776549,
       "n_at_T": 645,
       "median_pricesqm_T": 5210.526315789473,
       "median_pricesqm_TN": 5783.625730994152,
@@ -613,7 +613,7 @@
     },
     {
       "outcode": "HA3",
-      "mean_residual_at_T": -363.8823699594201,
+      "mean_residual_at_T": -329.7705017292724,
       "n_at_T": 410,
       "median_pricesqm_T": 5181.756756756757,
       "median_pricesqm_TN": 5537.634408602151,
@@ -621,7 +621,7 @@
     },
     {
       "outcode": "HA4",
-      "mean_residual_at_T": 865.1121709431994,
+      "mean_residual_at_T": 909.9468612904766,
       "n_at_T": 694,
       "median_pricesqm_T": 5817.424505380076,
       "median_pricesqm_TN": 6355.932203389831,
@@ -629,7 +629,7 @@
     },
     {
       "outcode": "HA5",
-      "mean_residual_at_T": 653.1698677901271,
+      "mean_residual_at_T": 643.1126106621007,
       "n_at_T": 435,
       "median_pricesqm_T": 5850.515463917526,
       "median_pricesqm_TN": 6426.735218508998,
@@ -637,7 +637,7 @@
     },
     {
       "outcode": "HA6",
-      "mean_residual_at_T": 901.096616375149,
+      "mean_residual_at_T": 803.8821215480555,
       "n_at_T": 222,
       "median_pricesqm_T": 5705.752134649847,
       "median_pricesqm_TN": 6313.218390804598,
@@ -645,7 +645,7 @@
     },
     {
       "outcode": "HA7",
-      "mean_residual_at_T": 850.6008221582348,
+      "mean_residual_at_T": 904.4303146374828,
       "n_at_T": 338,
       "median_pricesqm_T": 5797.619047619048,
       "median_pricesqm_TN": 6140.295339006722,
@@ -653,7 +653,7 @@
     },
     {
       "outcode": "HA8",
-      "mean_residual_at_T": -98.60491618335183,
+      "mean_residual_at_T": -288.3032142793547,
       "n_at_T": 413,
       "median_pricesqm_T": 5320.1970443349755,
       "median_pricesqm_TN": 5588.235294117647,
@@ -661,7 +661,7 @@
     },
     {
       "outcode": "HA9",
-      "mean_residual_at_T": 108.68933891600486,
+      "mean_residual_at_T": -997.8479341788883,
       "n_at_T": 248,
       "median_pricesqm_T": 4973.621002653261,
       "median_pricesqm_TN": 5714.285714285715,
@@ -669,7 +669,7 @@
     },
     {
       "outcode": "IG1",
-      "mean_residual_at_T": -338.77545151818487,
+      "mean_residual_at_T": -805.9563863206598,
       "n_at_T": 425,
       "median_pricesqm_T": 4240.506329113924,
       "median_pricesqm_TN": 4722.222222222223,
@@ -677,7 +677,7 @@
     },
     {
       "outcode": "IG10",
-      "mean_residual_at_T": 494.1737971330207,
+      "mean_residual_at_T": 763.3701750772434,
       "n_at_T": 419,
       "median_pricesqm_T": 5300.0,
       "median_pricesqm_TN": 6098.077763215379,
@@ -685,7 +685,7 @@
     },
     {
       "outcode": "IG11",
-      "mean_residual_at_T": -247.34158067912696,
+      "mean_residual_at_T": -666.6796282802393,
       "n_at_T": 493,
       "median_pricesqm_T": 4025.974025974026,
       "median_pricesqm_TN": 4719.101123595506,
@@ -693,7 +693,7 @@
     },
     {
       "outcode": "IG2",
-      "mean_residual_at_T": 594.5465065714847,
+      "mean_residual_at_T": 458.9463221383824,
       "n_at_T": 247,
       "median_pricesqm_T": 4842.592592592592,
       "median_pricesqm_TN": 5159.362309517108,
@@ -701,7 +701,7 @@
     },
     {
       "outcode": "IG3",
-      "mean_residual_at_T": -26.88416491380669,
+      "mean_residual_at_T": 7.891098332481397,
       "n_at_T": 195,
       "median_pricesqm_T": 4381.443298969072,
       "median_pricesqm_TN": 4789.915966386555,
@@ -709,7 +709,7 @@
     },
     {
       "outcode": "IG4",
-      "mean_residual_at_T": 265.9472601896735,
+      "mean_residual_at_T": -0.16377206637996924,
       "n_at_T": 67,
       "median_pricesqm_T": 4741.379310344828,
       "median_pricesqm_TN": 5323.3221877239075,
@@ -717,7 +717,7 @@
     },
     {
       "outcode": "IG5",
-      "mean_residual_at_T": -85.71930411962587,
+      "mean_residual_at_T": 135.47146140682625,
       "n_at_T": 139,
       "median_pricesqm_T": 4722.222222222223,
       "median_pricesqm_TN": 5347.746511095858,
@@ -725,7 +725,7 @@
     },
     {
       "outcode": "IG6",
-      "mean_residual_at_T": -145.21395360665295,
+      "mean_residual_at_T": -488.08903365419013,
       "n_at_T": 289,
       "median_pricesqm_T": 4714.285714285715,
       "median_pricesqm_TN": 5211.864406779661,
@@ -733,7 +733,7 @@
     },
     {
       "outcode": "IG7",
-      "mean_residual_at_T": 968.6265461002944,
+      "mean_residual_at_T": 873.8096007571876,
       "n_at_T": 331,
       "median_pricesqm_T": 4916.666666666667,
       "median_pricesqm_TN": 5437.614819350887,
@@ -741,7 +741,7 @@
     },
     {
       "outcode": "IG8",
-      "mean_residual_at_T": 340.82954936603574,
+      "mean_residual_at_T": -60.227166531807065,
       "n_at_T": 403,
       "median_pricesqm_T": 5289.855072463768,
       "median_pricesqm_TN": 5955.706304868316,
@@ -749,7 +749,7 @@
     },
     {
       "outcode": "IG9",
-      "mean_residual_at_T": 782.0385594832397,
+      "mean_residual_at_T": 957.9560465652687,
       "n_at_T": 163,
       "median_pricesqm_T": 5769.2307692307695,
       "median_pricesqm_TN": 6359.595959595959,
@@ -757,7 +757,7 @@
     },
     {
       "outcode": "KT1",
-      "mean_residual_at_T": 1449.3188581008963,
+      "mean_residual_at_T": 1281.6718070936306,
       "n_at_T": 217,
       "median_pricesqm_T": 6458.333333333333,
       "median_pricesqm_TN": 6925.824175824176,
@@ -765,7 +765,7 @@
     },
     {
       "outcode": "KT10",
-      "mean_residual_at_T": 533.9901111838134,
+      "mean_residual_at_T": 816.6478084408144,
       "n_at_T": 160,
       "median_pricesqm_T": 5785.73210276877,
       "median_pricesqm_TN": 7182.32044198895,
@@ -773,7 +773,7 @@
     },
     {
       "outcode": "KT11",
-      "mean_residual_at_T": 1114.6992696449295,
+      "mean_residual_at_T": 1499.0164475771671,
       "n_at_T": 199,
       "median_pricesqm_T": 5763.688760806916,
       "median_pricesqm_TN": 6646.525679758308,
@@ -781,7 +781,7 @@
     },
     {
       "outcode": "KT12",
-      "mean_residual_at_T": -554.3994282897205,
+      "mean_residual_at_T": -638.3794888637468,
       "n_at_T": 418,
       "median_pricesqm_T": 5183.014354066985,
       "median_pricesqm_TN": 5688.073394495413,
@@ -789,7 +789,7 @@
     },
     {
       "outcode": "KT13",
-      "mean_residual_at_T": 612.5235183928312,
+      "mean_residual_at_T": 229.88890446405767,
       "n_at_T": 325,
       "median_pricesqm_T": 5654.761904761905,
       "median_pricesqm_TN": 6225.296442687747,
@@ -797,7 +797,7 @@
     },
     {
       "outcode": "KT14",
-      "mean_residual_at_T": -366.16401738050354,
+      "mean_residual_at_T": -200.77962760212702,
       "n_at_T": 67,
       "median_pricesqm_T": 4843.75,
       "median_pricesqm_TN": 5539.906103286385,
@@ -805,7 +805,7 @@
     },
     {
       "outcode": "KT15",
-      "mean_residual_at_T": -965.4010265638647,
+      "mean_residual_at_T": -805.04768823618,
       "n_at_T": 347,
       "median_pricesqm_T": 4500.0,
       "median_pricesqm_TN": 5000.0,
@@ -813,7 +813,7 @@
     },
     {
       "outcode": "KT16",
-      "mean_residual_at_T": -363.3417285638581,
+      "mean_residual_at_T": 431.3550748548536,
       "n_at_T": 224,
       "median_pricesqm_T": 4767.971611721612,
       "median_pricesqm_TN": 5480.7692307692305,
@@ -821,7 +821,7 @@
     },
     {
       "outcode": "KT17",
-      "mean_residual_at_T": -125.23884314440814,
+      "mean_residual_at_T": 45.8118234955756,
       "n_at_T": 330,
       "median_pricesqm_T": 5240.25974025974,
       "median_pricesqm_TN": 5784.807764091079,
@@ -829,7 +829,7 @@
     },
     {
       "outcode": "KT18",
-      "mean_residual_at_T": -244.8362677741862,
+      "mean_residual_at_T": 43.07164600849372,
       "n_at_T": 278,
       "median_pricesqm_T": 5000.0,
       "median_pricesqm_TN": 5776.280549045865,
@@ -837,7 +837,7 @@
     },
     {
       "outcode": "KT19",
-      "mean_residual_at_T": -514.9771931752138,
+      "mean_residual_at_T": -255.4129212735495,
       "n_at_T": 409,
       "median_pricesqm_T": 5078.125,
       "median_pricesqm_TN": 5684.372491303184,
@@ -845,7 +845,7 @@
     },
     {
       "outcode": "KT2",
-      "mean_residual_at_T": 1770.567305534814,
+      "mean_residual_at_T": 1860.3693457419363,
       "n_at_T": 516,
       "median_pricesqm_T": 7352.430555555556,
       "median_pricesqm_TN": 7580.98223615465,
@@ -853,7 +853,7 @@
     },
     {
       "outcode": "KT20",
-      "mean_residual_at_T": -443.3562005569879,
+      "mean_residual_at_T": -76.85613785517602,
       "n_at_T": 146,
       "median_pricesqm_T": 4588.56022808268,
       "median_pricesqm_TN": 5194.174757281553,
@@ -861,7 +861,7 @@
     },
     {
       "outcode": "KT21",
-      "mean_residual_at_T": -126.78837262251847,
+      "mean_residual_at_T": -18.48917141506697,
       "n_at_T": 168,
       "median_pricesqm_T": 5229.629151609017,
       "median_pricesqm_TN": 6250.0,
@@ -869,7 +869,7 @@
     },
     {
       "outcode": "KT22",
-      "mean_residual_at_T": -226.8518121124787,
+      "mean_residual_at_T": -787.9547799304927,
       "n_at_T": 225,
       "median_pricesqm_T": 4811.320754716981,
       "median_pricesqm_TN": 5384.615384615385,
@@ -877,7 +877,7 @@
     },
     {
       "outcode": "KT3",
-      "mean_residual_at_T": 587.3023222377507,
+      "mean_residual_at_T": 362.70516592536364,
       "n_at_T": 453,
       "median_pricesqm_T": 5860.0,
       "median_pricesqm_TN": 6736.8421052631575,
@@ -885,7 +885,7 @@
     },
     {
       "outcode": "KT4",
-      "mean_residual_at_T": -19.219515248610016,
+      "mean_residual_at_T": -298.5493875293613,
       "n_at_T": 360,
       "median_pricesqm_T": 5357.142857142857,
       "median_pricesqm_TN": 6208.333333333333,
@@ -893,7 +893,7 @@
     },
     {
       "outcode": "KT5",
-      "mean_residual_at_T": 578.3622273909258,
+      "mean_residual_at_T": 1079.8883198140834,
       "n_at_T": 220,
       "median_pricesqm_T": 6028.455284552845,
       "median_pricesqm_TN": 6623.376623376624,
@@ -901,7 +901,7 @@
     },
     {
       "outcode": "KT6",
-      "mean_residual_at_T": 1098.8158041980244,
+      "mean_residual_at_T": 1261.890872211464,
       "n_at_T": 460,
       "median_pricesqm_T": 5892.565359477124,
       "median_pricesqm_TN": 6461.106309420917,
@@ -909,7 +909,7 @@
     },
     {
       "outcode": "KT7",
-      "mean_residual_at_T": 905.8986741539838,
+      "mean_residual_at_T": 1238.6266677645417,
       "n_at_T": 144,
       "median_pricesqm_T": 6397.420891185018,
       "median_pricesqm_TN": 6854.961832061069,
@@ -917,7 +917,7 @@
     },
     {
       "outcode": "KT8",
-      "mean_residual_at_T": 558.251894606101,
+      "mean_residual_at_T": 396.74507055434634,
       "n_at_T": 316,
       "median_pricesqm_T": 5622.548086078842,
       "median_pricesqm_TN": 6420.80745341615,
@@ -925,7 +925,7 @@
     },
     {
       "outcode": "KT9",
-      "mean_residual_at_T": -924.4854317755478,
+      "mean_residual_at_T": -1271.3869351594851,
       "n_at_T": 259,
       "median_pricesqm_T": 4900.990099009901,
       "median_pricesqm_TN": 5734.619535887749,
@@ -933,7 +933,7 @@
     },
     {
       "outcode": "N1",
-      "mean_residual_at_T": 1035.0810734316476,
+      "mean_residual_at_T": 2606.2259801677687,
       "n_at_T": 731,
       "median_pricesqm_T": 9357.593220338984,
       "median_pricesqm_TN": 10100.505050505051,
@@ -941,7 +941,7 @@
     },
     {
       "outcode": "N10",
-      "mean_residual_at_T": 1750.9685262683447,
+      "mean_residual_at_T": 2141.3358876011825,
       "n_at_T": 259,
       "median_pricesqm_T": 7666.666666666667,
       "median_pricesqm_TN": 8421.052631578947,
@@ -949,7 +949,7 @@
     },
     {
       "outcode": "N11",
-      "mean_residual_at_T": 192.16831999357365,
+      "mean_residual_at_T": -61.51031707129068,
       "n_at_T": 184,
       "median_pricesqm_T": 5849.312523225566,
       "median_pricesqm_TN": 6295.454545454545,
@@ -957,7 +957,7 @@
     },
     {
       "outcode": "N12",
-      "mean_residual_at_T": 459.90703395491033,
+      "mean_residual_at_T": 364.93676661970443,
       "n_at_T": 266,
       "median_pricesqm_T": 5892.4392097264445,
       "median_pricesqm_TN": 6431.67701863354,
@@ -965,7 +965,7 @@
     },
     {
       "outcode": "N13",
-      "mean_residual_at_T": 377.6584542767358,
+      "mean_residual_at_T": 606.4206692766246,
       "n_at_T": 227,
       "median_pricesqm_T": 5571.428571428572,
       "median_pricesqm_TN": 5869.565217391304,
@@ -973,7 +973,7 @@
     },
     {
       "outcode": "N14",
-      "mean_residual_at_T": -155.32201827390693,
+      "mean_residual_at_T": -392.29136517007527,
       "n_at_T": 279,
       "median_pricesqm_T": 5771.604938271605,
       "median_pricesqm_TN": 6203.760989905568,
@@ -981,7 +981,7 @@
     },
     {
       "outcode": "N15",
-      "mean_residual_at_T": -637.3613414748974,
+      "mean_residual_at_T": -1666.0468074203704,
       "n_at_T": 258,
       "median_pricesqm_T": 6021.291640477687,
       "median_pricesqm_TN": 6972.113560929351,
@@ -989,7 +989,7 @@
     },
     {
       "outcode": "N16",
-      "mean_residual_at_T": 1976.6571473897195,
+      "mean_residual_at_T": 2494.618589679821,
       "n_at_T": 379,
       "median_pricesqm_T": 7246.376811594203,
       "median_pricesqm_TN": 8175.407796451915,
@@ -997,7 +997,7 @@
     },
     {
       "outcode": "N17",
-      "mean_residual_at_T": 534.1562201746237,
+      "mean_residual_at_T": -377.6976593016581,
       "n_at_T": 352,
       "median_pricesqm_T": 5272.727272727273,
       "median_pricesqm_TN": 5730.436991869919,
@@ -1005,7 +1005,7 @@
     },
     {
       "outcode": "N18",
-      "mean_residual_at_T": -917.4255046981406,
+      "mean_residual_at_T": -1522.271986259391,
       "n_at_T": 170,
       "median_pricesqm_T": 4348.765432098766,
       "median_pricesqm_TN": 4789.473684210527,
@@ -1013,7 +1013,7 @@
     },
     {
       "outcode": "N19",
-      "mean_residual_at_T": 958.9296925631346,
+      "mean_residual_at_T": 561.0098506504755,
       "n_at_T": 161,
       "median_pricesqm_T": 7444.444444444444,
       "median_pricesqm_TN": 8568.121693121693,
@@ -1021,7 +1021,7 @@
     },
     {
       "outcode": "N1C",
-      "mean_residual_at_T": 4154.758651183005,
+      "mean_residual_at_T": 2178.9335898872005,
       "n_at_T": 117,
       "median_pricesqm_T": 13938.356164383562,
       "median_pricesqm_TN": 14873.417721518987,
@@ -1029,7 +1029,7 @@
     },
     {
       "outcode": "N2",
-      "mean_residual_at_T": 1285.7964472024482,
+      "mean_residual_at_T": 876.8219917334934,
       "n_at_T": 225,
       "median_pricesqm_T": 7408.759124087591,
       "median_pricesqm_TN": 8265.625,
@@ -1037,7 +1037,7 @@
     },
     {
       "outcode": "N20",
-      "mean_residual_at_T": -205.58831400354248,
+      "mean_residual_at_T": 20.52968773099389,
       "n_at_T": 274,
       "median_pricesqm_T": 6074.7663551401865,
       "median_pricesqm_TN": 6927.710843373494,
@@ -1045,7 +1045,7 @@
     },
     {
       "outcode": "N21",
-      "mean_residual_at_T": 454.1433794124104,
+      "mean_residual_at_T": 348.5879552523929,
       "n_at_T": 220,
       "median_pricesqm_T": 5756.540977298961,
       "median_pricesqm_TN": 6319.181613734847,
@@ -1053,7 +1053,7 @@
     },
     {
       "outcode": "N22",
-      "mean_residual_at_T": 2207.854602932689,
+      "mean_residual_at_T": 1917.1300737805047,
       "n_at_T": 240,
       "median_pricesqm_T": 6135.348247924516,
       "median_pricesqm_TN": 6844.262295081967,
@@ -1061,7 +1061,7 @@
     },
     {
       "outcode": "N3",
-      "mean_residual_at_T": 1405.8191506372218,
+      "mean_residual_at_T": 1091.2816238556572,
       "n_at_T": 244,
       "median_pricesqm_T": 6474.152209492635,
       "median_pricesqm_TN": 6688.102893890676,
@@ -1069,7 +1069,7 @@
     },
     {
       "outcode": "N4",
-      "mean_residual_at_T": 1099.7854002704107,
+      "mean_residual_at_T": -552.4341283642714,
       "n_at_T": 487,
       "median_pricesqm_T": 8333.333333333334,
       "median_pricesqm_TN": 8459.016393442624,
@@ -1077,7 +1077,7 @@
     },
     {
       "outcode": "N5",
-      "mean_residual_at_T": 1720.6366862866353,
+      "mean_residual_at_T": 2045.469775528323,
       "n_at_T": 203,
       "median_pricesqm_T": 8445.945945945947,
       "median_pricesqm_TN": 9772.727272727272,
@@ -1085,7 +1085,7 @@
     },
     {
       "outcode": "N6",
-      "mean_residual_at_T": 2627.9320616369314,
+      "mean_residual_at_T": 3020.193622793215,
       "n_at_T": 175,
       "median_pricesqm_T": 9064.327485380118,
       "median_pricesqm_TN": 9592.500345925004,
@@ -1093,7 +1093,7 @@
     },
     {
       "outcode": "N7",
-      "mean_residual_at_T": -626.52407957003,
+      "mean_residual_at_T": -653.2817170107567,
       "n_at_T": 412,
       "median_pricesqm_T": 8333.333333333334,
       "median_pricesqm_TN": 8234.524847428074,
@@ -1101,7 +1101,7 @@
     },
     {
       "outcode": "N8",
-      "mean_residual_at_T": 6075.4532917911565,
+      "mean_residual_at_T": 5569.046976047509,
       "n_at_T": 427,
       "median_pricesqm_T": 7337.662337662337,
       "median_pricesqm_TN": 8206.521739130434,
@@ -1109,7 +1109,7 @@
     },
     {
       "outcode": "N9",
-      "mean_residual_at_T": -548.9429128293442,
+      "mean_residual_at_T": -880.260447576721,
       "n_at_T": 345,
       "median_pricesqm_T": 4469.27374301676,
       "median_pricesqm_TN": 4913.793103448276,
@@ -1117,7 +1117,7 @@
     },
     {
       "outcode": "NW1",
-      "mean_residual_at_T": 7858.587394021095,
+      "mean_residual_at_T": 9752.33941448462,
       "n_at_T": 312,
       "median_pricesqm_T": 10081.48714031067,
       "median_pricesqm_TN": 10245.901639344262,
@@ -1125,7 +1125,7 @@
     },
     {
       "outcode": "NW10",
-      "mean_residual_at_T": -1973.2701871254267,
+      "mean_residual_at_T": -273.9583686478842,
       "n_at_T": 543,
       "median_pricesqm_T": 5744.68085106383,
       "median_pricesqm_TN": 6764.705882352941,
@@ -1133,7 +1133,7 @@
     },
     {
       "outcode": "NW11",
-      "mean_residual_at_T": 1313.6230109917053,
+      "mean_residual_at_T": 1331.2043336743961,
       "n_at_T": 271,
       "median_pricesqm_T": 7072.368421052632,
       "median_pricesqm_TN": 8018.867924528302,
@@ -1141,7 +1141,7 @@
     },
     {
       "outcode": "NW2",
-      "mean_residual_at_T": -792.4055917680904,
+      "mean_residual_at_T": -220.04554504285073,
       "n_at_T": 488,
       "median_pricesqm_T": 6531.650577623042,
       "median_pricesqm_TN": 6614.785992217899,
@@ -1149,7 +1149,7 @@
     },
     {
       "outcode": "NW3",
-      "mean_residual_at_T": 4847.765838502935,
+      "mean_residual_at_T": 3725.2039765259947,
       "n_at_T": 364,
       "median_pricesqm_T": 11108.116883116883,
       "median_pricesqm_TN": 11742.771754239644,
@@ -1157,7 +1157,7 @@
     },
     {
       "outcode": "NW4",
-      "mean_residual_at_T": -559.5939814401322,
+      "mean_residual_at_T": -104.91811022831911,
       "n_at_T": 256,
       "median_pricesqm_T": 5817.999330879893,
       "median_pricesqm_TN": 6070.843570843571,
@@ -1165,7 +1165,7 @@
     },
     {
       "outcode": "NW5",
-      "mean_residual_at_T": -1688.203832868777,
+      "mean_residual_at_T": 512.6341969229048,
       "n_at_T": 173,
       "median_pricesqm_T": 9153.543307086615,
       "median_pricesqm_TN": 10000.0,
@@ -1173,7 +1173,7 @@
     },
     {
       "outcode": "NW6",
-      "mean_residual_at_T": 1542.5002860471448,
+      "mean_residual_at_T": -283.1244306646054,
       "n_at_T": 509,
       "median_pricesqm_T": 8796.296296296296,
       "median_pricesqm_TN": 9595.918367346938,
@@ -1181,7 +1181,7 @@
     },
     {
       "outcode": "NW7",
-      "mean_residual_at_T": -747.5189953275973,
+      "mean_residual_at_T": -399.0277372143701,
       "n_at_T": 404,
       "median_pricesqm_T": 5667.209554831705,
       "median_pricesqm_TN": 6653.846153846154,
@@ -1189,7 +1189,7 @@
     },
     {
       "outcode": "NW8",
-      "mean_residual_at_T": 4469.950168438415,
+      "mean_residual_at_T": -475.90917587390766,
       "n_at_T": 277,
       "median_pricesqm_T": 12026.666666666666,
       "median_pricesqm_TN": 11120.689655172413,
@@ -1197,7 +1197,7 @@
     },
     {
       "outcode": "NW9",
-      "mean_residual_at_T": 2.8936160347093343,
+      "mean_residual_at_T": -14.632156923232227,
       "n_at_T": 981,
       "median_pricesqm_T": 6233.766233766234,
       "median_pricesqm_TN": 6215.277777777777,
@@ -1205,7 +1205,7 @@
     },
     {
       "outcode": "RM1",
-      "mean_residual_at_T": -227.7877721559478,
+      "mean_residual_at_T": 242.20717604881025,
       "n_at_T": 343,
       "median_pricesqm_T": 4385.026737967914,
       "median_pricesqm_TN": 4878.048780487805,
@@ -1213,7 +1213,7 @@
     },
     {
       "outcode": "RM10",
-      "mean_residual_at_T": -45.365582442122424,
+      "mean_residual_at_T": -115.74790134735413,
       "n_at_T": 389,
       "median_pricesqm_T": 4008.6206896551726,
       "median_pricesqm_TN": 4804.040404040405,
@@ -1221,7 +1221,7 @@
     },
     {
       "outcode": "RM11",
-      "mean_residual_at_T": 442.22263453302435,
+      "mean_residual_at_T": 423.00086856277136,
       "n_at_T": 386,
       "median_pricesqm_T": 4570.535983137609,
       "median_pricesqm_TN": 5107.539315448659,
@@ -1229,7 +1229,7 @@
     },
     {
       "outcode": "RM12",
-      "mean_residual_at_T": 497.2327828496621,
+      "mean_residual_at_T": 327.65723605468116,
       "n_at_T": 443,
       "median_pricesqm_T": 4387.096774193548,
       "median_pricesqm_TN": 5126.5822784810125,
@@ -1237,7 +1237,7 @@
     },
     {
       "outcode": "RM13",
-      "mean_residual_at_T": 229.21369222612464,
+      "mean_residual_at_T": 151.61364937580282,
       "n_at_T": 435,
       "median_pricesqm_T": 3935.185185185185,
       "median_pricesqm_TN": 4652.033878086604,
@@ -1245,7 +1245,7 @@
     },
     {
       "outcode": "RM14",
-      "mean_residual_at_T": 1222.2685657112115,
+      "mean_residual_at_T": 969.79460727971,
       "n_at_T": 288,
       "median_pricesqm_T": 4910.600255427842,
       "median_pricesqm_TN": 5625.0,
@@ -1253,7 +1253,7 @@
     },
     {
       "outcode": "RM15",
-      "mean_residual_at_T": -101.13409916450227,
+      "mean_residual_at_T": 196.5567382014338,
       "n_at_T": 379,
       "median_pricesqm_T": 3797.46835443038,
       "median_pricesqm_TN": 4271.186440677966,
@@ -1261,7 +1261,7 @@
     },
     {
       "outcode": "RM16",
-      "mean_residual_at_T": 538.7370487191922,
+      "mean_residual_at_T": 648.2996096706374,
       "n_at_T": 265,
       "median_pricesqm_T": 3492.063492063492,
       "median_pricesqm_TN": 4285.714285714285,
@@ -1269,7 +1269,7 @@
     },
     {
       "outcode": "RM17",
-      "mean_residual_at_T": 319.88685333034687,
+      "mean_residual_at_T": -15.868563475777425,
       "n_at_T": 364,
       "median_pricesqm_T": 3526.9133725820016,
       "median_pricesqm_TN": 4011.6279069767443,
@@ -1277,7 +1277,7 @@
     },
     {
       "outcode": "RM18",
-      "mean_residual_at_T": -512.4393314678535,
+      "mean_residual_at_T": -601.5877835895302,
       "n_at_T": 152,
       "median_pricesqm_T": 2961.0294516461463,
       "median_pricesqm_TN": 3713.884430176565,
@@ -1285,7 +1285,7 @@
     },
     {
       "outcode": "RM19",
-      "mean_residual_at_T": 16.240366421120804,
+      "mean_residual_at_T": -305.2692024905096,
       "n_at_T": 92,
       "median_pricesqm_T": 3635.077376565954,
       "median_pricesqm_TN": 3820.0,
@@ -1293,7 +1293,7 @@
     },
     {
       "outcode": "RM2",
-      "mean_residual_at_T": 388.51750300880167,
+      "mean_residual_at_T": 520.2408447838195,
       "n_at_T": 178,
       "median_pricesqm_T": 4761.363636363636,
       "median_pricesqm_TN": 5367.291666666666,
@@ -1301,7 +1301,7 @@
     },
     {
       "outcode": "RM20",
-      "mean_residual_at_T": 73.80346729116512,
+      "mean_residual_at_T": 244.06581693230976,
       "n_at_T": 95,
       "median_pricesqm_T": 3421.0526315789475,
       "median_pricesqm_TN": 4058.823529411765,
@@ -1309,7 +1309,7 @@
     },
     {
       "outcode": "RM3",
-      "mean_residual_at_T": -129.43219651634516,
+      "mean_residual_at_T": 169.12823055476818,
       "n_at_T": 522,
       "median_pricesqm_T": 4000.0,
       "median_pricesqm_TN": 4735.632183908046,
@@ -1317,7 +1317,7 @@
     },
     {
       "outcode": "RM5",
-      "mean_residual_at_T": 265.0375069846489,
+      "mean_residual_at_T": -755.328221939653,
       "n_at_T": 229,
       "median_pricesqm_T": 3980.5825242718447,
       "median_pricesqm_TN": 4770.114942528736,
@@ -1325,7 +1325,7 @@
     },
     {
       "outcode": "RM6",
-      "mean_residual_at_T": 196.18047073447912,
+      "mean_residual_at_T": -58.94740835604606,
       "n_at_T": 335,
       "median_pricesqm_T": 4001.0,
       "median_pricesqm_TN": 4807.692307692308,
@@ -1333,7 +1333,7 @@
     },
     {
       "outcode": "RM7",
-      "mean_residual_at_T": -489.6498818573037,
+      "mean_residual_at_T": 99.1080572175007,
       "n_at_T": 420,
       "median_pricesqm_T": 4242.424242424242,
       "median_pricesqm_TN": 4857.949959644875,
@@ -1341,7 +1341,7 @@
     },
     {
       "outcode": "RM8",
-      "mean_residual_at_T": -327.4411757123883,
+      "mean_residual_at_T": 176.13557273052103,
       "n_at_T": 404,
       "median_pricesqm_T": 4056.0125342734036,
       "median_pricesqm_TN": 4691.358024691358,
@@ -1349,7 +1349,7 @@
     },
     {
       "outcode": "RM9",
-      "mean_residual_at_T": -142.0991576574492,
+      "mean_residual_at_T": -25.827461609059828,
       "n_at_T": 342,
       "median_pricesqm_T": 4098.611111111111,
       "median_pricesqm_TN": 4907.691433765054,
@@ -1357,7 +1357,7 @@
     },
     {
       "outcode": "SE1",
-      "mean_residual_at_T": 4720.190282327009,
+      "mean_residual_at_T": 3100.2833876395016,
       "n_at_T": 745,
       "median_pricesqm_T": 10256.410256410256,
       "median_pricesqm_TN": 9000.0,
@@ -1365,7 +1365,7 @@
     },
     {
       "outcode": "SE10",
-      "mean_residual_at_T": 2502.8297123927323,
+      "mean_residual_at_T": 2190.637910672684,
       "n_at_T": 960,
       "median_pricesqm_T": 8125.0,
       "median_pricesqm_TN": 7235.442329227324,
@@ -1373,7 +1373,7 @@
     },
     {
       "outcode": "SE11",
-      "mean_residual_at_T": -426.6250986902395,
+      "mean_residual_at_T": 1548.0847952395561,
       "n_at_T": 123,
       "median_pricesqm_T": 7786.88524590164,
       "median_pricesqm_TN": 8229.166666666666,
@@ -1381,7 +1381,7 @@
     },
     {
       "outcode": "SE12",
-      "mean_residual_at_T": -182.51690101282006,
+      "mean_residual_at_T": -416.62877098461325,
       "n_at_T": 307,
       "median_pricesqm_T": 4888.235294117647,
       "median_pricesqm_TN": 5411.764705882353,
@@ -1389,7 +1389,7 @@
     },
     {
       "outcode": "SE13",
-      "mean_residual_at_T": -645.5395328868814,
+      "mean_residual_at_T": -82.05298933831553,
       "n_at_T": 503,
       "median_pricesqm_T": 5909.090909090909,
       "median_pricesqm_TN": 6385.542168674699,
@@ -1397,7 +1397,7 @@
     },
     {
       "outcode": "SE14",
-      "mean_residual_at_T": -1406.9048841810056,
+      "mean_residual_at_T": -1633.5336184359758,
       "n_at_T": 315,
       "median_pricesqm_T": 6875.0,
       "median_pricesqm_TN": 6842.105263157895,
@@ -1405,7 +1405,7 @@
     },
     {
       "outcode": "SE15",
-      "mean_residual_at_T": -9.529159671158219,
+      "mean_residual_at_T": 558.6125261790154,
       "n_at_T": 474,
       "median_pricesqm_T": 6881.234015345269,
       "median_pricesqm_TN": 7295.918367346939,
@@ -1413,7 +1413,7 @@
     },
     {
       "outcode": "SE16",
-      "mean_residual_at_T": -1952.9578553730564,
+      "mean_residual_at_T": -2469.8825474660125,
       "n_at_T": 419,
       "median_pricesqm_T": 7431.578947368421,
       "median_pricesqm_TN": 7332.080200501253,
@@ -1421,7 +1421,7 @@
     },
     {
       "outcode": "SE17",
-      "mean_residual_at_T": 918.8495759157182,
+      "mean_residual_at_T": 275.5461088557244,
       "n_at_T": 523,
       "median_pricesqm_T": 9238.688524590163,
       "median_pricesqm_TN": 9801.980198019803,
@@ -1429,7 +1429,7 @@
     },
     {
       "outcode": "SE18",
-      "mean_residual_at_T": 636.7309472842581,
+      "mean_residual_at_T": 1078.3202109363096,
       "n_at_T": 964,
       "median_pricesqm_T": 5287.784679089027,
       "median_pricesqm_TN": 5090.09009009009,
@@ -1437,7 +1437,7 @@
     },
     {
       "outcode": "SE19",
-      "mean_residual_at_T": 40.410974640325165,
+      "mean_residual_at_T": 375.2162912809896,
       "n_at_T": 391,
       "median_pricesqm_T": 5335.365853658536,
       "median_pricesqm_TN": 6202.53164556962,
@@ -1445,7 +1445,7 @@
     },
     {
       "outcode": "SE2",
-      "mean_residual_at_T": -1093.7387159831158,
+      "mean_residual_at_T": -633.5462937819369,
       "n_at_T": 190,
       "median_pricesqm_T": 4112.394957983193,
       "median_pricesqm_TN": 4871.456822676335,
@@ -1453,7 +1453,7 @@
     },
     {
       "outcode": "SE20",
-      "mean_residual_at_T": -385.10072698448965,
+      "mean_residual_at_T": 51.60307271419649,
       "n_at_T": 368,
       "median_pricesqm_T": 5666.0682870370365,
       "median_pricesqm_TN": 5933.4929992630805,
@@ -1461,7 +1461,7 @@
     },
     {
       "outcode": "SE21",
-      "mean_residual_at_T": 1570.1637192841781,
+      "mean_residual_at_T": 1624.8823689978992,
       "n_at_T": 163,
       "median_pricesqm_T": 6966.019417475728,
       "median_pricesqm_TN": 7685.213414634147,
@@ -1469,7 +1469,7 @@
     },
     {
       "outcode": "SE22",
-      "mean_residual_at_T": 1508.4808967500342,
+      "mean_residual_at_T": 2016.38365533728,
       "n_at_T": 308,
       "median_pricesqm_T": 7401.637037037037,
       "median_pricesqm_TN": 8390.78097475044,
@@ -1477,7 +1477,7 @@
     },
     {
       "outcode": "SE23",
-      "mean_residual_at_T": -16.746936508992565,
+      "mean_residual_at_T": 169.3271438457983,
       "n_at_T": 423,
       "median_pricesqm_T": 5960.0,
       "median_pricesqm_TN": 6621.621621621622,
@@ -1485,7 +1485,7 @@
     },
     {
       "outcode": "SE24",
-      "mean_residual_at_T": 1798.4086432109646,
+      "mean_residual_at_T": 1437.5463254467422,
       "n_at_T": 166,
       "median_pricesqm_T": 7855.303528380451,
       "median_pricesqm_TN": 8981.481481481482,
@@ -1493,7 +1493,7 @@
     },
     {
       "outcode": "SE25",
-      "mean_residual_at_T": -811.3015045479038,
+      "mean_residual_at_T": -1216.5000900299287,
       "n_at_T": 365,
       "median_pricesqm_T": 4622.641509433963,
       "median_pricesqm_TN": 5050.213781445759,
@@ -1501,7 +1501,7 @@
     },
     {
       "outcode": "SE26",
-      "mean_residual_at_T": -535.4373629820267,
+      "mean_residual_at_T": -17.76253470635556,
       "n_at_T": 368,
       "median_pricesqm_T": 5518.969941348973,
       "median_pricesqm_TN": 5985.915492957746,
@@ -1509,7 +1509,7 @@
     },
     {
       "outcode": "SE27",
-      "mean_residual_at_T": 379.31326582639736,
+      "mean_residual_at_T": 311.0961150842366,
       "n_at_T": 212,
       "median_pricesqm_T": 6157.748579545454,
       "median_pricesqm_TN": 6818.181818181818,
@@ -1517,7 +1517,7 @@
     },
     {
       "outcode": "SE28",
-      "mean_residual_at_T": -2179.4624818342595,
+      "mean_residual_at_T": -677.106654648319,
       "n_at_T": 169,
       "median_pricesqm_T": 3973.3333333333335,
       "median_pricesqm_TN": 4780.952380952381,
@@ -1525,7 +1525,7 @@
     },
     {
       "outcode": "SE3",
-      "mean_residual_at_T": 1191.0601306312828,
+      "mean_residual_at_T": 1344.0772801116543,
       "n_at_T": 453,
       "median_pricesqm_T": 6374.384236453202,
       "median_pricesqm_TN": 6655.0116550116545,
@@ -1533,7 +1533,7 @@
     },
     {
       "outcode": "SE4",
-      "mean_residual_at_T": -690.6958354568795,
+      "mean_residual_at_T": 64.90299053625503,
       "n_at_T": 262,
       "median_pricesqm_T": 6339.74358974359,
       "median_pricesqm_TN": 7272.727272727273,
@@ -1541,7 +1541,7 @@
     },
     {
       "outcode": "SE5",
-      "mean_residual_at_T": 697.4064320005962,
+      "mean_residual_at_T": 1198.1233298187765,
       "n_at_T": 464,
       "median_pricesqm_T": 6875.21186440678,
       "median_pricesqm_TN": 7344.799119427628,
@@ -1549,7 +1549,7 @@
     },
     {
       "outcode": "SE6",
-      "mean_residual_at_T": -399.0395603453999,
+      "mean_residual_at_T": -895.0114088236212,
       "n_at_T": 483,
       "median_pricesqm_T": 4901.9607843137255,
       "median_pricesqm_TN": 5531.444172472227,
@@ -1557,7 +1557,7 @@
     },
     {
       "outcode": "SE7",
-      "mean_residual_at_T": 424.89173476585063,
+      "mean_residual_at_T": 232.9972084630886,
       "n_at_T": 197,
       "median_pricesqm_T": 5131.578947368421,
       "median_pricesqm_TN": 5650.161030595813,
@@ -1565,7 +1565,7 @@
     },
     {
       "outcode": "SE8",
-      "mean_residual_at_T": -900.757730474751,
+      "mean_residual_at_T": 132.190019820126,
       "n_at_T": 258,
       "median_pricesqm_T": 6477.272727272728,
       "median_pricesqm_TN": 6805.128205128205,
@@ -1573,7 +1573,7 @@
     },
     {
       "outcode": "SE9",
-      "mean_residual_at_T": -417.78282805801194,
+      "mean_residual_at_T": -242.17622613555304,
       "n_at_T": 715,
       "median_pricesqm_T": 4679.48717948718,
       "median_pricesqm_TN": 5408.163265306122,
@@ -1581,7 +1581,7 @@
     },
     {
       "outcode": "SM1",
-      "mean_residual_at_T": -739.1937156751255,
+      "mean_residual_at_T": -388.7560304261032,
       "n_at_T": 454,
       "median_pricesqm_T": 4798.648648648648,
       "median_pricesqm_TN": 5347.826086956522,
@@ -1589,7 +1589,7 @@
     },
     {
       "outcode": "SM2",
-      "mean_residual_at_T": -326.97140066977454,
+      "mean_residual_at_T": -180.44226520571897,
       "n_at_T": 305,
       "median_pricesqm_T": 4715.447154471544,
       "median_pricesqm_TN": 5259.74025974026,
@@ -1597,7 +1597,7 @@
     },
     {
       "outcode": "SM3",
-      "mean_residual_at_T": -343.89222728397067,
+      "mean_residual_at_T": 29.374443392957062,
       "n_at_T": 150,
       "median_pricesqm_T": 5130.136059026603,
       "median_pricesqm_TN": 5822.784810126583,
@@ -1605,7 +1605,7 @@
     },
     {
       "outcode": "SM4",
-      "mean_residual_at_T": 405.6724212453286,
+      "mean_residual_at_T": 204.1554369435422,
       "n_at_T": 375,
       "median_pricesqm_T": 5088.757396449704,
       "median_pricesqm_TN": 6183.69259606373,
@@ -1613,7 +1613,7 @@
     },
     {
       "outcode": "SM5",
-      "mean_residual_at_T": -859.4843736572036,
+      "mean_residual_at_T": -208.58989692367734,
       "n_at_T": 463,
       "median_pricesqm_T": 4901.9607843137255,
       "median_pricesqm_TN": 5783.97132835138,
@@ -1621,7 +1621,7 @@
     },
     {
       "outcode": "SM6",
-      "mean_residual_at_T": 4.874593621826905,
+      "mean_residual_at_T": 100.5794235757554,
       "n_at_T": 523,
       "median_pricesqm_T": 4680.851063829788,
       "median_pricesqm_TN": 5052.631578947368,
@@ -1629,7 +1629,7 @@
     },
     {
       "outcode": "SM7",
-      "mean_residual_at_T": 192.48002577191437,
+      "mean_residual_at_T": 757.0760414301387,
       "n_at_T": 261,
       "median_pricesqm_T": 5000.0,
       "median_pricesqm_TN": 5745.805135811625,
@@ -1637,7 +1637,7 @@
     },
     {
       "outcode": "SW10",
-      "mean_residual_at_T": 583.2984633892343,
+      "mean_residual_at_T": 1980.3029161344841,
       "n_at_T": 251,
       "median_pricesqm_T": 9942.528735632184,
       "median_pricesqm_TN": 13593.38061465721,
@@ -1645,7 +1645,7 @@
     },
     {
       "outcode": "SW11",
-      "mean_residual_at_T": -3132.101397029947,
+      "mean_residual_at_T": 330.98381311203957,
       "n_at_T": 934,
       "median_pricesqm_T": 8628.540519276161,
       "median_pricesqm_TN": 9720.0,
@@ -1653,7 +1653,7 @@
     },
     {
       "outcode": "SW12",
-      "mean_residual_at_T": 526.0276965503697,
+      "mean_residual_at_T": 726.8227746066,
       "n_at_T": 390,
       "median_pricesqm_T": 8064.508064516129,
       "median_pricesqm_TN": 9067.796610169491,
@@ -1661,7 +1661,7 @@
     },
     {
       "outcode": "SW13",
-      "mean_residual_at_T": 1325.641167317441,
+      "mean_residual_at_T": 1633.6558877015427,
       "n_at_T": 149,
       "median_pricesqm_T": 9310.344827586207,
       "median_pricesqm_TN": 10707.142857142857,
@@ -1669,7 +1669,7 @@
     },
     {
       "outcode": "SW14",
-      "mean_residual_at_T": 805.5671154225778,
+      "mean_residual_at_T": 480.4709925174501,
       "n_at_T": 213,
       "median_pricesqm_T": 8125.874125874126,
       "median_pricesqm_TN": 9457.452502006958,
@@ -1677,7 +1677,7 @@
     },
     {
       "outcode": "SW15",
-      "mean_residual_at_T": -784.3740656631836,
+      "mean_residual_at_T": 76.55575829868683,
       "n_at_T": 632,
       "median_pricesqm_T": 7426.936536460797,
       "median_pricesqm_TN": 7853.302611367128,
@@ -1685,7 +1685,7 @@
     },
     {
       "outcode": "SW16",
-      "mean_residual_at_T": -622.0192865561683,
+      "mean_residual_at_T": -1266.9497823657412,
       "n_at_T": 825,
       "median_pricesqm_T": 5520.833333333333,
       "median_pricesqm_TN": 6182.306940371456,
@@ -1693,7 +1693,7 @@
     },
     {
       "outcode": "SW17",
-      "mean_residual_at_T": -160.73936008079528,
+      "mean_residual_at_T": -613.7829107012623,
       "n_at_T": 687,
       "median_pricesqm_T": 7131.147540983607,
       "median_pricesqm_TN": 7900.89352704454,
@@ -1701,7 +1701,7 @@
     },
     {
       "outcode": "SW18",
-      "mean_residual_at_T": -190.81890859241346,
+      "mean_residual_at_T": 820.253366602209,
       "n_at_T": 1022,
       "median_pricesqm_T": 7961.111111111111,
       "median_pricesqm_TN": 8611.111111111111,
@@ -1709,7 +1709,7 @@
     },
     {
       "outcode": "SW19",
-      "mean_residual_at_T": 608.3457365143809,
+      "mean_residual_at_T": -368.587504455408,
       "n_at_T": 910,
       "median_pricesqm_T": 7142.857142857143,
       "median_pricesqm_TN": 7920.792079207921,
@@ -1717,7 +1717,7 @@
     },
     {
       "outcode": "SW1E",
-      "mean_residual_at_T": 1966.8759026298617,
+      "mean_residual_at_T": -768.8582236417393,
       "n_at_T": 21,
       "median_pricesqm_T": 17017.543859649122,
       "median_pricesqm_TN": 16159.16955017301,
@@ -1725,7 +1725,7 @@
     },
     {
       "outcode": "SW1H",
-      "mean_residual_at_T": 5317.263454824882,
+      "mean_residual_at_T": 27.62671989364657,
       "n_at_T": 17,
       "median_pricesqm_T": 14833.333333333334,
       "median_pricesqm_TN": 15055.762081784387,
@@ -1733,7 +1733,7 @@
     },
     {
       "outcode": "SW1P",
-      "mean_residual_at_T": -987.480068052183,
+      "mean_residual_at_T": -3448.5959673109387,
       "n_at_T": 123,
       "median_pricesqm_T": 11112.90322580645,
       "median_pricesqm_TN": 11617.372353673723,
@@ -1741,7 +1741,7 @@
     },
     {
       "outcode": "SW1V",
-      "mean_residual_at_T": -1567.9688719065873,
+      "mean_residual_at_T": 750.2322329983331,
       "n_at_T": 140,
       "median_pricesqm_T": 10964.285714285714,
       "median_pricesqm_TN": 11282.051282051281,
@@ -1749,7 +1749,7 @@
     },
     {
       "outcode": "SW1W",
-      "mean_residual_at_T": 19223.09695870882,
+      "mean_residual_at_T": 18948.495285915964,
       "n_at_T": 128,
       "median_pricesqm_T": 19105.256539235415,
       "median_pricesqm_TN": 16426.809210526313,
@@ -1757,7 +1757,7 @@
     },
     {
       "outcode": "SW1X",
-      "mean_residual_at_T": 5448.28584668724,
+      "mean_residual_at_T": 6395.590870906936,
       "n_at_T": 97,
       "median_pricesqm_T": 20000.0,
       "median_pricesqm_TN": 20606.231231231228,
@@ -1765,7 +1765,7 @@
     },
     {
       "outcode": "SW2",
-      "mean_residual_at_T": 658.074023288922,
+      "mean_residual_at_T": 650.4336992017388,
       "n_at_T": 523,
       "median_pricesqm_T": 6944.444444444444,
       "median_pricesqm_TN": 7256.09756097561,
@@ -1773,7 +1773,7 @@
     },
     {
       "outcode": "SW20",
-      "mean_residual_at_T": 4498.28205982348,
+      "mean_residual_at_T": 4001.9483353671276,
       "n_at_T": 379,
       "median_pricesqm_T": 6666.666666666667,
       "median_pricesqm_TN": 7504.545454545454,
@@ -1781,7 +1781,7 @@
     },
     {
       "outcode": "SW3",
-      "mean_residual_at_T": 9273.181844348874,
+      "mean_residual_at_T": 7483.047539952838,
       "n_at_T": 280,
       "median_pricesqm_T": 17256.000905797104,
       "median_pricesqm_TN": 16900.0,
@@ -1789,7 +1789,7 @@
     },
     {
       "outcode": "SW4",
-      "mean_residual_at_T": 543.2314109075747,
+      "mean_residual_at_T": -4046.9203158157898,
       "n_at_T": 372,
       "median_pricesqm_T": 7923.850574712644,
       "median_pricesqm_TN": 8854.39935467858,
@@ -1797,7 +1797,7 @@
     },
     {
       "outcode": "SW5",
-      "mean_residual_at_T": 5985.336768299689,
+      "mean_residual_at_T": 2764.267568280259,
       "n_at_T": 83,
       "median_pricesqm_T": 12870.37037037037,
       "median_pricesqm_TN": 12160.138248847927,
@@ -1805,7 +1805,7 @@
     },
     {
       "outcode": "SW6",
-      "mean_residual_at_T": 1101.4531134762146,
+      "mean_residual_at_T": -114.58034472598307,
       "n_at_T": 637,
       "median_pricesqm_T": 9615.384615384615,
       "median_pricesqm_TN": 10352.996439873417,
@@ -1813,7 +1813,7 @@
     },
     {
       "outcode": "SW7",
-      "mean_residual_at_T": 5280.695835601993,
+      "mean_residual_at_T": 3998.294116044439,
       "n_at_T": 155,
       "median_pricesqm_T": 15254.237288135593,
       "median_pricesqm_TN": 15906.493190661478,
@@ -1821,7 +1821,7 @@
     },
     {
       "outcode": "SW8",
-      "mean_residual_at_T": -608.6727987018157,
+      "mean_residual_at_T": 1598.9557532371155,
       "n_at_T": 580,
       "median_pricesqm_T": 9090.90909090909,
       "median_pricesqm_TN": 9138.793103448275,
@@ -1829,7 +1829,7 @@
     },
     {
       "outcode": "SW9",
-      "mean_residual_at_T": -1737.0061077804232,
+      "mean_residual_at_T": -545.2297099201785,
       "n_at_T": 275,
       "median_pricesqm_T": 7383.333333333333,
       "median_pricesqm_TN": 7608.695652173913,
@@ -1837,7 +1837,7 @@
     },
     {
       "outcode": "TW1",
-      "mean_residual_at_T": 1949.7446248637423,
+      "mean_residual_at_T": 1824.8309325700463,
       "n_at_T": 316,
       "median_pricesqm_T": 7530.685240963856,
       "median_pricesqm_TN": 8460.654288240494,
@@ -1845,7 +1845,7 @@
     },
     {
       "outcode": "TW10",
-      "mean_residual_at_T": 1967.760307089278,
+      "mean_residual_at_T": 3780.683335006958,
       "n_at_T": 233,
       "median_pricesqm_T": 8400.0,
       "median_pricesqm_TN": 9879.360465116279,
@@ -1853,7 +1853,7 @@
     },
     {
       "outcode": "TW11",
-      "mean_residual_at_T": 1628.1059071587333,
+      "mean_residual_at_T": 1790.0577195358321,
       "n_at_T": 364,
       "median_pricesqm_T": 7067.307692307692,
       "median_pricesqm_TN": 8347.33893557423,
@@ -1861,7 +1861,7 @@
     },
     {
       "outcode": "TW12",
-      "mean_residual_at_T": 852.8157753733497,
+      "mean_residual_at_T": 1259.171745782004,
       "n_at_T": 200,
       "median_pricesqm_T": 5931.787969425058,
       "median_pricesqm_TN": 6800.0,
@@ -1869,7 +1869,7 @@
     },
     {
       "outcode": "TW13",
-      "mean_residual_at_T": -208.8902326665066,
+      "mean_residual_at_T": -141.85265818758768,
       "n_at_T": 354,
       "median_pricesqm_T": 4630.032206119163,
       "median_pricesqm_TN": 5171.568627450981,
@@ -1877,7 +1877,7 @@
     },
     {
       "outcode": "TW14",
-      "mean_residual_at_T": -270.22016102839643,
+      "mean_residual_at_T": -310.8673944706179,
       "n_at_T": 231,
       "median_pricesqm_T": 4789.473684210527,
       "median_pricesqm_TN": 5229.341736694678,
@@ -1885,7 +1885,7 @@
     },
     {
       "outcode": "TW15",
-      "mean_residual_at_T": -529.1631397975352,
+      "mean_residual_at_T": -542.5535728700063,
       "n_at_T": 399,
       "median_pricesqm_T": 4632.35294117647,
       "median_pricesqm_TN": 5166.666666666667,
@@ -1893,7 +1893,7 @@
     },
     {
       "outcode": "TW16",
-      "mean_residual_at_T": -238.0937000610334,
+      "mean_residual_at_T": -569.4090412066404,
       "n_at_T": 272,
       "median_pricesqm_T": 4972.562119960964,
       "median_pricesqm_TN": 5357.142857142857,
@@ -1901,7 +1901,7 @@
     },
     {
       "outcode": "TW17",
-      "mean_residual_at_T": -7.836168514010491,
+      "mean_residual_at_T": -220.71633025537068,
       "n_at_T": 203,
       "median_pricesqm_T": 4918.0327868852455,
       "median_pricesqm_TN": 5646.110056925996,
@@ -1909,7 +1909,7 @@
     },
     {
       "outcode": "TW18",
-      "mean_residual_at_T": -350.4474958631617,
+      "mean_residual_at_T": -355.4466707513574,
       "n_at_T": 375,
       "median_pricesqm_T": 4797.979797979798,
       "median_pricesqm_TN": 5650.0,
@@ -1917,7 +1917,7 @@
     },
     {
       "outcode": "TW19",
-      "mean_residual_at_T": -272.5266001373144,
+      "mean_residual_at_T": -205.05927725058527,
       "n_at_T": 65,
       "median_pricesqm_T": 4065.3846153846152,
       "median_pricesqm_TN": 5148.706896551725,
@@ -1925,7 +1925,7 @@
     },
     {
       "outcode": "TW2",
-      "mean_residual_at_T": 330.3837592982569,
+      "mean_residual_at_T": 458.76426141900384,
       "n_at_T": 353,
       "median_pricesqm_T": 6111.111111111111,
       "median_pricesqm_TN": 7321.048901488306,
@@ -1933,7 +1933,7 @@
     },
     {
       "outcode": "TW20",
-      "mean_residual_at_T": -260.1769026524841,
+      "mean_residual_at_T": 102.81152313755508,
       "n_at_T": 174,
       "median_pricesqm_T": 4723.406747891284,
       "median_pricesqm_TN": 5411.764705882353,
@@ -1941,7 +1941,7 @@
     },
     {
       "outcode": "TW3",
-      "mean_residual_at_T": 474.72805376876016,
+      "mean_residual_at_T": 266.68251230016665,
       "n_at_T": 283,
       "median_pricesqm_T": 5125.0,
       "median_pricesqm_TN": 5635.08064516129,
@@ -1949,7 +1949,7 @@
     },
     {
       "outcode": "TW4",
-      "mean_residual_at_T": 1863.7449084869677,
+      "mean_residual_at_T": 1726.852423116426,
       "n_at_T": 98,
       "median_pricesqm_T": 4535.885167464115,
       "median_pricesqm_TN": 5485.624761574476,
@@ -1957,7 +1957,7 @@
     },
     {
       "outcode": "TW5",
-      "mean_residual_at_T": -438.07181635660953,
+      "mean_residual_at_T": -128.04510848869518,
       "n_at_T": 158,
       "median_pricesqm_T": 4704.5895281189405,
       "median_pricesqm_TN": 5566.037735849057,
@@ -1965,7 +1965,7 @@
     },
     {
       "outcode": "TW7",
-      "mean_residual_at_T": -1605.0465943560728,
+      "mean_residual_at_T": 154.68133991024973,
       "n_at_T": 420,
       "median_pricesqm_T": 5663.035584604212,
       "median_pricesqm_TN": 5983.1349206349205,
@@ -1973,7 +1973,7 @@
     },
     {
       "outcode": "TW8",
-      "mean_residual_at_T": -555.291365441055,
+      "mean_residual_at_T": -265.2229388644445,
       "n_at_T": 234,
       "median_pricesqm_T": 6144.823066841416,
       "median_pricesqm_TN": 6670.833333333333,
@@ -1981,7 +1981,7 @@
     },
     {
       "outcode": "TW9",
-      "mean_residual_at_T": 1471.980520502708,
+      "mean_residual_at_T": 706.5701540044827,
       "n_at_T": 257,
       "median_pricesqm_T": 7971.014492753623,
       "median_pricesqm_TN": 9053.030303030304,
@@ -1989,7 +1989,7 @@
     },
     {
       "outcode": "UB1",
-      "mean_residual_at_T": -145.97023306389875,
+      "mean_residual_at_T": -301.57950364483753,
       "n_at_T": 131,
       "median_pricesqm_T": 4375.0,
       "median_pricesqm_TN": 5086.206896551724,
@@ -1997,7 +1997,7 @@
     },
     {
       "outcode": "UB10",
-      "mean_residual_at_T": 202.4803293254893,
+      "mean_residual_at_T": 534.7530342166391,
       "n_at_T": 360,
       "median_pricesqm_T": 5413.149350649351,
       "median_pricesqm_TN": 5625.0,
@@ -2005,7 +2005,7 @@
     },
     {
       "outcode": "UB2",
-      "mean_residual_at_T": -48.651294487248485,
+      "mean_residual_at_T": -347.9977471420282,
       "n_at_T": 262,
       "median_pricesqm_T": 4902.90346907994,
       "median_pricesqm_TN": 4850.746268656716,
@@ -2013,7 +2013,7 @@
     },
     {
       "outcode": "UB3",
-      "mean_residual_at_T": 36.48685448222814,
+      "mean_residual_at_T": 118.33794445346207,
       "n_at_T": 263,
       "median_pricesqm_T": 4692.737430167598,
       "median_pricesqm_TN": 5568.181818181818,
@@ -2021,7 +2021,7 @@
     },
     {
       "outcode": "UB4",
-      "mean_residual_at_T": 212.62661333415988,
+      "mean_residual_at_T": -55.10957163523686,
       "n_at_T": 315,
       "median_pricesqm_T": 5000.0,
       "median_pricesqm_TN": 5752.688172043011,
@@ -2029,7 +2029,7 @@
     },
     {
       "outcode": "UB5",
-      "mean_residual_at_T": 103.61962421756392,
+      "mean_residual_at_T": 58.76558580595609,
       "n_at_T": 333,
       "median_pricesqm_T": 4726.190476190476,
       "median_pricesqm_TN": 5290.318957771788,
@@ -2037,7 +2037,7 @@
     },
     {
       "outcode": "UB6",
-      "mean_residual_at_T": 578.145169162446,
+      "mean_residual_at_T": 529.6525272901333,
       "n_at_T": 219,
       "median_pricesqm_T": 5247.93388429752,
       "median_pricesqm_TN": 5960.884353741496,
@@ -2045,7 +2045,7 @@
     },
     {
       "outcode": "UB7",
-      "mean_residual_at_T": 428.59268232750713,
+      "mean_residual_at_T": 231.53557057397384,
       "n_at_T": 299,
       "median_pricesqm_T": 5010.63829787234,
       "median_pricesqm_TN": 5187.5,
@@ -2053,7 +2053,7 @@
     },
     {
       "outcode": "UB8",
-      "mean_residual_at_T": 21.29539466807875,
+      "mean_residual_at_T": 74.1788480067914,
       "n_at_T": 609,
       "median_pricesqm_T": 5089.285714285715,
       "median_pricesqm_TN": 5535.714285714285,
@@ -2061,7 +2061,7 @@
     },
     {
       "outcode": "W10",
-      "mean_residual_at_T": -824.7109823268912,
+      "mean_residual_at_T": 1477.878906284765,
       "n_at_T": 129,
       "median_pricesqm_T": 8977.777777777777,
       "median_pricesqm_TN": 10526.315789473685,
@@ -2069,7 +2069,7 @@
     },
     {
       "outcode": "W11",
-      "mean_residual_at_T": 5758.540292475461,
+      "mean_residual_at_T": 6973.821902331998,
       "n_at_T": 205,
       "median_pricesqm_T": 14620.253164556962,
       "median_pricesqm_TN": 14942.009590721535,
@@ -2077,7 +2077,7 @@
     },
     {
       "outcode": "W12",
-      "mean_residual_at_T": -413.89242156789413,
+      "mean_residual_at_T": 2853.4449795108317,
       "n_at_T": 349,
       "median_pricesqm_T": 8369.565217391304,
       "median_pricesqm_TN": 10125.0,
@@ -2085,7 +2085,7 @@
     },
     {
       "outcode": "W13",
-      "mean_residual_at_T": -249.29067451059709,
+      "mean_residual_at_T": -872.7980806636366,
       "n_at_T": 275,
       "median_pricesqm_T": 6861.244019138756,
       "median_pricesqm_TN": 7563.9393832846945,
@@ -2093,7 +2093,7 @@
     },
     {
       "outcode": "W14",
-      "mean_residual_at_T": 350.7889559003841,
+      "mean_residual_at_T": 3032.728027979741,
       "n_at_T": 266,
       "median_pricesqm_T": 10118.745595489781,
       "median_pricesqm_TN": 10154.62962962963,
@@ -2101,7 +2101,7 @@
     },
     {
       "outcode": "W1B",
-      "mean_residual_at_T": -323.2705675886339,
+      "mean_residual_at_T": -1233.9246438065068,
       "n_at_T": 13,
       "median_pricesqm_T": 13699.80303030303,
       "median_pricesqm_TN": 25277.777777777777,
@@ -2109,7 +2109,7 @@
     },
     {
       "outcode": "W1G",
-      "mean_residual_at_T": 121.27215555656421,
+      "mean_residual_at_T": 1941.7184075917714,
       "n_at_T": 22,
       "median_pricesqm_T": 14019.050802139038,
       "median_pricesqm_TN": 18137.254901960783,
@@ -2117,7 +2117,7 @@
     },
     {
       "outcode": "W1H",
-      "mean_residual_at_T": -1105.1261131822139,
+      "mean_residual_at_T": -877.6248135393831,
       "n_at_T": 80,
       "median_pricesqm_T": 14065.865782932891,
       "median_pricesqm_TN": 14534.883720930233,
@@ -2125,7 +2125,7 @@
     },
     {
       "outcode": "W1J",
-      "mean_residual_at_T": 12331.028960222806,
+      "mean_residual_at_T": 10947.03032784298,
       "n_at_T": 31,
       "median_pricesqm_T": 23636.363636363636,
       "median_pricesqm_TN": 22859.172077922078,
@@ -2133,7 +2133,7 @@
     },
     {
       "outcode": "W1K",
-      "mean_residual_at_T": 15175.75390397671,
+      "mean_residual_at_T": 15678.56366859915,
       "n_at_T": 57,
       "median_pricesqm_T": 23684.21052631579,
       "median_pricesqm_TN": 23542.600896860986,
@@ -2141,7 +2141,7 @@
     },
     {
       "outcode": "W1T",
-      "mean_residual_at_T": 449.6411797385103,
+      "mean_residual_at_T": 842.0308300621188,
       "n_at_T": 26,
       "median_pricesqm_T": 15057.971014492754,
       "median_pricesqm_TN": 16015.6125,
@@ -2149,7 +2149,7 @@
     },
     {
       "outcode": "W1U",
-      "mean_residual_at_T": 4681.333368920685,
+      "mean_residual_at_T": 4479.040464835328,
       "n_at_T": 82,
       "median_pricesqm_T": 18995.877061469262,
       "median_pricesqm_TN": 16922.227512042118,
@@ -2157,7 +2157,7 @@
     },
     {
       "outcode": "W1W",
-      "mean_residual_at_T": -796.5407721198941,
+      "mean_residual_at_T": -42.3500425235444,
       "n_at_T": 55,
       "median_pricesqm_T": 15209.677419354839,
       "median_pricesqm_TN": 14531.25,
@@ -2165,7 +2165,7 @@
     },
     {
       "outcode": "W2",
-      "mean_residual_at_T": -1407.0028898855069,
+      "mean_residual_at_T": -1347.2483266051806,
       "n_at_T": 415,
       "median_pricesqm_T": 12307.692307692309,
       "median_pricesqm_TN": 12785.388127853881,
@@ -2173,7 +2173,7 @@
     },
     {
       "outcode": "W3",
-      "mean_residual_at_T": -1979.0538532761097,
+      "mean_residual_at_T": 357.69396533153156,
       "n_at_T": 607,
       "median_pricesqm_T": 7350.144927536232,
       "median_pricesqm_TN": 7401.574803149606,
@@ -2181,7 +2181,7 @@
     },
     {
       "outcode": "W4",
-      "mean_residual_at_T": -830.8509632853875,
+      "mean_residual_at_T": 1727.2902283752337,
       "n_at_T": 532,
       "median_pricesqm_T": 8205.128205128205,
       "median_pricesqm_TN": 9175.824175824177,
@@ -2189,7 +2189,7 @@
     },
     {
       "outcode": "W5",
-      "mean_residual_at_T": -5677.937530722593,
+      "mean_residual_at_T": -2876.7584117309725,
       "n_at_T": 485,
       "median_pricesqm_T": 7166.666666666667,
       "median_pricesqm_TN": 7956.403269754768,
@@ -2197,7 +2197,7 @@
     },
     {
       "outcode": "W6",
-      "mean_residual_at_T": -4822.204081948527,
+      "mean_residual_at_T": -542.7233627984157,
       "n_at_T": 319,
       "median_pricesqm_T": 9492.0,
       "median_pricesqm_TN": 9711.39971139971,
@@ -2205,7 +2205,7 @@
     },
     {
       "outcode": "W7",
-      "mean_residual_at_T": -1525.8372378447275,
+      "mean_residual_at_T": -1770.6855931752016,
       "n_at_T": 211,
       "median_pricesqm_T": 5902.777777777777,
       "median_pricesqm_TN": 6794.117647058823,
@@ -2213,7 +2213,7 @@
     },
     {
       "outcode": "W8",
-      "mean_residual_at_T": 7841.071033593198,
+      "mean_residual_at_T": 5398.387113254628,
       "n_at_T": 250,
       "median_pricesqm_T": 17099.465148378193,
       "median_pricesqm_TN": 16230.686207680073,
@@ -2221,7 +2221,7 @@
     },
     {
       "outcode": "W9",
-      "mean_residual_at_T": -661.50514112886,
+      "mean_residual_at_T": -2454.3766513800824,
       "n_at_T": 250,
       "median_pricesqm_T": 9679.979518689197,
       "median_pricesqm_TN": 10000.0,
@@ -2229,7 +2229,7 @@
     },
     {
       "outcode": "WC1E",
-      "mean_residual_at_T": -1130.5258997061267,
+      "mean_residual_at_T": 44.929295860434834,
       "n_at_T": 10,
       "median_pricesqm_T": 13495.726495726496,
       "median_pricesqm_TN": 12167.300380228136,
@@ -2237,7 +2237,7 @@
     },
     {
       "outcode": "WC1H",
-      "mean_residual_at_T": -4689.069422774703,
+      "mean_residual_at_T": -641.6773838052135,
       "n_at_T": 40,
       "median_pricesqm_T": 11411.472448057815,
       "median_pricesqm_TN": 10857.142857142857,
@@ -2245,7 +2245,7 @@
     },
     {
       "outcode": "WC1N",
-      "mean_residual_at_T": -3559.788759780979,
+      "mean_residual_at_T": 2113.6164807426835,
       "n_at_T": 30,
       "median_pricesqm_T": 12783.576533650983,
       "median_pricesqm_TN": 11778.26689727118,
@@ -2253,7 +2253,7 @@
     },
     {
       "outcode": "WC1X",
-      "mean_residual_at_T": -4738.504724971494,
+      "mean_residual_at_T": -275.0164200162886,
       "n_at_T": 24,
       "median_pricesqm_T": 9958.853067185979,
       "median_pricesqm_TN": 15092.592592592593,
@@ -2261,7 +2261,7 @@
     },
     {
       "outcode": "WD17",
-      "mean_residual_at_T": 809.0754107419222,
+      "mean_residual_at_T": 196.61797109807117,
       "n_at_T": 234,
       "median_pricesqm_T": 5049.168047940839,
       "median_pricesqm_TN": 5241.935483870968,
@@ -2269,7 +2269,7 @@
     },
     {
       "outcode": "WD18",
-      "mean_residual_at_T": -197.27312759872177,
+      "mean_residual_at_T": -179.23563895410348,
       "n_at_T": 304,
       "median_pricesqm_T": 4874.169040835708,
       "median_pricesqm_TN": 5154.7049441786285,
@@ -2277,7 +2277,7 @@
     },
     {
       "outcode": "WD19",
-      "mean_residual_at_T": -183.30543252979155,
+      "mean_residual_at_T": -188.4489771298355,
       "n_at_T": 292,
       "median_pricesqm_T": 4933.321479374111,
       "median_pricesqm_TN": 5500.0,
@@ -2285,7 +2285,7 @@
     },
     {
       "outcode": "WD23",
-      "mean_residual_at_T": -2.615624525542462,
+      "mean_residual_at_T": 11.737305157680378,
       "n_at_T": 324,
       "median_pricesqm_T": 5231.663685152057,
       "median_pricesqm_TN": 5732.394366197183,
@@ -2293,7 +2293,7 @@
     },
     {
       "outcode": "WD24",
-      "mean_residual_at_T": -166.1640359467016,
+      "mean_residual_at_T": -173.7848836927062,
       "n_at_T": 262,
       "median_pricesqm_T": 4712.091069849691,
       "median_pricesqm_TN": 5263.1578947368425,
@@ -2301,7 +2301,7 @@
     },
     {
       "outcode": "WD25",
-      "mean_residual_at_T": -261.131248628257,
+      "mean_residual_at_T": -249.46137175039664,
       "n_at_T": 280,
       "median_pricesqm_T": 4741.338112305854,
       "median_pricesqm_TN": 5187.529301453353,
@@ -2309,7 +2309,7 @@
     },
     {
       "outcode": "WD3",
-      "mean_residual_at_T": 1235.8970148707426,
+      "mean_residual_at_T": 1450.0344802082616,
       "n_at_T": 230,
       "median_pricesqm_T": 6234.137055837564,
       "median_pricesqm_TN": 6133.401670754138,
@@ -2317,7 +2317,7 @@
     },
     {
       "outcode": "WD4",
-      "mean_residual_at_T": -643.122759016091,
+      "mean_residual_at_T": -88.23204280426836,
       "n_at_T": 125,
       "median_pricesqm_T": 4949.49494949495,
       "median_pricesqm_TN": 5649.069319640565,
@@ -2325,7 +2325,7 @@
     },
     {
       "outcode": "WD5",
-      "mean_residual_at_T": -323.80631453494743,
+      "mean_residual_at_T": -299.49883427348414,
       "n_at_T": 115,
       "median_pricesqm_T": 5487.804878048781,
       "median_pricesqm_TN": 5844.292237442923,
@@ -2333,7 +2333,7 @@
     },
     {
       "outcode": "WD6",
-      "mean_residual_at_T": -384.49271104889294,
+      "mean_residual_at_T": -314.0524440191132,
       "n_at_T": 614,
       "median_pricesqm_T": 5037.538236467615,
       "median_pricesqm_TN": 5437.5,
@@ -2341,7 +2341,7 @@
     },
     {
       "outcode": "WD7",
-      "mean_residual_at_T": 1128.1206170553965,
+      "mean_residual_at_T": 812.6246550067684,
       "n_at_T": 105,
       "median_pricesqm_T": 5789.3233082706765,
       "median_pricesqm_TN": 6848.867720038788,

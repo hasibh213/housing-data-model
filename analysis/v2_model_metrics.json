@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-05-27T10:07:48Z",
+  "generated_utc": "2026-05-27T13:33:42Z",
   "model": "sklearn.HistGradientBoostingRegressor",
   "model_params": {
     "max_iter": 200,
@@ -16,6 +16,26 @@
   ],
   "extra_features_v2_4_lite": [
     "dist_nearest_station_km"
+  ],
+  "extra_features_v2_4_proper": [
+    "jt_charing_cross_peak_min",
+    "jt_charing_cross_offpeak_min",
+    "jt_canary_wharf_peak_min",
+    "jt_canary_wharf_offpeak_min",
+    "jt_stratford_peak_min",
+    "jt_stratford_offpeak_min",
+    "jt_kings_cross_peak_min",
+    "jt_kings_cross_offpeak_min",
+    "jt_liverpool_street_peak_min",
+    "jt_liverpool_street_offpeak_min",
+    "jt_paddington_peak_min",
+    "jt_paddington_offpeak_min",
+    "jt_hammersmith_peak_min",
+    "jt_hammersmith_offpeak_min",
+    "jt_waterloo_peak_min",
+    "jt_waterloo_offpeak_min",
+    "jt_min_peak_min",
+    "jt_mean_peak_min"
   ],
   "cv": {
     "method": "verde.BlockKFold",
@@ -50,7 +70,25 @@
       "lat_lng",
       "lat_cb",
       "lng_cb",
-      "dist_nearest_station_km"
+      "dist_nearest_station_km",
+      "jt_charing_cross_peak_min",
+      "jt_charing_cross_offpeak_min",
+      "jt_canary_wharf_peak_min",
+      "jt_canary_wharf_offpeak_min",
+      "jt_stratford_peak_min",
+      "jt_stratford_offpeak_min",
+      "jt_kings_cross_peak_min",
+      "jt_kings_cross_offpeak_min",
+      "jt_liverpool_street_peak_min",
+      "jt_liverpool_street_offpeak_min",
+      "jt_paddington_peak_min",
+      "jt_paddington_offpeak_min",
+      "jt_hammersmith_peak_min",
+      "jt_hammersmith_offpeak_min",
+      "jt_waterloo_peak_min",
+      "jt_waterloo_offpeak_min",
+      "jt_min_peak_min",
+      "jt_mean_peak_min"
     ]
   },
   "folds": [
@@ -58,41 +96,41 @@
       "fold": 0,
       "n_train": 2236047,
       "n_test": 656948,
-      "median_ape": 0.14691519734023895,
-      "mean_ape": 0.3181481710662291
+      "median_ape": 0.1513902991622067,
+      "mean_ape": 0.3508552019433316
     },
     {
       "fold": 1,
       "n_train": 2255661,
       "n_test": 637334,
-      "median_ape": 0.13997552254751733,
-      "mean_ape": 0.26451248800265187
+      "median_ape": 0.14312273042512097,
+      "mean_ape": 0.26535954039128734
     },
     {
       "fold": 2,
       "n_train": 2438796,
       "n_test": 454199,
-      "median_ape": 0.15773421650520214,
-      "mean_ape": 0.5309171079117216
+      "median_ape": 0.14878113077272934,
+      "mean_ape": 0.49194625587014623
     },
     {
       "fold": 3,
       "n_train": 2167882,
       "n_test": 725113,
-      "median_ape": 0.18374678338780118,
-      "mean_ape": 2.5878089657606576
+      "median_ape": 0.1777810882218935,
+      "mean_ape": 2.334128053503868
     },
     {
       "fold": 4,
       "n_train": 2473594,
       "n_test": 419401,
-      "median_ape": 0.13266766533425192,
-      "mean_ape": 0.8852685157611087
+      "median_ape": 0.13438943474228598,
+      "mean_ape": 0.7886095298682357
     }
   ],
   "summary": {
-    "median_ape_min": 0.13266766533425192,
-    "median_ape_median": 0.14691519734023895,
-    "median_ape_max": 0.18374678338780118
+    "median_ape_min": 0.13438943474228598,
+    "median_ape_median": 0.14878113077272934,
+    "median_ape_max": 0.1777810882218935
   }
 }

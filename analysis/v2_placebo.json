@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-05-27T10:07:57Z",
+  "generated_utc": "2026-05-27T13:34:02Z",
   "model_inputs": {
     "predictions_parquet": "data/v2_predictions.parquet",
     "centroids_json": "data/outcode_centroids.json",
@@ -40,7 +40,7 @@
     ],
     "outcode_count": 29,
     "transaction_count": 236091,
-    "mean_residual": 692.676368489741
+    "mean_residual": 431.2166651587804
   },
   "placebo_corridor": {
     "outcodes": [
@@ -67,10 +67,10 @@
     ],
     "outcode_count": 20,
     "transaction_count": 277678,
-    "mean_residual": 31.479073859069644,
+    "mean_residual": 227.87112529270254,
     "mean_residual_ci_95": [
-      17.72121189083266,
-      46.52355132569635
+      214.1362470442419,
+      242.60985724795174
     ],
     "median_local_pricesqm": 4102.5641025641025
   },
@@ -129,8 +129,8 @@
   },
   "pass_condition": {
     "ci_straddles_zero": false,
-    "below_treated_third": true,
-    "below_absolute_floor": true,
+    "below_treated_third": false,
+    "below_absolute_floor": false,
     "absolute_floor_pricesqm": 205.12820512820514,
     "overall_pass": false
   },

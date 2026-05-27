@@ -11,6 +11,10 @@ data/*
 # outcode_station_distance.json is the V2-4-lite haversine-to-station feature
 # derived from a hand-curated rail-hub list. Committed for reproducibility.
 !data/outcode_station_distance.json
+# outcode_journey_times.json is the V2-4 proper journey-time matrix from TfL's
+# Journey Planner API (8 destinations × 2 times-of-day per outcode). Committed
+# so the V2-2 model build is deterministic against a frozen snapshot.
+!data/outcode_journey_times.json
 
 # Python
 venv/

@@ -102,6 +102,28 @@ def main():
             lambda o: sd.get(o, {}).get("dist_km"))
     else:
         all_txns["dist_nearest_station_km"] = float("nan")
+
+    # V2-4 proper: TfL Journey Planner journey-times. Same loader as
+    # build_v2_model.load_data, kept in sync so the backtest's feature
+    # matrix shape matches the production model.
+    jt_path = ROOT / "data" / "outcode_journey_times.json"
+    if jt_path.exists():
+        jt = json.loads(jt_path.read_text())["outcodes"]
+        for dest in bvm.JT_DESTINATIONS:
+            for time_label in ("peak", "offpeak"):
+                col = f"jt_{dest}_{time_label}_min"
+                all_txns[col] = all_txns["outcode"].map(
+                    lambda o: ((jt.get(o, {}).get(dest) or {})
+                               .get(f"{time_label}_min")))
+        peak_cols = [f"jt_{d}_peak_min" for d in bvm.JT_DESTINATIONS]
+        all_txns["jt_min_peak_min"] = all_txns[peak_cols].min(axis=1, skipna=True)
+        all_txns["jt_mean_peak_min"] = all_txns[peak_cols].mean(axis=1, skipna=True)
+    else:
+        for dest in bvm.JT_DESTINATIONS:
+            for time_label in ("peak", "offpeak"):
+                all_txns[f"jt_{dest}_{time_label}_min"] = float("nan")
+        all_txns["jt_min_peak_min"] = float("nan")
+        all_txns["jt_mean_peak_min"] = float("nan")
     print(f"  with centroid: {len(all_txns):,}")
 
     # ----- training set: matched txns through year T -----

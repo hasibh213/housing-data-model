@@ -487,6 +487,61 @@ def _validate_v2_spreg_coefficients():
               f"justified")
 
 
+def _validate_outcode_journey_times():
+    """data/outcode_journey_times.json — V2-4 proper journey-time matrix.
+
+    Asserts the file's structural envelope, that we have at least 95% of
+    M25 outcodes covered (TfL may legitimately return NULL for journeys
+    that can't be routed — e.g. very-edge outcodes — but the bulk should
+    resolve), and that recorded peak times are in a plausible range
+    (5-180 minutes; anything outside is a data error).
+    """
+    p = DATA / "outcode_journey_times.json"
+    if not p.exists():
+        print("note: data/outcode_journey_times.json not built — "
+              "run src/build_outcode_journey_time.py")
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"outcode_journey_times.json: invalid JSON ({e})")
+        return
+    expected_dests = {"charing_cross", "canary_wharf", "stratford",
+                      "kings_cross", "liverpool_street", "paddington",
+                      "hammersmith", "waterloo"}
+    declared_dests = set(d.get("destinations") or [])
+    missing = expected_dests - declared_dests
+    check(not missing,
+          f"outcode_journey_times.json: missing destinations {sorted(missing)}")
+
+    outcodes = d.get("outcodes", {})
+    check(len(outcodes) >= OUTCODE_CENTROID_MIN,
+          f"outcode_journey_times.json: only {len(outcodes)} outcodes "
+          f"(need >={OUTCODE_CENTROID_MIN})")
+
+    n_with_at_least_one = 0
+    bad_value_count = 0
+    for oc, rec in outcodes.items():
+        peak_times = [(rec.get(dest) or {}).get("peak_min")
+                      for dest in expected_dests]
+        if any(t is not None for t in peak_times):
+            n_with_at_least_one += 1
+        for t in peak_times:
+            # Plausible range: 0-240 min. The lower bound is 0 because
+            # outcode centroids near a destination (e.g. E14 -> Canary
+            # Wharf) can be a 2-min walk; the upper bound 240 min = 4hr
+            # is a lenient ceiling for any same-day M25 journey.
+            if t is not None and not (0 <= t <= 240 and math.isfinite(t)):
+                bad_value_count += 1
+    check(n_with_at_least_one >= 0.95 * len(outcodes),
+          f"outcode_journey_times.json: only {n_with_at_least_one}/"
+          f"{len(outcodes)} outcodes have >=1 resolved peak journey "
+          f"(want >=95%)")
+    check(bad_value_count == 0,
+          f"outcode_journey_times.json: {bad_value_count} peak-time values "
+          f"outside the plausible 0-240 min range")
+
+
 def _validate_outcode_station_distance():
     """data/outcode_station_distance.json — V2-4-lite feature input.
 
@@ -630,6 +685,7 @@ def main():
         ("m25_transactions_epc.parquet", _validate_m25_transactions_epc_parquet),
         ("outcode_centroids.json", _validate_outcode_centroids),
         ("outcode_station_distance.json", _validate_outcode_station_distance),
+        ("outcode_journey_times.json", _validate_outcode_journey_times),
         ("events.json", _validate_events),
         ("v2_predictions.parquet", _validate_v2_predictions),
         ("v2_model_metrics.json", _validate_v2_model_metrics),

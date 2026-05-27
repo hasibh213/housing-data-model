@@ -46,6 +46,7 @@ ROOT = Path(__file__).resolve().parent.parent
 M25_TXNS = ROOT / "data" / "m25_transactions_epc.parquet"
 CENTROIDS = ROOT / "data" / "outcode_centroids.json"
 STATION_DIST = ROOT / "data" / "outcode_station_distance.json"  # V2-4-lite
+JOURNEY_TIMES = ROOT / "data" / "outcode_journey_times.json"     # V2-4 proper
 OUT_PREDICTIONS = ROOT / "data" / "v2_predictions.parquet"
 OUT_METRICS = ROOT / "analysis" / "v2_model_metrics.json"
 
@@ -78,11 +79,32 @@ NUM_FEATURES = [
     # variance and trivially pass the placebo for the wrong reason.
     "lat_sq", "lng_sq", "lat_lng", "lat_cb", "lng_cb",
     # V2-4-lite: haversine distance to nearest major London rail hub.
-    # Substitutes for the design-doc r5py-based journey-time feature, which
-    # is blocked on London GTFS data acquisition. Coarser than network-routed
-    # journey time but captures the transport-proximity signal V2-3's placebo
-    # said the model was missing.
+    # Geometric proxy (walking-distance signal) — kept as a complement to the
+    # V2-4 transit-time features below: different information (walking-time
+    # to access vs in-vehicle commute time).
     "dist_nearest_station_km",
+    # V2-4 (proper): TfL Journey Planner journey-time matrix. For each
+    # outcode, journey-time-in-minutes to 8 major London destinations at
+    # peak (09:00 Mon) and off-peak (14:00 Mon). 8 dests × 2 times = 16
+    # features, plus 2 derived aggregates (min and mean across destinations
+    # at peak — captures 'best transport hub access' and 'overall
+    # connectivity'). Data source: TfL's own production Journey Planner via
+    # api.tfl.gov.uk, not a reconstructed GTFS/r5py routing graph.
+    "jt_charing_cross_peak_min",     "jt_charing_cross_offpeak_min",
+    "jt_canary_wharf_peak_min",      "jt_canary_wharf_offpeak_min",
+    "jt_stratford_peak_min",         "jt_stratford_offpeak_min",
+    "jt_kings_cross_peak_min",       "jt_kings_cross_offpeak_min",
+    "jt_liverpool_street_peak_min",  "jt_liverpool_street_offpeak_min",
+    "jt_paddington_peak_min",        "jt_paddington_offpeak_min",
+    "jt_hammersmith_peak_min",       "jt_hammersmith_offpeak_min",
+    "jt_waterloo_peak_min",          "jt_waterloo_offpeak_min",
+    "jt_min_peak_min", "jt_mean_peak_min",
+]
+
+# V2-4 destination names (must match keys in data/outcode_journey_times.json).
+JT_DESTINATIONS = [
+    "charing_cross", "canary_wharf", "stratford", "kings_cross",
+    "liverpool_street", "paddington", "hammersmith", "waterloo",
 ]
 
 # V2-3 refit: log-transform the target. The long-tailed £/m² distribution
@@ -150,6 +172,36 @@ def load_data():
         print(f"  note: {STATION_DIST.name} not built — "
               f"run src/build_outcode_station_distance.py")
         txns["dist_nearest_station_km"] = float("nan")
+
+    # V2-4 proper: per-outcode TfL Journey Planner journey-times to 8 hubs
+    # at peak + off-peak. HistGB handles NULL journey-times natively (when
+    # TfL had no route, the cell stays NaN).
+    if JOURNEY_TIMES.exists():
+        jt = json.loads(JOURNEY_TIMES.read_text())["outcodes"]
+        for dest in JT_DESTINATIONS:
+            for time_label in ("peak", "offpeak"):
+                col = f"jt_{dest}_{time_label}_min"
+                txns[col] = txns["outcode"].map(
+                    lambda o: ((jt.get(o, {}).get(dest) or {})
+                               .get(f"{time_label}_min")))
+        # Derived aggregates over the 8 destinations at peak.
+        peak_cols = [f"jt_{d}_peak_min" for d in JT_DESTINATIONS]
+        txns["jt_min_peak_min"] = txns[peak_cols].min(axis=1, skipna=True)
+        txns["jt_mean_peak_min"] = txns[peak_cols].mean(axis=1, skipna=True)
+        n_outcodes_with_jt = txns.loc[
+            txns["jt_min_peak_min"].notna(), "outcode"].nunique()
+        print(f"  V2-4 journey-times: {n_outcodes_with_jt} outcodes with "
+              f"at least one peak destination resolved")
+    else:
+        print(f"  note: {JOURNEY_TIMES.name} not built — "
+              f"run src/build_outcode_journey_time.py "
+              f"(V2-4 features will be NaN; HistGB handles natively but "
+              f"the placebo gate may not improve over V2-4-lite)")
+        for dest in JT_DESTINATIONS:
+            for time_label in ("peak", "offpeak"):
+                txns[f"jt_{dest}_{time_label}_min"] = float("nan")
+        txns["jt_min_peak_min"] = float("nan")
+        txns["jt_mean_peak_min"] = float("nan")
     return txns, centroids
 
 
@@ -296,6 +348,10 @@ def main():
         "extra_features_v2_3_refit": [
             "lat_sq", "lng_sq", "lat_lng", "lat_cb", "lng_cb"],
         "extra_features_v2_4_lite": ["dist_nearest_station_km"],
+        "extra_features_v2_4_proper": [
+            f"jt_{d}_{t}_min"
+            for d in JT_DESTINATIONS for t in ("peak", "offpeak")
+        ] + ["jt_min_peak_min", "jt_mean_peak_min"],
         "cv": {
             "method": "verde.BlockKFold",
             "spacing_deg": CV_SPACING_DEG,

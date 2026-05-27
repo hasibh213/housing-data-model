@@ -271,11 +271,31 @@ def test_build_v2_model_build_features_encodes_categoricals():
         "lng_cb": [-0.0001, 0.0, -0.0008],
         # V2-4-lite: distance to nearest station
         "dist_nearest_station_km": [1.5, 0.7, 2.3],
+        # V2-4 proper: TfL Journey Planner journey-times to 8 destinations
+        # × 2 times-of-day = 16 features, plus min+mean derived = 18 total.
+        "jt_charing_cross_peak_min": [30, 25, 40],
+        "jt_charing_cross_offpeak_min": [28, 23, 38],
+        "jt_canary_wharf_peak_min": [45, 35, 55],
+        "jt_canary_wharf_offpeak_min": [42, 33, 52],
+        "jt_stratford_peak_min": [50, 40, 60],
+        "jt_stratford_offpeak_min": [48, 38, 58],
+        "jt_kings_cross_peak_min": [35, 28, 42],
+        "jt_kings_cross_offpeak_min": [33, 26, 40],
+        "jt_liverpool_street_peak_min": [40, 30, 45],
+        "jt_liverpool_street_offpeak_min": [38, 28, 43],
+        "jt_paddington_peak_min": [25, 35, 50],
+        "jt_paddington_offpeak_min": [23, 33, 48],
+        "jt_hammersmith_peak_min": [40, 50, 30],
+        "jt_hammersmith_offpeak_min": [38, 48, 28],
+        "jt_waterloo_peak_min": [28, 22, 38],
+        "jt_waterloo_offpeak_min": [26, 20, 36],
+        "jt_min_peak_min": [25, 22, 30],
+        "jt_mean_peak_min": [36.6, 33.1, 45.0],
         "price_per_sqm": [5000.0, 4500.0, 6000.0],
     })
     X, y, _enc = build_v2_model.build_features(txns)
-    # 8 cat + 13 num = 21 cols after V2-4-lite added dist_nearest_station_km
-    assert X.shape == (3, 21)
+    # 8 cat + (13 V2-3-refit numerics) + 18 V2-4 journey-time numerics = 39 cols
+    assert X.shape == (3, 39), f"got {X.shape}"
     # y returns floats
     assert y.dtype == np.float64
     # Categoricals are integer-encoded
