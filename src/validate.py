@@ -391,6 +391,36 @@ def _validate_v2_residual_surface():
           f"v2_residual_surface.parquet: {outliers} hexes outside LON_BOX")
 
 
+def _validate_v2_temporal_backtest():
+    """analysis/v2_temporal_backtest.json — V2-3 second half (the forecast test).
+
+    Structural gate only. The PASS/FAIL value (positive rho with permutation
+    p<0.05) is reported, not asserted — a failed backtest is the design doc's
+    expected screen-and-flag outcome, not a build break.
+    """
+    p = ROOT / "analysis" / "v2_temporal_backtest.json"
+    if not p.exists():
+        print("note: analysis/v2_temporal_backtest.json not built — "
+              "run src/build_v2_temporal_backtest.py")
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"v2_temporal_backtest.json: invalid JSON ({e})")
+        return
+    for k in ("split", "correlation", "pass_condition", "training_set",
+              "per_outcode"):
+        check(k in d, f"v2_temporal_backtest.json: missing top-level '{k}'")
+    corr = d.get("correlation", {})
+    for k in ("spearman_rho", "permutation_p_one_sided", "n_outcodes"):
+        check(k in corr,
+              f"v2_temporal_backtest.json: missing correlation.{k}")
+    n_outcodes = corr.get("n_outcodes", 0)
+    check(n_outcodes >= 50,
+          f"v2_temporal_backtest.json: only {n_outcodes} outcodes survived "
+          f"the min-txns filter — too few for a meaningful correlation")
+
+
 def _validate_v2_placebo():
     """analysis/v2_placebo.json — V2-3 placebo (honesty gate).
 
@@ -568,6 +598,7 @@ def main():
         ("v2_residual_surface.parquet", _validate_v2_residual_surface),
         ("v2_spreg_coefficients.json", _validate_v2_spreg_coefficients),
         ("v2_placebo.json", _validate_v2_placebo),
+        ("v2_temporal_backtest.json", _validate_v2_temporal_backtest),
     ]:
         try:
             fn()

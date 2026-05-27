@@ -63,6 +63,15 @@ def test_validate_v2_spreg_passes_on_live_file():
     assert validate._failures == [], validate._failures
 
 
+def test_validate_v2_temporal_backtest_passes_on_live_file():
+    """Structural gate; pass/fail of the backtest itself is a finding, not a
+    build break."""
+    if not (ROOT / "analysis" / "v2_temporal_backtest.json").exists():
+        pytest.skip("v2_temporal_backtest.json not built")
+    validate._validate_v2_temporal_backtest()
+    assert validate._failures == [], validate._failures
+
+
 def test_validate_v2_placebo_passes_on_live_file():
     """The placebo gate's STRUCTURE passes even when its PASS_CONDITION fails.
     Whether the model's residuals actually pass the honesty test is reported,
