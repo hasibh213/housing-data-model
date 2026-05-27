@@ -81,6 +81,12 @@ LON_BOX = (51.15, 51.85, -0.65, 0.45)  # (lat_min, lat_max, lng_min, lng_max)
 # the file to cover ≥95% of those that should resolve.
 OUTCODE_CENTROID_MIN = 320
 
+# V2-2: per-fold median APE ceiling. With 5 spatial folds, today's HistGB
+# baseline gives ~15-19% — well under 30%. A future regression that drives
+# any single fold over 35% should fail the gate loudly.
+V2_FOLD_APE_CEILING = 0.35
+V2_PREDICTIONS_MIN_ROWS = 2_500_000  # 2.89M EPC-matched today; allow 10% slack
+
 _failures = []
 _passed = 0
 
@@ -303,6 +309,117 @@ def _validate_m25_epc_parquet():
               f"{M25_EPC_NULL_RATIO_THRESHOLD*100:.0f}% threshold")
 
 
+def _validate_v2_predictions():
+    """data/v2_predictions.parquet — V2-2 GBT per-transaction predictions."""
+    p = DATA / "v2_predictions.parquet"
+    if not p.exists():
+        print("note: data/v2_predictions.parquet not built — "
+              "run src/build_v2_model.py")
+        return
+    rows = duckdb.sql(f"SELECT count(*) FROM '{p}'").fetchone()[0]
+    check(rows >= V2_PREDICTIONS_MIN_ROWS,
+          f"v2_predictions.parquet: only {rows:,} rows "
+          f"(need >={V2_PREDICTIONS_MIN_ROWS:,})")
+    required = {"transaction_id", "outcode", "price_per_sqm",
+                "predicted_price_per_sqm", "residual", "residual_pct", "fold"}
+    present = {c[0] for c in duckdb.sql(
+        f"DESCRIBE SELECT * FROM '{p}'").fetchall()}
+    missing = required - present
+    check(not missing,
+          f"v2_predictions.parquet: missing columns {sorted(missing)}")
+    # No NULLs in predicted (every row had a fold).
+    null_preds = duckdb.sql(
+        f"SELECT count(*) FROM '{p}' WHERE predicted_price_per_sqm IS NULL"
+    ).fetchone()[0]
+    check(null_preds == 0,
+          f"v2_predictions.parquet: {null_preds} rows missing prediction")
+    # Folds 0..4 all populated (otherwise the CV crashed silently).
+    folds = duckdb.sql(
+        f"SELECT DISTINCT fold FROM '{p}' ORDER BY fold").fetchall()
+    fold_set = {f[0] for f in folds}
+    check(fold_set == {0, 1, 2, 3, 4},
+          f"v2_predictions.parquet: folds {sorted(fold_set)} != [0..4]")
+
+
+def _validate_v2_model_metrics():
+    """analysis/v2_model_metrics.json — V2-2 per-fold MAPE sidecar."""
+    p = ROOT / "analysis" / "v2_model_metrics.json"
+    if not p.exists():
+        print("note: analysis/v2_model_metrics.json not built — "
+              "run src/build_v2_model.py")
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"v2_model_metrics.json: invalid JSON ({e})")
+        return
+    folds = d.get("folds", [])
+    check(len(folds) == 5,
+          f"v2_model_metrics.json: expected 5 folds (got {len(folds)})")
+    for f in folds:
+        fid = f.get("fold")
+        ape = f.get("median_ape")
+        check(ape is not None and ape < V2_FOLD_APE_CEILING,
+              f"v2_model_metrics.json: fold {fid} median APE {ape} "
+              f">= {V2_FOLD_APE_CEILING} ceiling")
+
+
+def _validate_v2_residual_surface():
+    """data/v2_residual_surface.parquet — V2-2 H3-aggregated residuals."""
+    p = DATA / "v2_residual_surface.parquet"
+    if not p.exists():
+        print("note: data/v2_residual_surface.parquet not built — "
+              "run src/build_v2_residual_surface.py")
+        return
+    rows = duckdb.sql(f"SELECT count(*) FROM '{p}'").fetchone()[0]
+    check(rows > 0, "v2_residual_surface.parquet: 0 hexes")
+    required = {"h3", "n", "mean_residual", "median_residual",
+                "mean_residual_pct", "lat", "lng",
+                "boundary_lat", "boundary_lng"}
+    present = {c[0] for c in duckdb.sql(
+        f"DESCRIBE SELECT * FROM '{p}'").fetchall()}
+    missing = required - present
+    check(not missing,
+          f"v2_residual_surface.parquet: missing columns {sorted(missing)}")
+    # Every hex centroid inside London box.
+    lat_min, lat_max, lng_min, lng_max = LON_BOX
+    outliers = duckdb.sql(
+        f"SELECT count(*) FROM '{p}' WHERE lat NOT BETWEEN {lat_min} AND {lat_max} "
+        f"OR lng NOT BETWEEN {lng_min} AND {lng_max}"
+    ).fetchone()[0]
+    check(outliers == 0,
+          f"v2_residual_surface.parquet: {outliers} hexes outside LON_BOX")
+
+
+def _validate_v2_spreg_coefficients():
+    """analysis/v2_spreg_coefficients.json — V2-2 interpretable spreg table."""
+    p = ROOT / "analysis" / "v2_spreg_coefficients.json"
+    if not p.exists():
+        print("note: analysis/v2_spreg_coefficients.json not built — "
+              "run src/build_v2_spreg.py")
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"v2_spreg_coefficients.json: invalid JSON ({e})")
+        return
+    models = d.get("models", {})
+    for name in ("ols", "gm_lag", "gm_error"):
+        check(name in models,
+              f"v2_spreg_coefficients.json: missing '{name}' model")
+        if name in models:
+            coefs = models[name].get("coefficients", [])
+            check(len(coefs) > 0,
+                  f"v2_spreg_coefficients.json/{name}: empty coefficients")
+    # OLS Moran's I should be flagged in the audit even if the test passes.
+    moran_p = models.get("ols", {}).get("moran_i_p")
+    if moran_p is not None and moran_p < 0.05:
+        check(True,
+              f"v2_spreg_coefficients.json: spatial autocorrelation "
+              f"significant (Moran p={moran_p:.3g}) — spreg secondary "
+              f"justified")
+
+
 def _validate_outcode_centroids():
     """data/outcode_centroids.json — V2-2 spatial frame.
 
@@ -409,6 +526,10 @@ def main():
         ("m25_transactions_epc.parquet", _validate_m25_transactions_epc_parquet),
         ("outcode_centroids.json", _validate_outcode_centroids),
         ("events.json", _validate_events),
+        ("v2_predictions.parquet", _validate_v2_predictions),
+        ("v2_model_metrics.json", _validate_v2_model_metrics),
+        ("v2_residual_surface.parquet", _validate_v2_residual_surface),
+        ("v2_spreg_coefficients.json", _validate_v2_spreg_coefficients),
     ]:
         try:
             fn()

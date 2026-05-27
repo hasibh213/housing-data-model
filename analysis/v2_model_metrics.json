@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-05-26T23:57:28Z",
+  "model": "sklearn.HistGradientBoostingRegressor",
+  "model_params": {
+    "max_iter": 200,
+    "random_state": 42
+  },
+  "cv": {
+    "method": "verde.BlockKFold",
+    "spacing_deg": 0.05,
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42,
+    "resolution": "outcode-level"
+  },
+  "n_transactions": 2892995,
+  "features": {
+    "categorical": [
+      "property_type",
+      "old_new",
+      "duration",
+      "epc_construction_age_band",
+      "epc_built_form",
+      "epc_tenure",
+      "epc_property_type"
+    ],
+    "numeric": [
+      "year",
+      "epc_current_energy_efficiency",
+      "epc_median_floor_area",
+      "epc_floor_area_disagreement_pct",
+      "epc_date_diff_days",
+      "lat",
+      "lng"
+    ]
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "n_train": 2236047,
+      "n_test": 656948,
+      "median_ape": 0.1748009196755525,
+      "mean_ape": 0.5906496882625089
+    },
+    {
+      "fold": 1,
+      "n_train": 2255661,
+      "n_test": 637334,
+      "median_ape": 0.1588367856145411,
+      "mean_ape": 0.4792099602939859
+    },
+    {
+      "fold": 2,
+      "n_train": 2438796,
+      "n_test": 454199,
+      "median_ape": 0.18214257205817133,
+      "mean_ape": 1.0518438256411045
+    },
+    {
+      "fold": 3,
+      "n_train": 2167882,
+      "n_test": 725113,
+      "median_ape": 0.1879479431048729,
+      "mean_ape": 2.876111535383381
+    },
+    {
+      "fold": 4,
+      "n_train": 2473594,
+      "n_test": 419401,
+      "median_ape": 0.15457699069105652,
+      "mean_ape": 1.4021979970161196
+    }
+  ],
+  "summary": {
+    "median_ape_min": 0.15457699069105652,
+    "median_ape_median": 0.1748009196755525,
+    "median_ape_max": 0.1879479431048729
+  }
+}

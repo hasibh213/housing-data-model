@@ -1,0 +1,262 @@
+#!/usr/bin/env python3
+"""
+build_v2_model.py — milestone V2-2 Stage 2: the GBT primary model.
+
+Fits a HistGradientBoostingRegressor to predict price-per-square-metre from
+property + EPC + spatial features, with verde.BlockKFold spatial cross-
+validation at outcode resolution (the design doc's "postcode-centroid
+resolution for CV blocks" — outcode is the practical floor for V2-2 without
+a 25 MB postcode→lat/lng table).
+
+    data/m25_transactions_epc.parquet  (2.89M EPC-matched txns)
+    data/outcode_centroids.json         (334 outcode coords)
+            |
+            |  feature build (categoricals ordinal-encoded for native HistGB)
+            |  outcode-level BlockKFold (5 folds, 0.05° spacing)
+            |  per-fold HistGB fit, predict on held-out fold
+            v
+    data/v2_predictions.parquet         (per-txn actual / predicted / residual / fold)
+    analysis/v2_model_metrics.json      (per-fold MAPE + bounds, the design doc's
+                                         "median absolute percentage error per spatial
+                                         fold, not collapsed to one number")
+
+Design notes (decisions logged for V2-2 Stage 5 /review audit):
+- HistGB handles missing values natively and scales to millions of rows; no
+  imputation, no one-hot blow-up.
+- Outcode-level BlockKFold (n=334 unique coords) is honest spatial CV; using
+  per-transaction coords would still work (duplicates collapse to the same
+  block) but is harder to reason about.
+- Pre-2008 sales are kept; epc_date_diff_days lets the model down-weight
+  stale EPC observations implicitly.
+- Target is raw £/m² (not log). Easier to compose with the spreg secondary's
+  coefficient table in Stage 4.
+"""
+import json
+import time
+from pathlib import Path
+
+import duckdb
+import numpy as np
+import pandas as pd
+import verde
+from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.preprocessing import OrdinalEncoder
+
+ROOT = Path(__file__).resolve().parent.parent
+M25_TXNS = ROOT / "data" / "m25_transactions_epc.parquet"
+CENTROIDS = ROOT / "data" / "outcode_centroids.json"
+OUT_PREDICTIONS = ROOT / "data" / "v2_predictions.parquet"
+OUT_METRICS = ROOT / "analysis" / "v2_model_metrics.json"
+
+# verde.BlockKFold params. 0.05° ≈ 5 km blocks across the M25's ~75x75 km
+# footprint -> ~225 blocks, plenty of headroom for 5 folds.
+CV_SPACING_DEG = 0.05
+CV_N_SPLITS = 5
+CV_SEED = 42
+
+CAT_FEATURES = [
+    "property_type", "old_new", "duration",
+    "epc_construction_age_band", "epc_built_form", "epc_tenure",
+    "epc_property_type",
+]
+NUM_FEATURES = [
+    "year", "epc_current_energy_efficiency",
+    "epc_median_floor_area", "epc_floor_area_disagreement_pct",
+    "epc_date_diff_days", "lat", "lng",
+]
+
+
+def load_data():
+    """Load matched transactions, join outcode centroids, drop retired-outcode rows."""
+    duckdb.sql("PRAGMA disable_progress_bar")
+    print(f"Loading {M25_TXNS.name} ...")
+    txns = duckdb.sql(f"""
+        SELECT transaction_id, price_per_sqm, year, outcode,
+               property_type, old_new, duration,
+               epc_property_type,
+               epc_construction_age_band, epc_built_form, epc_tenure,
+               epc_current_energy_efficiency,
+               epc_median_floor_area, epc_floor_area_disagreement_pct,
+               epc_date_diff_days
+        FROM '{M25_TXNS}'
+        WHERE has_epc
+          AND price_per_sqm IS NOT NULL
+          AND price_per_sqm > 0
+          AND epc_median_floor_area IS NOT NULL
+    """).df()
+    print(f"  EPC-matched, valid-£/m² rows: {len(txns):,}")
+
+    centroids = json.loads(CENTROIDS.read_text())["outcodes"]
+    print(f"  centroids: {len(centroids)} outcodes")
+
+    # Drop transactions in retired outcodes (W1M / WD1 / etc.) — they have
+    # no centroid, so no spatial position, so they can't go in any CV fold.
+    n_before = len(txns)
+    txns = txns[txns["outcode"].isin(centroids)].copy()
+    dropped = n_before - len(txns)
+    if dropped:
+        print(f"  dropped {dropped:,} txns in retired outcodes "
+              f"({dropped/n_before:.3%})")
+
+    txns["lat"] = txns["outcode"].map(lambda o: centroids[o]["lat"])
+    txns["lng"] = txns["outcode"].map(lambda o: centroids[o]["lng"])
+    return txns, centroids
+
+
+def assign_spatial_folds(txns, centroids):
+    """Outcode-level BlockKFold -> per-transaction fold id."""
+    unique_outcodes = sorted(txns["outcode"].unique())
+    coords = np.array([
+        [centroids[o]["lng"], centroids[o]["lat"]] for o in unique_outcodes
+    ])
+    # verde wants (easting, northing) i.e. (lng, lat). spacing is in the same
+    # unit — degrees here.
+    bkf = verde.BlockKFold(
+        spacing=CV_SPACING_DEG, n_splits=CV_N_SPLITS,
+        shuffle=True, random_state=CV_SEED,
+    )
+    outcode_to_fold = {}
+    # verde.BlockKFold follows sklearn's split(X, ...) convention: X is
+    # (n_samples, 2) with columns (longitude, latitude).
+    for fold_id, (_train_idx, test_idx) in enumerate(bkf.split(coords)):
+        for idx in test_idx:
+            outcode_to_fold[unique_outcodes[idx]] = fold_id
+    # Every outcode must land in exactly one fold.
+    missing = [o for o in unique_outcodes if o not in outcode_to_fold]
+    if missing:
+        raise RuntimeError(f"BlockKFold left {len(missing)} outcodes "
+                           f"unassigned: {missing[:5]}")
+    txns = txns.copy()
+    txns["fold"] = txns["outcode"].map(outcode_to_fold).astype(int)
+    return txns
+
+
+def build_features(txns):
+    """Ordinal-encode categoricals, assemble feature matrix, return (X, y)."""
+    # Categoricals: NaN/None -> "__missing__" sentinel so OrdinalEncoder
+    # treats them as a category rather than failing.
+    cats = txns[CAT_FEATURES].fillna("__missing__").astype(str)
+    enc = OrdinalEncoder(
+        handle_unknown="use_encoded_value", unknown_value=-1,
+        dtype=np.int32,
+    )
+    cat_encoded = enc.fit_transform(cats)
+    X_cat = pd.DataFrame(cat_encoded, columns=CAT_FEATURES, index=txns.index)
+    X_num = txns[NUM_FEATURES].copy()
+    X = pd.concat([X_cat, X_num], axis=1)
+    y = txns["price_per_sqm"].astype(float)
+    return X, y, enc
+
+
+def cross_validate(X, y, folds, n_splits):
+    """Run per-fold HistGB fit + predict, return out-of-fold predictions + metrics."""
+    predictions = np.full(len(X), np.nan)
+    metrics = []
+    cat_idx = list(range(len(CAT_FEATURES)))  # categoricals are the first N cols
+
+    for fold_id in range(n_splits):
+        t = time.time()
+        train_mask = folds.values != fold_id
+        test_mask = folds.values == fold_id
+        n_train, n_test = int(train_mask.sum()), int(test_mask.sum())
+        if n_test == 0:
+            print(f"  fold {fold_id}: empty test set, skipping")
+            metrics.append({"fold": fold_id, "n_train": n_train, "n_test": 0,
+                            "median_ape": None, "mean_ape": None})
+            continue
+
+        model = HistGradientBoostingRegressor(
+            max_iter=200,
+            categorical_features=cat_idx,
+            random_state=CV_SEED,
+        )
+        model.fit(X.values[train_mask], y.values[train_mask])
+        preds = model.predict(X.values[test_mask])
+        predictions[test_mask] = preds
+
+        # Honest per-fold MAPE (median, the design doc's headline metric).
+        ape = np.abs(y.values[test_mask] - preds) / y.values[test_mask]
+        median_ape = float(np.median(ape))
+        mean_ape = float(np.mean(ape))
+        elapsed = time.time() - t
+        print(f"  fold {fold_id}: train={n_train:,} test={n_test:,} "
+              f"median_APE={median_ape:.1%} mean_APE={mean_ape:.1%} "
+              f"({elapsed:.1f}s)")
+        metrics.append({
+            "fold": fold_id, "n_train": n_train, "n_test": n_test,
+            "median_ape": median_ape, "mean_ape": mean_ape,
+        })
+    return predictions, metrics
+
+
+def main():
+    t0 = time.time()
+    txns, centroids = load_data()
+    txns = assign_spatial_folds(txns, centroids)
+    X, y, _enc = build_features(txns)
+
+    print(f"\nSpatial-CV fold sizes:")
+    for fold_id, n in txns["fold"].value_counts().sort_index().items():
+        print(f"  fold {fold_id}: {n:,} transactions")
+
+    print(f"\nFitting HistGB per fold ({CV_N_SPLITS} folds) ...")
+    predictions, metrics = cross_validate(X, y, txns["fold"], CV_N_SPLITS)
+
+    # Per-fold MAPE distribution (the headline metric).
+    valid = [m for m in metrics if m["median_ape"] is not None]
+    apes = [m["median_ape"] for m in valid]
+    print(f"\nPer-fold median APE: "
+          f"min={min(apes):.1%}  median={sorted(apes)[len(apes)//2]:.1%}  "
+          f"max={max(apes):.1%}")
+
+    # ----- write predictions parquet -----
+    out_df = pd.DataFrame({
+        "transaction_id": txns["transaction_id"].values,
+        "outcode": txns["outcode"].values,
+        "year": txns["year"].values,
+        "price_per_sqm": y.values,
+        "predicted_price_per_sqm": predictions,
+        "residual": y.values - predictions,
+        "residual_pct": (y.values - predictions) / y.values,
+        "fold": txns["fold"].values,
+    })
+    OUT_PREDICTIONS.parent.mkdir(parents=True, exist_ok=True)
+    # DuckDB-native parquet write (pandas to_parquet would force a pyarrow
+    # dependency we do not otherwise need).
+    duckdb.from_df(out_df).write_parquet(str(OUT_PREDICTIONS))
+    size_mb = OUT_PREDICTIONS.stat().st_size / 1e6
+
+    # ----- write metrics JSON -----
+    OUT_METRICS.parent.mkdir(parents=True, exist_ok=True)
+    OUT_METRICS.write_text(json.dumps({
+        "schema_version": 1,
+        "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "model": "sklearn.HistGradientBoostingRegressor",
+        "model_params": {"max_iter": 200, "random_state": CV_SEED},
+        "cv": {
+            "method": "verde.BlockKFold",
+            "spacing_deg": CV_SPACING_DEG,
+            "n_splits": CV_N_SPLITS,
+            "shuffle": True,
+            "random_state": CV_SEED,
+            "resolution": "outcode-level",
+        },
+        "n_transactions": len(txns),
+        "features": {"categorical": CAT_FEATURES, "numeric": NUM_FEATURES},
+        "folds": metrics,
+        "summary": {
+            "median_ape_min": min(apes),
+            "median_ape_median": sorted(apes)[len(apes) // 2],
+            "median_ape_max": max(apes),
+        },
+    }, indent=2) + "\n")
+
+    elapsed = time.time() - t0
+    print(f"\nWrote {OUT_PREDICTIONS.relative_to(ROOT)} — "
+          f"{len(out_df):,} rows, {size_mb:.0f} MB")
+    print(f"Wrote {OUT_METRICS.relative_to(ROOT)}")
+    print(f"Total: {elapsed:.1f}s")
+
+
+if __name__ == "__main__":
+    main()
