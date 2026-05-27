@@ -1,0 +1,1345 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-05-27T10:04:54Z",
+  "source": "hand-curated London rail-hub list (V2-4-lite)",
+  "station_count": 80,
+  "outcode_count": 334,
+  "outcodes": {
+    "BR1": {
+      "nearest": "Bromley South",
+      "dist_km": 1.3431
+    },
+    "BR2": {
+      "nearest": "Bromley South",
+      "dist_km": 1.4616
+    },
+    "BR3": {
+      "nearest": "Bromley South",
+      "dist_km": 3.3619
+    },
+    "BR4": {
+      "nearest": "Bromley South",
+      "dist_km": 3.3331
+    },
+    "BR5": {
+      "nearest": "Sidcup",
+      "dist_km": 3.8816
+    },
+    "BR6": {
+      "nearest": "Bromley South",
+      "dist_km": 6.4
+    },
+    "BR7": {
+      "nearest": "Sidcup",
+      "dist_km": 2.9504
+    },
+    "BR8": {
+      "nearest": "Sidcup",
+      "dist_km": 5.8223
+    },
+    "CR0": {
+      "nearest": "East Croydon",
+      "dist_km": 1.0567
+    },
+    "CR2": {
+      "nearest": "East Croydon",
+      "dist_km": 3.1299
+    },
+    "CR3": {
+      "nearest": "East Croydon",
+      "dist_km": 9.6953
+    },
+    "CR4": {
+      "nearest": "Streatham",
+      "dist_km": 2.9696
+    },
+    "CR5": {
+      "nearest": "Sutton",
+      "dist_km": 6.3482
+    },
+    "CR6": {
+      "nearest": "East Croydon",
+      "dist_km": 7.8341
+    },
+    "CR7": {
+      "nearest": "East Croydon",
+      "dist_km": 2.841
+    },
+    "CR8": {
+      "nearest": "East Croydon",
+      "dist_km": 5.0613
+    },
+    "CR9": {
+      "nearest": "East Croydon",
+      "dist_km": 0.4352
+    },
+    "DA1": {
+      "nearest": "Bexleyheath",
+      "dist_km": 4.81
+    },
+    "DA10": {
+      "nearest": "Bexleyheath",
+      "dist_km": 11.2606
+    },
+    "DA11": {
+      "nearest": "Bexleyheath",
+      "dist_km": 14.6801
+    },
+    "DA12": {
+      "nearest": "Bexleyheath",
+      "dist_km": 17.3268
+    },
+    "DA13": {
+      "nearest": "Bexleyheath",
+      "dist_km": 17.0376
+    },
+    "DA14": {
+      "nearest": "Sidcup",
+      "dist_km": 0.6211
+    },
+    "DA15": {
+      "nearest": "Sidcup",
+      "dist_km": 1.708
+    },
+    "DA16": {
+      "nearest": "Bexleyheath",
+      "dist_km": 2.5869
+    },
+    "DA17": {
+      "nearest": "Abbey Wood",
+      "dist_km": 1.9909
+    },
+    "DA18": {
+      "nearest": "Abbey Wood",
+      "dist_km": 1.1489
+    },
+    "DA2": {
+      "nearest": "Bexleyheath",
+      "dist_km": 6.9684
+    },
+    "DA3": {
+      "nearest": "Bexleyheath",
+      "dist_km": 14.1867
+    },
+    "DA4": {
+      "nearest": "Sidcup",
+      "dist_km": 9.8862
+    },
+    "DA5": {
+      "nearest": "Bexleyheath",
+      "dist_km": 1.9901
+    },
+    "DA6": {
+      "nearest": "Bexleyheath",
+      "dist_km": 0.4176
+    },
+    "DA7": {
+      "nearest": "Bexleyheath",
+      "dist_km": 0.8537
+    },
+    "DA8": {
+      "nearest": "Bexleyheath",
+      "dist_km": 3.019
+    },
+    "DA9": {
+      "nearest": "Bexleyheath",
+      "dist_km": 9.4709
+    },
+    "E1": {
+      "nearest": "Whitechapel",
+      "dist_km": 0.2653
+    },
+    "E10": {
+      "nearest": "Walthamstow Central",
+      "dist_km": 1.7209
+    },
+    "E11": {
+      "nearest": "Forest Gate",
+      "dist_km": 2.2627
+    },
+    "E12": {
+      "nearest": "Manor Park",
+      "dist_km": 0.4862
+    },
+    "E13": {
+      "nearest": "West Ham",
+      "dist_km": 1.4539
+    },
+    "E14": {
+      "nearest": "Canary Wharf",
+      "dist_km": 0.1297
+    },
+    "E15": {
+      "nearest": "Stratford",
+      "dist_km": 0.4831
+    },
+    "E16": {
+      "nearest": "Custom House",
+      "dist_km": 0.2513
+    },
+    "E17": {
+      "nearest": "Walthamstow Central",
+      "dist_km": 0.4641
+    },
+    "E18": {
+      "nearest": "Walthamstow Central",
+      "dist_km": 3.2479
+    },
+    "E1W": {
+      "nearest": "Whitechapel",
+      "dist_km": 1.1261
+    },
+    "E2": {
+      "nearest": "Whitechapel",
+      "dist_km": 1.1521
+    },
+    "E20": {
+      "nearest": "Stratford",
+      "dist_km": 0.7202
+    },
+    "E22": {
+      "nearest": "Canary Wharf",
+      "dist_km": 0.457
+    },
+    "E3": {
+      "nearest": "Stratford",
+      "dist_km": 2.1117
+    },
+    "E4": {
+      "nearest": "Walthamstow Central",
+      "dist_km": 4.4195
+    },
+    "E5": {
+      "nearest": "Hackney Central",
+      "dist_km": 1.3518
+    },
+    "E6": {
+      "nearest": "Barking",
+      "dist_km": 2.3956
+    },
+    "E7": {
+      "nearest": "Forest Gate",
+      "dist_km": 0.3391
+    },
+    "E8": {
+      "nearest": "Dalston Junction",
+      "dist_km": 0.6943
+    },
+    "E9": {
+      "nearest": "Hackney Central",
+      "dist_km": 0.9852
+    },
+    "EC1A": {
+      "nearest": "Farringdon",
+      "dist_km": 0.0833
+    },
+    "EC1M": {
+      "nearest": "Farringdon",
+      "dist_km": 0.2373
+    },
+    "EC1N": {
+      "nearest": "Farringdon",
+      "dist_km": 0.2474
+    },
+    "EC1R": {
+      "nearest": "Farringdon",
+      "dist_km": 0.5634
+    },
+    "EC1V": {
+      "nearest": "Farringdon",
+      "dist_km": 0.8901
+    },
+    "EC1Y": {
+      "nearest": "Farringdon",
+      "dist_km": 0.9384
+    },
+    "EC2A": {
+      "nearest": "Liverpool Street",
+      "dist_km": 0.6782
+    },
+    "EC2M": {
+      "nearest": "Liverpool Street",
+      "dist_km": 0.3337
+    },
+    "EC2N": {
+      "nearest": "Bank / Monument",
+      "dist_km": 0.3075
+    },
+    "EC2P": {
+      "nearest": "Farringdon",
+      "dist_km": 0.6383
+    },
+    "EC2R": {
+      "nearest": "Bank / Monument",
+      "dist_km": 0.3583
+    },
+    "EC2V": {
+      "nearest": "Bank / Monument",
+      "dist_km": 0.4314
+    },
+    "EC2Y": {
+      "nearest": "Bank / Monument",
+      "dist_km": 0.7581
+    },
+    "EC3A": {
+      "nearest": "Fenchurch Street",
+      "dist_km": 0.3565
+    },
+    "EC3M": {
+      "nearest": "Fenchurch Street",
+      "dist_km": 0.2084
+    },
+    "EC3N": {
+      "nearest": "Fenchurch Street",
+      "dist_km": 0.1736
+    },
+    "EC3R": {
+      "nearest": "Fenchurch Street",
+      "dist_km": 0.3282
+    },
+    "EC3V": {
+      "nearest": "Bank / Monument",
+      "dist_km": 0.1833
+    },
+    "EC4A": {
+      "nearest": "Farringdon",
+      "dist_km": 0.5433
+    },
+    "EC4M": {
+      "nearest": "Farringdon",
+      "dist_km": 0.778
+    },
+    "EC4N": {
+      "nearest": "Bank / Monument",
+      "dist_km": 0.2223
+    },
+    "EC4R": {
+      "nearest": "Bank / Monument",
+      "dist_km": 0.3269
+    },
+    "EC4V": {
+      "nearest": "Bank / Monument",
+      "dist_km": 0.8143
+    },
+    "EC4Y": {
+      "nearest": "Farringdon",
+      "dist_km": 0.855
+    },
+    "EN1": {
+      "nearest": "Cockfosters",
+      "dist_km": 5.6622
+    },
+    "EN10": {
+      "nearest": "Epping",
+      "dist_km": 10.6416
+    },
+    "EN11": {
+      "nearest": "Epping",
+      "dist_km": 11.6508
+    },
+    "EN2": {
+      "nearest": "Cockfosters",
+      "dist_km": 3.9443
+    },
+    "EN3": {
+      "nearest": "Loughton",
+      "dist_km": 6.6677
+    },
+    "EN4": {
+      "nearest": "Cockfosters",
+      "dist_km": 0.7441
+    },
+    "EN5": {
+      "nearest": "Cockfosters",
+      "dist_km": 3.3111
+    },
+    "EN6": {
+      "nearest": "Cockfosters",
+      "dist_km": 5.6213
+    },
+    "EN7": {
+      "nearest": "Cockfosters",
+      "dist_km": 8.7099
+    },
+    "EN8": {
+      "nearest": "Loughton",
+      "dist_km": 8.9079
+    },
+    "EN9": {
+      "nearest": "Loughton",
+      "dist_km": 6.6919
+    },
+    "HA0": {
+      "nearest": "Wembley Central",
+      "dist_km": 0.6714
+    },
+    "HA1": {
+      "nearest": "Harrow-on-the-Hill",
+      "dist_km": 0.1502
+    },
+    "HA2": {
+      "nearest": "Harrow-on-the-Hill",
+      "dist_km": 1.7812
+    },
+    "HA3": {
+      "nearest": "Harrow-on-the-Hill",
+      "dist_km": 1.968
+    },
+    "HA4": {
+      "nearest": "Harrow-on-the-Hill",
+      "dist_km": 5.168
+    },
+    "HA5": {
+      "nearest": "Harrow-on-the-Hill",
+      "dist_km": 3.8121
+    },
+    "HA6": {
+      "nearest": "Watford Junction",
+      "dist_km": 5.9497
+    },
+    "HA7": {
+      "nearest": "Stanmore",
+      "dist_km": 1.0467
+    },
+    "HA8": {
+      "nearest": "Edgware",
+      "dist_km": 0.2625
+    },
+    "HA9": {
+      "nearest": "Wembley Park",
+      "dist_km": 0.506
+    },
+    "IG1": {
+      "nearest": "Ilford",
+      "dist_km": 0.2552
+    },
+    "IG10": {
+      "nearest": "Loughton",
+      "dist_km": 1.0772
+    },
+    "IG11": {
+      "nearest": "Barking",
+      "dist_km": 1.0251
+    },
+    "IG2": {
+      "nearest": "Seven Kings",
+      "dist_km": 1.6857
+    },
+    "IG3": {
+      "nearest": "Seven Kings",
+      "dist_km": 0.5211
+    },
+    "IG4": {
+      "nearest": "Ilford",
+      "dist_km": 2.7172
+    },
+    "IG5": {
+      "nearest": "Ilford",
+      "dist_km": 3.6645
+    },
+    "IG6": {
+      "nearest": "Seven Kings",
+      "dist_km": 3.6361
+    },
+    "IG7": {
+      "nearest": "Loughton",
+      "dist_km": 4.1291
+    },
+    "IG8": {
+      "nearest": "Loughton",
+      "dist_km": 3.7956
+    },
+    "IG9": {
+      "nearest": "Loughton",
+      "dist_km": 2.0117
+    },
+    "KT1": {
+      "nearest": "Kingston",
+      "dist_km": 0.6147
+    },
+    "KT10": {
+      "nearest": "Kingston",
+      "dist_km": 6.0874
+    },
+    "KT11": {
+      "nearest": "Kingston",
+      "dist_km": 11.7646
+    },
+    "KT12": {
+      "nearest": "Kingston",
+      "dist_km": 8.4565
+    },
+    "KT13": {
+      "nearest": "Kingston",
+      "dist_km": 11.4347
+    },
+    "KT14": {
+      "nearest": "Heathrow Terminals 2 & 3",
+      "dist_km": 14.9945
+    },
+    "KT15": {
+      "nearest": "Heathrow Terminals 2 & 3",
+      "dist_km": 12.3351
+    },
+    "KT16": {
+      "nearest": "Heathrow Terminals 2 & 3",
+      "dist_km": 10.8877
+    },
+    "KT17": {
+      "nearest": "Sutton",
+      "dist_km": 4.5846
+    },
+    "KT18": {
+      "nearest": "Sutton",
+      "dist_km": 7.0103
+    },
+    "KT19": {
+      "nearest": "Sutton",
+      "dist_km": 5.6587
+    },
+    "KT2": {
+      "nearest": "Kingston",
+      "dist_km": 0.9873
+    },
+    "KT20": {
+      "nearest": "Sutton",
+      "dist_km": 8.5852
+    },
+    "KT21": {
+      "nearest": "Sutton",
+      "dist_km": 9.5315
+    },
+    "KT22": {
+      "nearest": "Sutton",
+      "dist_km": 12.1913
+    },
+    "KT23": {
+      "nearest": "Sutton",
+      "dist_km": 15.6466
+    },
+    "KT24": {
+      "nearest": "Kingston",
+      "dist_km": 18.2142
+    },
+    "KT3": {
+      "nearest": "Kingston",
+      "dist_km": 3.3291
+    },
+    "KT4": {
+      "nearest": "Sutton",
+      "dist_km": 4.2506
+    },
+    "KT5": {
+      "nearest": "Kingston",
+      "dist_km": 2.6695
+    },
+    "KT6": {
+      "nearest": "Kingston",
+      "dist_km": 2.8366
+    },
+    "KT7": {
+      "nearest": "Kingston",
+      "dist_km": 3.6072
+    },
+    "KT8": {
+      "nearest": "Kingston",
+      "dist_km": 4.4952
+    },
+    "KT9": {
+      "nearest": "Kingston",
+      "dist_km": 5.452
+    },
+    "N1": {
+      "nearest": "Highbury & Islington",
+      "dist_km": 1.0468
+    },
+    "N10": {
+      "nearest": "Wood Green",
+      "dist_km": 2.4672
+    },
+    "N11": {
+      "nearest": "Wood Green",
+      "dist_km": 2.7025
+    },
+    "N12": {
+      "nearest": "Cockfosters",
+      "dist_km": 4.5164
+    },
+    "N13": {
+      "nearest": "Wood Green",
+      "dist_km": 2.3219
+    },
+    "N14": {
+      "nearest": "Cockfosters",
+      "dist_km": 2.326
+    },
+    "N15": {
+      "nearest": "Tottenham Hale",
+      "dist_km": 1.5944
+    },
+    "N16": {
+      "nearest": "Dalston Junction",
+      "dist_km": 1.9056
+    },
+    "N17": {
+      "nearest": "Tottenham Hale",
+      "dist_km": 1.3312
+    },
+    "N18": {
+      "nearest": "Tottenham Hale",
+      "dist_km": 2.8872
+    },
+    "N19": {
+      "nearest": "Finsbury Park",
+      "dist_km": 1.6518
+    },
+    "N1C": {
+      "nearest": "King's Cross St Pancras",
+      "dist_km": 0.6961
+    },
+    "N2": {
+      "nearest": "Wood Green",
+      "dist_km": 4.1979
+    },
+    "N20": {
+      "nearest": "Cockfosters",
+      "dist_km": 3.0126
+    },
+    "N21": {
+      "nearest": "Cockfosters",
+      "dist_km": 3.8448
+    },
+    "N22": {
+      "nearest": "Wood Green",
+      "dist_km": 0.2662
+    },
+    "N3": {
+      "nearest": "Edgware",
+      "dist_km": 5.7705
+    },
+    "N4": {
+      "nearest": "Finsbury Park",
+      "dist_km": 0.6841
+    },
+    "N5": {
+      "nearest": "Highbury & Islington",
+      "dist_km": 0.9281
+    },
+    "N6": {
+      "nearest": "Finsbury Park",
+      "dist_km": 2.9415
+    },
+    "N7": {
+      "nearest": "Highbury & Islington",
+      "dist_km": 1.283
+    },
+    "N8": {
+      "nearest": "Wood Green",
+      "dist_km": 1.7278
+    },
+    "N9": {
+      "nearest": "Tottenham Hale",
+      "dist_km": 4.4835
+    },
+    "NW1": {
+      "nearest": "Camden Town",
+      "dist_km": 0.6546
+    },
+    "NW10": {
+      "nearest": "Wembley Park",
+      "dist_km": 3.2943
+    },
+    "NW11": {
+      "nearest": "Camden Town",
+      "dist_km": 5.7731
+    },
+    "NW2": {
+      "nearest": "Wembley Park",
+      "dist_km": 4.1429
+    },
+    "NW3": {
+      "nearest": "Camden Town",
+      "dist_km": 2.536
+    },
+    "NW4": {
+      "nearest": "Edgware",
+      "dist_km": 4.544
+    },
+    "NW5": {
+      "nearest": "Camden Town",
+      "dist_km": 1.403
+    },
+    "NW6": {
+      "nearest": "Marylebone",
+      "dist_km": 3.1412
+    },
+    "NW7": {
+      "nearest": "Edgware",
+      "dist_km": 2.8117
+    },
+    "NW8": {
+      "nearest": "Marylebone",
+      "dist_km": 1.3079
+    },
+    "NW9": {
+      "nearest": "Edgware",
+      "dist_km": 3.1413
+    },
+    "RM1": {
+      "nearest": "Romford",
+      "dist_km": 0.8285
+    },
+    "RM10": {
+      "nearest": "Romford",
+      "dist_km": 3.8205
+    },
+    "RM11": {
+      "nearest": "Gidea Park",
+      "dist_km": 1.7661
+    },
+    "RM12": {
+      "nearest": "Romford",
+      "dist_km": 3.0621
+    },
+    "RM13": {
+      "nearest": "Upminster",
+      "dist_km": 5.5474
+    },
+    "RM14": {
+      "nearest": "Upminster",
+      "dist_km": 1.0103
+    },
+    "RM15": {
+      "nearest": "Upminster",
+      "dist_km": 5.8326
+    },
+    "RM16": {
+      "nearest": "Upminster",
+      "dist_km": 9.6132
+    },
+    "RM17": {
+      "nearest": "Upminster",
+      "dist_km": 10.3061
+    },
+    "RM18": {
+      "nearest": "Upminster",
+      "dist_km": 13.3514
+    },
+    "RM19": {
+      "nearest": "Bexleyheath",
+      "dist_km": 7.6042
+    },
+    "RM2": {
+      "nearest": "Gidea Park",
+      "dist_km": 0.076
+    },
+    "RM20": {
+      "nearest": "Upminster",
+      "dist_km": 9.2272
+    },
+    "RM3": {
+      "nearest": "Gidea Park",
+      "dist_km": 2.5147
+    },
+    "RM4": {
+      "nearest": "Epping",
+      "dist_km": 6.6825
+    },
+    "RM5": {
+      "nearest": "Romford",
+      "dist_km": 3.1318
+    },
+    "RM6": {
+      "nearest": "Seven Kings",
+      "dist_km": 2.7221
+    },
+    "RM7": {
+      "nearest": "Romford",
+      "dist_km": 0.9992
+    },
+    "RM8": {
+      "nearest": "Seven Kings",
+      "dist_km": 2.4569
+    },
+    "RM9": {
+      "nearest": "Barking",
+      "dist_km": 3.6692
+    },
+    "SE1": {
+      "nearest": "London Bridge",
+      "dist_km": 0.734
+    },
+    "SE10": {
+      "nearest": "Greenwich",
+      "dist_km": 1.3215
+    },
+    "SE11": {
+      "nearest": "Vauxhall",
+      "dist_km": 1.0268
+    },
+    "SE12": {
+      "nearest": "Lewisham (DLR/Rail)",
+      "dist_km": 3.2856
+    },
+    "SE13": {
+      "nearest": "Lewisham (DLR/Rail)",
+      "dist_km": 0.7068
+    },
+    "SE14": {
+      "nearest": "Greenwich",
+      "dist_km": 1.925
+    },
+    "SE15": {
+      "nearest": "Bermondsey",
+      "dist_km": 2.7928
+    },
+    "SE16": {
+      "nearest": "Canada Water",
+      "dist_km": 0.2913
+    },
+    "SE17": {
+      "nearest": "London Bridge",
+      "dist_km": 1.9137
+    },
+    "SE18": {
+      "nearest": "Woolwich Arsenal (DLR)",
+      "dist_km": 0.6382
+    },
+    "SE19": {
+      "nearest": "Crystal Palace",
+      "dist_km": 0.7707
+    },
+    "SE2": {
+      "nearest": "Abbey Wood",
+      "dist_km": 0.3291
+    },
+    "SE20": {
+      "nearest": "Crystal Palace",
+      "dist_km": 1.2554
+    },
+    "SE21": {
+      "nearest": "Forest Hill",
+      "dist_km": 2.4554
+    },
+    "SE22": {
+      "nearest": "Forest Hill",
+      "dist_km": 2.1444
+    },
+    "SE23": {
+      "nearest": "Forest Hill",
+      "dist_km": 0.3781
+    },
+    "SE24": {
+      "nearest": "Vauxhall",
+      "dist_km": 3.7201
+    },
+    "SE25": {
+      "nearest": "Crystal Palace",
+      "dist_km": 2.2518
+    },
+    "SE26": {
+      "nearest": "Forest Hill",
+      "dist_km": 1.285
+    },
+    "SE27": {
+      "nearest": "Streatham",
+      "dist_km": 2.1382
+    },
+    "SE28": {
+      "nearest": "Abbey Wood",
+      "dist_km": 1.738
+    },
+    "SE3": {
+      "nearest": "Charlton",
+      "dist_km": 2.1024
+    },
+    "SE4": {
+      "nearest": "Lewisham (DLR/Rail)",
+      "dist_km": 1.5759
+    },
+    "SE5": {
+      "nearest": "Vauxhall",
+      "dist_km": 2.6434
+    },
+    "SE6": {
+      "nearest": "Forest Hill",
+      "dist_km": 2.5529
+    },
+    "SE7": {
+      "nearest": "Charlton",
+      "dist_km": 0.2981
+    },
+    "SE8": {
+      "nearest": "Greenwich",
+      "dist_km": 1.1585
+    },
+    "SE9": {
+      "nearest": "Sidcup",
+      "dist_km": 3.9463
+    },
+    "SM1": {
+      "nearest": "Sutton",
+      "dist_km": 0.8855
+    },
+    "SM2": {
+      "nearest": "Sutton",
+      "dist_km": 1.0348
+    },
+    "SM3": {
+      "nearest": "Sutton",
+      "dist_km": 2.258
+    },
+    "SM4": {
+      "nearest": "Wimbledon",
+      "dist_km": 3.1921
+    },
+    "SM5": {
+      "nearest": "Sutton",
+      "dist_km": 1.8032
+    },
+    "SM6": {
+      "nearest": "Sutton",
+      "dist_km": 3.1593
+    },
+    "SM7": {
+      "nearest": "Sutton",
+      "dist_km": 4.1148
+    },
+    "SW10": {
+      "nearest": "Clapham Junction",
+      "dist_km": 2.3472
+    },
+    "SW11": {
+      "nearest": "Clapham Junction",
+      "dist_km": 0.7121
+    },
+    "SW12": {
+      "nearest": "Clapham Junction",
+      "dist_km": 2.456
+    },
+    "SW13": {
+      "nearest": "Hammersmith",
+      "dist_km": 2.2765
+    },
+    "SW14": {
+      "nearest": "Richmond",
+      "dist_km": 2.3958
+    },
+    "SW15": {
+      "nearest": "Putney",
+      "dist_km": 0.96
+    },
+    "SW16": {
+      "nearest": "Streatham",
+      "dist_km": 0.4539
+    },
+    "SW17": {
+      "nearest": "Streatham",
+      "dist_km": 2.4059
+    },
+    "SW18": {
+      "nearest": "Putney",
+      "dist_km": 1.9719
+    },
+    "SW19": {
+      "nearest": "Wimbledon",
+      "dist_km": 0.4008
+    },
+    "SW1A": {
+      "nearest": "Charing Cross",
+      "dist_km": 0.4289
+    },
+    "SW1E": {
+      "nearest": "Victoria",
+      "dist_km": 0.3618
+    },
+    "SW1H": {
+      "nearest": "Victoria",
+      "dist_km": 0.7899
+    },
+    "SW1P": {
+      "nearest": "Vauxhall",
+      "dist_km": 0.7386
+    },
+    "SW1V": {
+      "nearest": "Victoria",
+      "dist_km": 0.8313
+    },
+    "SW1W": {
+      "nearest": "Victoria",
+      "dist_km": 0.6292
+    },
+    "SW1X": {
+      "nearest": "Victoria",
+      "dist_km": 0.8765
+    },
+    "SW1Y": {
+      "nearest": "Piccadilly Circus",
+      "dist_km": 0.2417
+    },
+    "SW2": {
+      "nearest": "Streatham",
+      "dist_km": 2.828
+    },
+    "SW20": {
+      "nearest": "Wimbledon",
+      "dist_km": 1.8813
+    },
+    "SW3": {
+      "nearest": "Victoria",
+      "dist_km": 1.6884
+    },
+    "SW4": {
+      "nearest": "Clapham Junction",
+      "dist_km": 2.3552
+    },
+    "SW5": {
+      "nearest": "Hammersmith",
+      "dist_km": 2.2084
+    },
+    "SW6": {
+      "nearest": "Putney",
+      "dist_km": 2.0666
+    },
+    "SW7": {
+      "nearest": "Paddington",
+      "dist_km": 2.127
+    },
+    "SW8": {
+      "nearest": "Vauxhall",
+      "dist_km": 1.1013
+    },
+    "SW9": {
+      "nearest": "Vauxhall",
+      "dist_km": 1.9542
+    },
+    "TW1": {
+      "nearest": "Twickenham",
+      "dist_km": 0.3802
+    },
+    "TW10": {
+      "nearest": "Richmond",
+      "dist_km": 1.7226
+    },
+    "TW11": {
+      "nearest": "Kingston",
+      "dist_km": 2.6207
+    },
+    "TW12": {
+      "nearest": "Twickenham",
+      "dist_km": 4.0398
+    },
+    "TW13": {
+      "nearest": "Hounslow Central",
+      "dist_km": 4.3006
+    },
+    "TW14": {
+      "nearest": "Heathrow Terminals 2 & 3",
+      "dist_km": 2.9181
+    },
+    "TW15": {
+      "nearest": "Heathrow Terminals 2 & 3",
+      "dist_km": 4.4803
+    },
+    "TW16": {
+      "nearest": "Heathrow Terminals 2 & 3",
+      "dist_km": 6.6539
+    },
+    "TW17": {
+      "nearest": "Heathrow Terminals 2 & 3",
+      "dist_km": 8.1289
+    },
+    "TW18": {
+      "nearest": "Heathrow Terminals 2 & 3",
+      "dist_km": 6.0356
+    },
+    "TW19": {
+      "nearest": "Heathrow Terminals 2 & 3",
+      "dist_km": 3.7015
+    },
+    "TW2": {
+      "nearest": "Twickenham",
+      "dist_km": 1.7061
+    },
+    "TW20": {
+      "nearest": "Heathrow Terminals 2 & 3",
+      "dist_km": 8.5061
+    },
+    "TW3": {
+      "nearest": "Hounslow Central",
+      "dist_km": 0.3649
+    },
+    "TW4": {
+      "nearest": "Hounslow Central",
+      "dist_km": 1.5862
+    },
+    "TW5": {
+      "nearest": "Hounslow Central",
+      "dist_km": 1.8528
+    },
+    "TW6": {
+      "nearest": "Heathrow Terminals 2 & 3",
+      "dist_km": 0.2878
+    },
+    "TW7": {
+      "nearest": "Hounslow Central",
+      "dist_km": 2.1519
+    },
+    "TW8": {
+      "nearest": "Richmond",
+      "dist_km": 2.6955
+    },
+    "TW9": {
+      "nearest": "Richmond",
+      "dist_km": 0.9446
+    },
+    "UB1": {
+      "nearest": "Hounslow Central",
+      "dist_km": 4.9547
+    },
+    "UB10": {
+      "nearest": "Uxbridge",
+      "dist_km": 1.8116
+    },
+    "UB11": {
+      "nearest": "Uxbridge",
+      "dist_km": 4.4088
+    },
+    "UB2": {
+      "nearest": "Hounslow Central",
+      "dist_km": 3.2939
+    },
+    "UB3": {
+      "nearest": "Heathrow Terminals 2 & 3",
+      "dist_km": 4.2342
+    },
+    "UB4": {
+      "nearest": "Uxbridge",
+      "dist_km": 5.293
+    },
+    "UB5": {
+      "nearest": "Harrow-on-the-Hill",
+      "dist_km": 4.852
+    },
+    "UB6": {
+      "nearest": "Wembley Central",
+      "dist_km": 3.4244
+    },
+    "UB7": {
+      "nearest": "Heathrow Terminals 2 & 3",
+      "dist_km": 3.8612
+    },
+    "UB8": {
+      "nearest": "Uxbridge",
+      "dist_km": 1.2483
+    },
+    "UB9": {
+      "nearest": "Uxbridge",
+      "dist_km": 4.5825
+    },
+    "W10": {
+      "nearest": "Shepherd's Bush",
+      "dist_km": 2.2015
+    },
+    "W11": {
+      "nearest": "Shepherd's Bush",
+      "dist_km": 1.0647
+    },
+    "W12": {
+      "nearest": "Shepherd's Bush",
+      "dist_km": 1.3581
+    },
+    "W13": {
+      "nearest": "Ealing Broadway",
+      "dist_km": 1.3651
+    },
+    "W14": {
+      "nearest": "Hammersmith",
+      "dist_km": 0.9576
+    },
+    "W1A": {
+      "nearest": "Farringdon",
+      "dist_km": 0.6907
+    },
+    "W1B": {
+      "nearest": "Oxford Circus",
+      "dist_km": 0.0857
+    },
+    "W1C": {
+      "nearest": "Bond Street",
+      "dist_km": 0.0346
+    },
+    "W1D": {
+      "nearest": "Tottenham Court Road",
+      "dist_km": 0.3771
+    },
+    "W1F": {
+      "nearest": "Oxford Circus",
+      "dist_km": 0.3812
+    },
+    "W1G": {
+      "nearest": "Bond Street",
+      "dist_km": 0.5746
+    },
+    "W1H": {
+      "nearest": "Marylebone",
+      "dist_km": 0.569
+    },
+    "W1J": {
+      "nearest": "Bond Street",
+      "dist_km": 0.7641
+    },
+    "W1K": {
+      "nearest": "Bond Street",
+      "dist_km": 0.3608
+    },
+    "W1S": {
+      "nearest": "Oxford Circus",
+      "dist_km": 0.4407
+    },
+    "W1T": {
+      "nearest": "Tottenham Court Road",
+      "dist_km": 0.5873
+    },
+    "W1U": {
+      "nearest": "Bond Street",
+      "dist_km": 0.5755
+    },
+    "W1W": {
+      "nearest": "Oxford Circus",
+      "dist_km": 0.4572
+    },
+    "W2": {
+      "nearest": "Paddington",
+      "dist_km": 0.7038
+    },
+    "W3": {
+      "nearest": "Ealing Broadway",
+      "dist_km": 2.4101
+    },
+    "W4": {
+      "nearest": "Hammersmith",
+      "dist_km": 2.8011
+    },
+    "W5": {
+      "nearest": "Ealing Broadway",
+      "dist_km": 0.2005
+    },
+    "W6": {
+      "nearest": "Hammersmith",
+      "dist_km": 0.3289
+    },
+    "W7": {
+      "nearest": "Ealing Broadway",
+      "dist_km": 2.393
+    },
+    "W8": {
+      "nearest": "Shepherd's Bush",
+      "dist_km": 1.9255
+    },
+    "W9": {
+      "nearest": "Paddington",
+      "dist_km": 1.5847
+    },
+    "WC1A": {
+      "nearest": "Holborn",
+      "dist_km": 0.3194
+    },
+    "WC1B": {
+      "nearest": "Tottenham Court Road",
+      "dist_km": 0.4566
+    },
+    "WC1E": {
+      "nearest": "Tottenham Court Road",
+      "dist_km": 0.5959
+    },
+    "WC1H": {
+      "nearest": "King's Cross St Pancras",
+      "dist_km": 0.4553
+    },
+    "WC1N": {
+      "nearest": "Holborn",
+      "dist_km": 0.614
+    },
+    "WC1R": {
+      "nearest": "Holborn",
+      "dist_km": 0.3784
+    },
+    "WC1V": {
+      "nearest": "Holborn",
+      "dist_km": 0.2421
+    },
+    "WC1X": {
+      "nearest": "King's Cross St Pancras",
+      "dist_km": 0.7653
+    },
+    "WC2A": {
+      "nearest": "Holborn",
+      "dist_km": 0.4184
+    },
+    "WC2B": {
+      "nearest": "Holborn",
+      "dist_km": 0.2758
+    },
+    "WC2E": {
+      "nearest": "Leicester Square",
+      "dist_km": 0.336
+    },
+    "WC2H": {
+      "nearest": "Leicester Square",
+      "dist_km": 0.2309
+    },
+    "WC2N": {
+      "nearest": "Embankment",
+      "dist_km": 0.2457
+    },
+    "WC2R": {
+      "nearest": "Embankment",
+      "dist_km": 0.5769
+    },
+    "WD17": {
+      "nearest": "Watford Junction",
+      "dist_km": 0.6924
+    },
+    "WD18": {
+      "nearest": "Watford Junction",
+      "dist_km": 2.0054
+    },
+    "WD19": {
+      "nearest": "Watford Junction",
+      "dist_km": 3.5756
+    },
+    "WD23": {
+      "nearest": "Watford Junction",
+      "dist_km": 3.2477
+    },
+    "WD24": {
+      "nearest": "Watford Junction",
+      "dist_km": 1.2219
+    },
+    "WD25": {
+      "nearest": "Watford Junction",
+      "dist_km": 2.7703
+    },
+    "WD3": {
+      "nearest": "Watford Junction",
+      "dist_km": 6.2382
+    },
+    "WD4": {
+      "nearest": "Watford Junction",
+      "dist_km": 6.4322
+    },
+    "WD5": {
+      "nearest": "Watford Junction",
+      "dist_km": 4.7299
+    },
+    "WD6": {
+      "nearest": "Stanmore",
+      "dist_km": 4.6376
+    },
+    "WD7": {
+      "nearest": "Watford Junction",
+      "dist_km": 6.5158
+    }
+  }
+}

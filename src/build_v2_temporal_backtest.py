@@ -92,6 +92,16 @@ def main():
     all_txns["lat_lng"] = (all_txns["lat"] - lat_c) * (all_txns["lng"] - lng_c)
     all_txns["lat_cb"] = (all_txns["lat"] - lat_c) ** 3
     all_txns["lng_cb"] = (all_txns["lng"] - lng_c) ** 3
+    # V2-4-lite: per-outcode distance to nearest major London rail hub.
+    # Mirrors build_v2_model.load_data; the backtest's feature matrix must
+    # match the production model's spec.
+    station_path = ROOT / "data" / "outcode_station_distance.json"
+    if station_path.exists():
+        sd = json.loads(station_path.read_text())["outcodes"]
+        all_txns["dist_nearest_station_km"] = all_txns["outcode"].map(
+            lambda o: sd.get(o, {}).get("dist_km"))
+    else:
+        all_txns["dist_nearest_station_km"] = float("nan")
     print(f"  with centroid: {len(all_txns):,}")
 
     # ----- training set: matched txns through year T -----

@@ -45,6 +45,7 @@ from sklearn.preprocessing import OrdinalEncoder
 ROOT = Path(__file__).resolve().parent.parent
 M25_TXNS = ROOT / "data" / "m25_transactions_epc.parquet"
 CENTROIDS = ROOT / "data" / "outcode_centroids.json"
+STATION_DIST = ROOT / "data" / "outcode_station_distance.json"  # V2-4-lite
 OUT_PREDICTIONS = ROOT / "data" / "v2_predictions.parquet"
 OUT_METRICS = ROOT / "analysis" / "v2_model_metrics.json"
 
@@ -76,6 +77,12 @@ NUM_FEATURES = [
     # Deliberately not hex-as-categorical — that would absorb spatial
     # variance and trivially pass the placebo for the wrong reason.
     "lat_sq", "lng_sq", "lat_lng", "lat_cb", "lng_cb",
+    # V2-4-lite: haversine distance to nearest major London rail hub.
+    # Substitutes for the design-doc r5py-based journey-time feature, which
+    # is blocked on London GTFS data acquisition. Coarser than network-routed
+    # journey time but captures the transport-proximity signal V2-3's placebo
+    # said the model was missing.
+    "dist_nearest_station_km",
 ]
 
 # V2-3 refit: log-transform the target. The long-tailed £/m² distribution
@@ -131,6 +138,18 @@ def load_data():
     txns["lat_lng"] = dlat * dlng
     txns["lat_cb"] = dlat ** 3
     txns["lng_cb"] = dlng ** 3
+    # V2-4-lite: per-outcode distance to nearest major London rail hub.
+    if STATION_DIST.exists():
+        sd = json.loads(STATION_DIST.read_text())["outcodes"]
+        txns["dist_nearest_station_km"] = txns["outcode"].map(
+            lambda o: sd.get(o, {}).get("dist_km"))
+        n_missing = txns["dist_nearest_station_km"].isna().sum()
+        if n_missing:
+            print(f"  WARN: {n_missing} rows missing station distance (no centroid?)")
+    else:
+        print(f"  note: {STATION_DIST.name} not built — "
+              f"run src/build_outcode_station_distance.py")
+        txns["dist_nearest_station_km"] = float("nan")
     return txns, centroids
 
 
@@ -276,6 +295,7 @@ def main():
         "target_transform": "log" if TARGET_LOG_TRANSFORM else "raw",
         "extra_features_v2_3_refit": [
             "lat_sq", "lng_sq", "lat_lng", "lat_cb", "lng_cb"],
+        "extra_features_v2_4_lite": ["dist_nearest_station_km"],
         "cv": {
             "method": "verde.BlockKFold",
             "spacing_deg": CV_SPACING_DEG,

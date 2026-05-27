@@ -487,6 +487,43 @@ def _validate_v2_spreg_coefficients():
               f"justified")
 
 
+def _validate_outcode_station_distance():
+    """data/outcode_station_distance.json — V2-4-lite feature input.
+
+    Asserts every outcode has a non-negative finite dist_km, and that the
+    coverage is plausible (median <= 5 km — sanity check for the curated
+    station list).
+    """
+    p = DATA / "outcode_station_distance.json"
+    if not p.exists():
+        print("note: data/outcode_station_distance.json not built — "
+              "run src/build_outcode_station_distance.py")
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"outcode_station_distance.json: invalid JSON ({e})")
+        return
+    outcodes = d.get("outcodes", {})
+    check(len(outcodes) > 0,
+          f"outcode_station_distance.json: empty outcodes mapping")
+    dists = []
+    for oc, rec in outcodes.items():
+        dk = rec.get("dist_km")
+        if not (isinstance(dk, (int, float)) and dk >= 0 and math.isfinite(dk)):
+            check(False, f"outcode_station_distance.json: {oc} bad dist_km {dk}")
+            continue
+        check(rec.get("nearest"),
+              f"outcode_station_distance.json: {oc} missing 'nearest' station")
+        dists.append(dk)
+    if dists:
+        dists.sort()
+        median = dists[len(dists) // 2]
+        check(median < 5.0,
+              f"outcode_station_distance.json: median dist_km {median:.2f} "
+              f">= 5 km — station list may be too sparse")
+
+
 def _validate_outcode_centroids():
     """data/outcode_centroids.json — V2-2 spatial frame.
 
@@ -592,6 +629,7 @@ def main():
         ("m25_epc.parquet", _validate_m25_epc_parquet),
         ("m25_transactions_epc.parquet", _validate_m25_transactions_epc_parquet),
         ("outcode_centroids.json", _validate_outcode_centroids),
+        ("outcode_station_distance.json", _validate_outcode_station_distance),
         ("events.json", _validate_events),
         ("v2_predictions.parquet", _validate_v2_predictions),
         ("v2_model_metrics.json", _validate_v2_model_metrics),

@@ -269,11 +269,13 @@ def test_build_v2_model_build_features_encodes_categoricals():
         "lat_lng": [-0.005, 0.0, -0.012],
         "lat_cb": [0.001, 0.001, 0.003],
         "lng_cb": [-0.0001, 0.0, -0.0008],
+        # V2-4-lite: distance to nearest station
+        "dist_nearest_station_km": [1.5, 0.7, 2.3],
         "price_per_sqm": [5000.0, 4500.0, 6000.0],
     })
     X, y, _enc = build_v2_model.build_features(txns)
-    # 8 cat + 12 num = 20 cols after the V2-3 refit
-    assert X.shape == (3, 20)
+    # 8 cat + 13 num = 21 cols after V2-4-lite added dist_nearest_station_km
+    assert X.shape == (3, 21)
     # y returns floats
     assert y.dtype == np.float64
     # Categoricals are integer-encoded

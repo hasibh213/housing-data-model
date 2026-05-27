@@ -8,6 +8,9 @@ data/*
 # at build time. Committed so the V2-2 model build is deterministic against a
 # frozen snapshot rather than a live API.
 !data/outcode_centroids.json
+# outcode_station_distance.json is the V2-4-lite haversine-to-station feature
+# derived from a hand-curated rail-hub list. Committed for reproducibility.
+!data/outcode_station_distance.json
 
 # Python
 venv/
