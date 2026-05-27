@@ -25,6 +25,7 @@ PAGES = [
     ("index.html", "data.json"),
     ("m3.html", "m3_data.json"),
     ("m4.html", "m4_data.json"),
+    ("m5.html", "m5_data.json"),  # V2-5 consolidated map
 ]
 OPEN = '<script type="application/json" id="appdata">'
 CLOSE = "</script>"

@@ -1,0 +1,233 @@
+#!/usr/bin/env python3
+"""
+build_m5.py — milestone V2-5 (consolidated map data assembler).
+
+Assembles the single inlined JSON the V2-5 page consumes:
+
+    data/m25.parquet, data/m25_transactions_epc.parquet,
+    data/v2_residual_surface.parquet, data/repeat_sales_index.parquet,
+    data/outcode_centroids.json, data/outcode_journey_times.json,
+    data/events.json, analysis/v2_model_metrics.json
+                |
+                v
+    web/m5_data.json   (the V2-5 single source-of-truth, inlined by bundle.py)
+
+Payload budget: ~5 MB (design doc V2-5 §). Realistic projection given the
+inputs: residual surface ~60 KB, confidence layer ~15 KB, events ~15 KB,
+repeat-sales (filtered to recent years) ~250 KB, journey-times ~500 KB
+peak-only, model meta ~5 KB. Total ~850 KB — well under budget.
+
+The map is Leaflet (v1 stack), not MapLibre. The design doc named MapLibre
+but the rest of the v2 web layer is Leaflet-based; staying on Leaflet means
+no new CDN dependency, no new vector-tile pipeline, and visual consistency
+with v1's m3/m4 pages until V2-5.1 if someone wants to migrate.
+"""
+import json
+import time
+from pathlib import Path
+
+import duckdb
+import h3
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+M25_TXNS_EPC = ROOT / "data" / "m25_transactions_epc.parquet"
+RESIDUAL_SURFACE = ROOT / "data" / "v2_residual_surface.parquet"
+REPEAT_SALES = ROOT / "data" / "repeat_sales_index.parquet"
+CENTROIDS = ROOT / "data" / "outcode_centroids.json"
+JOURNEY_TIMES = ROOT / "data" / "outcode_journey_times.json"
+EVENTS = ROOT / "data" / "events.json"
+MODEL_METRICS = ROOT / "analysis" / "v2_model_metrics.json"
+PLACEBO = ROOT / "analysis" / "v2_placebo.json"
+PLACEBO_PER_EVENT = ROOT / "analysis" / "v2_placebo_per_event.json"
+TEMPORAL = ROOT / "analysis" / "v2_temporal_backtest.json"
+OUT = ROOT / "web" / "m5_data.json"
+
+# Compress the payload by limiting repeat-sales to recent decade.
+REPEAT_SALES_MIN_YEAR = 2010
+
+
+def main():
+    duckdb.sql("PRAGMA disable_progress_bar")
+    t0 = time.time()
+
+    print("Assembling V2-5 consolidated map data ...")
+
+    # ----- residual surface -----
+    print(f"  loading {RESIDUAL_SURFACE.name} ...")
+    res = duckdb.sql(f"""
+        SELECT h3, n, mean_residual, median_residual, mean_residual_pct,
+               median_residual_pct, lat, lng,
+               boundary_lat, boundary_lng
+        FROM '{RESIDUAL_SURFACE}'
+    """).df()
+    residual_hexes = []
+    for _, row in res.iterrows():
+        residual_hexes.append({
+            "h3": row["h3"],
+            "n": int(row["n"]),
+            "mean_residual": float(round(row["mean_residual"], 1)),
+            "median_residual_pct": float(round(row["median_residual_pct"], 4)),
+            "mean_residual_pct": float(round(row["mean_residual_pct"], 4)),
+            # boundary as list of [lat, lng] pairs (Leaflet polygon format)
+            "boundary": [[round(float(la), 5), round(float(ln), 5)]
+                         for la, ln in zip(row["boundary_lat"],
+                                           row["boundary_lng"])],
+        })
+    print(f"    {len(residual_hexes)} hexes")
+
+    # ----- outcode centroids + per-outcode confidence (EPC match rate) -----
+    print(f"  loading {CENTROIDS.name} + computing confidence layer ...")
+    centroids = json.loads(CENTROIDS.read_text())["outcodes"]
+    confidence = duckdb.sql(f"""
+        SELECT outcode,
+               count(*) AS n_txns,
+               avg(CAST(has_epc AS DOUBLE)) AS epc_match_rate
+        FROM '{M25_TXNS_EPC}'
+        GROUP BY outcode
+    """).df().set_index("outcode")
+    outcodes_payload = {}
+    for oc, c in centroids.items():
+        rec = {
+            "lat": round(c["lat"], 5),
+            "lng": round(c["lng"], 5),
+        }
+        if oc in confidence.index:
+            r = confidence.loc[oc]
+            rec["n_txns"] = int(r["n_txns"])
+            rec["epc_match_rate"] = float(round(r["epc_match_rate"], 4))
+        outcodes_payload[oc] = rec
+    print(f"    {len(outcodes_payload)} outcodes")
+
+    # ----- events / corridor -----
+    print(f"  loading {EVENTS.name} ...")
+    events_doc = json.loads(EVENTS.read_text())
+    events_payload = []
+    for ev in events_doc["events"]:
+        events_payload.append({
+            "id": ev["id"],
+            "name": ev["name"],
+            "kind": ev["kind"],
+            "opening": ev["dates"]["opening"],
+            "treated_outcodes": ev["treated_outcodes"],
+            "treated_stations": [
+                {
+                    "name": s["name"],
+                    "lat": round(s["lat"], 5),
+                    "lng": round(s["lng"], 5),
+                    "kind": s["kind"],
+                }
+                for s in ev["treated_stations"]
+            ],
+        })
+    print(f"    {len(events_payload)} events")
+
+    # ----- repeat-sales index (recent decade only, for payload budget) -----
+    print(f"  loading {REPEAT_SALES.name} (>= {REPEAT_SALES_MIN_YEAR}) ...")
+    rs = duckdb.sql(f"""
+        SELECT outcode, year_observed, n_pairs,
+               median_growth, mean_growth, p25_growth, p75_growth
+        FROM '{REPEAT_SALES}'
+        WHERE year_observed >= {REPEAT_SALES_MIN_YEAR}
+        ORDER BY outcode, year_observed
+    """).df()
+    # Compact representation: per-outcode dict of [year, median_growth] pairs.
+    repeat_sales_by_outcode = {}
+    for outcode, grp in rs.groupby("outcode"):
+        repeat_sales_by_outcode[outcode] = [
+            [int(y), float(round(g, 4))]
+            for y, g in zip(grp["year_observed"], grp["median_growth"])
+        ]
+    print(f"    {len(repeat_sales_by_outcode)} outcodes × ~{len(rs)//max(1,len(repeat_sales_by_outcode))} years")
+
+    # ----- M25-wide repeat-sales index (time-series chart) -----
+    m25_index = duckdb.sql(f"""
+        SELECT year_observed, sum(n_pairs) AS n_pairs,
+               -- weighted median proxy: mean of per-outcode medians weighted
+               -- by n_pairs (true median across all pairs would need raw data)
+               sum(median_growth * n_pairs) / sum(n_pairs) AS m25_growth
+        FROM '{REPEAT_SALES}'
+        WHERE year_observed >= {REPEAT_SALES_MIN_YEAR}
+        GROUP BY year_observed
+        ORDER BY year_observed
+    """).df()
+    m25_timeseries = [
+        [int(y), float(round(g, 4)), int(n)]
+        for y, g, n in zip(m25_index["year_observed"],
+                           m25_index["m25_growth"],
+                           m25_index["n_pairs"])
+    ]
+    print(f"    M25-wide index: {len(m25_timeseries)} years")
+
+    # ----- journey-times (peak only, compact form) -----
+    print(f"  loading {JOURNEY_TIMES.name} (peak only) ...")
+    jt_doc = json.loads(JOURNEY_TIMES.read_text())
+    journey_times_by_outcode = {}
+    for oc, dests in jt_doc["outcodes"].items():
+        journey_times_by_outcode[oc] = {
+            d: (round(t["peak_min"], 1) if t.get("peak_min") is not None else None)
+            for d, t in dests.items()
+        }
+    print(f"    {len(journey_times_by_outcode)} outcodes × {len(jt_doc['destinations'])} destinations")
+
+    # ----- model + V2-3 verdict metadata (small, for the page's about panel) -----
+    model_meta = json.loads(MODEL_METRICS.read_text())
+    placebo = json.loads(PLACEBO.read_text())
+    placebo_pe = json.loads(PLACEBO_PER_EVENT.read_text())
+    temporal = json.loads(TEMPORAL.read_text())
+    verdict = {
+        "tool_positioning": "screen-and-flag",
+        "per_fold_median_ape": model_meta["summary"]["median_ape_median"],
+        "placebo_pooled": {
+            "treated_mean_residual":
+                placebo["treated_corridor"]["mean_residual"],
+            "placebo_mean_residual":
+                placebo["placebo_corridor"]["mean_residual"],
+            "ci_95": placebo["placebo_corridor"]["mean_residual_ci_95"],
+            "overall_pass": placebo["pass_condition"]["overall_pass"],
+        },
+        "placebo_per_event": {
+            "n_events": placebo_pe["meta_summary"]["n_events"],
+            "n_pass_overall": placebo_pe["meta_summary"]["n_pass_overall"],
+            "n_pass_without_caveat":
+                placebo_pe["meta_summary"]["n_pass_without_sample_caveat"],
+            "n_failed_direction":
+                placebo_pe["meta_summary"]["n_failed_direction"],
+        },
+        "temporal_backtest": {
+            "spearman_rho": temporal["correlation"]["spearman_rho"],
+            "permutation_p": temporal["correlation"]["permutation_p_one_sided"],
+            "passes": temporal["pass_condition"]["overall_pass"],
+        },
+    }
+
+    # ----- assemble payload -----
+    payload = {
+        "schema_version": 1,
+        "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "meta": {
+            "title": "London infrastructure-driven mispricing (V2)",
+            "subtitle": "Screen-and-flag tool — see README for the V2-3 honesty gate",
+            "h3_resolution": 8,
+            "verdict": verdict,
+        },
+        "residual_hexes": residual_hexes,
+        "outcodes": outcodes_payload,
+        "events": events_payload,
+        "repeat_sales": {
+            "by_outcode": repeat_sales_by_outcode,
+            "m25_timeseries": m25_timeseries,
+            "min_year": REPEAT_SALES_MIN_YEAR,
+        },
+        "journey_times_peak": journey_times_by_outcode,
+    }
+
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(payload, separators=(",", ":")) + "\n")
+    size_kb = OUT.stat().st_size / 1024
+    print(f"\nWrote {OUT.relative_to(ROOT)} — {size_kb:.0f} KB "
+          f"(budget: ~5,000 KB)  ({time.time()-t0:.1f}s)")
+
+
+if __name__ == "__main__":
+    main()

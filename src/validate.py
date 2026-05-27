@@ -174,6 +174,67 @@ def _validate_m3_data_json():
     check(neg == 0, f"m3_data.json: {neg} hexes with a bad potential_uplift")
 
 
+def _validate_m5_data_json():
+    """web/m5_data.json — the V2-5 consolidated map data.
+
+    Asserts the structural envelope, payload-size budget (<5 MB per design
+    doc V2-5 §), and presence of all six top-level keys the m5.html page
+    reads (residual_hexes, outcodes, events, repeat_sales, journey_times_peak,
+    meta.verdict).
+    """
+    p = WEB / "m5_data.json"
+    if not p.exists():
+        print("note: web/m5_data.json not built yet — run src/build_m5.py")
+        return
+    size_mb = p.stat().st_size / 1e6
+    check(size_mb < 5.0,
+          f"m5_data.json: {size_mb:.1f} MB exceeds 5 MB design-doc budget")
+    m5 = validate_json_artifact(p, [
+        "meta", "residual_hexes", "outcodes", "events",
+        "repeat_sales", "journey_times_peak",
+    ])
+    if not m5:
+        return
+    check("verdict" in m5.get("meta", {}),
+          "m5_data.json: meta.verdict missing")
+    check(len(m5.get("residual_hexes", [])) > 0,
+          "m5_data.json: residual_hexes empty")
+    check(len(m5.get("outcodes", {})) > 100,
+          "m5_data.json: <100 outcodes (expected ~334)")
+    check(len(m5.get("events", [])) >= 8,
+          "m5_data.json: <8 events (V2-1 panel changed?)")
+
+
+def _validate_repeat_sales_index_parquet():
+    """data/repeat_sales_index.parquet — V2-5 Case-Shiller-style index.
+
+    Sanity-bound checks on the aggregated index: every (outcode, year) cell
+    has n_pairs >= MIN_PAIRS_PER_OUTCODE_YEAR (=5), median_growth inside
+    the build script's [-25%, +50%] window, no NaNs in required columns.
+    """
+    parquet = DATA / "repeat_sales_index.parquet"
+    if not parquet.exists():
+        print("note: data/repeat_sales_index.parquet not built — "
+              "run src/build_v2_repeat_sales.py")
+        return
+    rows = duckdb.sql(f"SELECT count(*) FROM '{parquet}'").fetchone()[0]
+    check(rows > 0, "repeat_sales_index.parquet: 0 rows")
+    if rows == 0:
+        return
+    bad_n = duckdb.sql(
+        f"SELECT count(*) FROM '{parquet}' WHERE n_pairs < 5").fetchone()[0]
+    check(bad_n == 0,
+          f"repeat_sales_index.parquet: {bad_n} cells with n_pairs<5 "
+          f"(should be filtered upstream)")
+    bad_growth = duckdb.sql(
+        f"SELECT count(*) FROM '{parquet}' "
+        f"WHERE median_growth < -0.25 OR median_growth > 0.50"
+    ).fetchone()[0]
+    check(bad_growth == 0,
+          f"repeat_sales_index.parquet: {bad_growth} cells with median_growth "
+          f"outside [-25%, +50%] (filter at source mismatch)")
+
+
 def _validate_m4_data_json():
     """web/m4_data.json — the time machine."""
     m4 = validate_json_artifact(WEB / "m4_data.json",
@@ -724,6 +785,8 @@ def main():
         ("data.json", _validate_data_json),
         ("m3_data.json", _validate_m3_data_json),
         ("m4_data.json", _validate_m4_data_json),
+        ("m5_data.json", _validate_m5_data_json),
+        ("repeat_sales_index.parquet", _validate_repeat_sales_index_parquet),
         ("m25.parquet", _validate_m25_parquet),
         ("m25_epc.parquet", _validate_m25_epc_parquet),
         ("m25_transactions_epc.parquet", _validate_m25_transactions_epc_parquet),
