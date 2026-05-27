@@ -326,20 +326,35 @@
 
   function applyLayer(name) {
     currentLayer = name;
-    // Hide all layers.
+    // /qa fix (ISSUE-001): update the legend FIRST. It's pure DOM and
+    // always works regardless of map state. The previous version called
+    // updateLegend last, so any throw from the map operations below
+    // (e.g. clicking before map.on("load") fires) left the legend stuck
+    // on the previous layer. Reordering means the legend always reflects
+    // the chosen radio state, even if the map hasn't loaded yet.
+    updateLegend(name);
+    // Hide all layers (guarded — map may not be loaded yet).
     ["residual-fill", "outcode-points"].forEach(id => {
       if (map.getLayer(id)) {
         map.setLayoutProperty(id, "visibility", "none");
       }
     });
+    // Show the chosen layer. The 'else' branch used to dereference
+    // map.getSource("outcode-points") unguarded; if the user clicked
+    // a layer before map load completed, getSource returned undefined
+    // and the .setData() call threw a silent TypeError that aborted the
+    // function. Now both branches guard against the not-yet-loaded state.
     if (name === "residual") {
-      map.setLayoutProperty("residual-fill", "visibility", "visible");
+      if (map.getLayer("residual-fill")) {
+        map.setLayoutProperty("residual-fill", "visibility", "visible");
+      }
     } else {
       const src = map.getSource("outcode-points");
-      src.setData(outcodePoints(name));
-      map.setLayoutProperty("outcode-points", "visibility", "visible");
+      if (src && map.getLayer("outcode-points")) {
+        src.setData(outcodePoints(name));
+        map.setLayoutProperty("outcode-points", "visibility", "visible");
+      }
     }
-    updateLegend(name);
   }
 
   function updateLegend(name) {
