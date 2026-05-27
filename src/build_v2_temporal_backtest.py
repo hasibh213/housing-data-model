@@ -203,11 +203,21 @@ def main():
             random_state=bvm.CV_SEED)
         model.fit(X.values[m], y_fit[m])
         p_fit = model.predict(X.values[ms])
-        p = np.exp(p_fit) if bvm.TARGET_LOG_TRANSFORM else p_fit
+        # Duan's smearing for log-target back-transform (mirrors build_v2_model
+        # cross_validate; keeps backtest predictions on the same scale as the
+        # production model's residuals).
+        if bvm.TARGET_LOG_TRANSFORM:
+            train_log_preds = model.predict(X.values[m])
+            smear = float(np.mean(np.exp(y_fit[m] - train_log_preds)))
+            p = np.exp(p_fit) * smear
+        else:
+            smear = None
+            p = p_fit
         predictions[ms] = p
         ape = np.abs(y_raw[ms] - p) / y_raw[ms]
+        smear_str = f"  duan={smear:.4f}" if smear is not None else ""
         print(f"    fold {fold_id}: n_train={m.sum():,} n_test={ms.sum():,} "
-              f"median_APE={np.median(ape):.1%}  ({time.time()-t:.1f}s)")
+              f"median_APE={np.median(ape):.1%}{smear_str}  ({time.time()-t:.1f}s)")
 
     train_txns["predicted_price_per_sqm"] = predictions
     train_txns["residual"] = y_raw - predictions

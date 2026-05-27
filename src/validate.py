@@ -394,6 +394,40 @@ def _validate_v2_residual_surface():
           f"v2_residual_surface.parquet: {outliers} hexes outside LON_BOX")
 
 
+def _validate_v2_placebo_per_event():
+    """analysis/v2_placebo_per_event.json — per-event placebo (Phase A polish).
+
+    Structural gate only. The PASS/FAIL value per event is reported, not
+    asserted — heterogeneous outcomes across events is the whole point of
+    the per-event analysis.
+    """
+    p = ROOT / "analysis" / "v2_placebo_per_event.json"
+    if not p.exists():
+        print("note: analysis/v2_placebo_per_event.json not built — "
+              "run src/build_v2_placebo_per_event.py")
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"v2_placebo_per_event.json: invalid JSON ({e})")
+        return
+    events = d.get("events", [])
+    check(len(events) == 8,
+          f"v2_placebo_per_event.json: expected 8 events (got {len(events)})")
+    for ev in events:
+        eid = ev.get("id", "?")
+        for k in ("treated_mean_residual", "placebo_mean_residual",
+                  "placebo_ci_95_cluster", "pass_condition"):
+            check(k in ev, f"v2_placebo_per_event.json/{eid}: missing '{k}'")
+        ci = ev.get("placebo_ci_95_cluster")
+        check(isinstance(ci, list) and len(ci) == 2,
+              f"v2_placebo_per_event.json/{eid}: ci must be [low, high]")
+    meta = d.get("meta_summary", {})
+    for k in ("n_events", "n_pass_overall", "n_failed_ci", "n_failed_direction"):
+        check(k in meta,
+              f"v2_placebo_per_event.json: missing meta_summary.{k}")
+
+
 def _validate_v2_temporal_backtest():
     """analysis/v2_temporal_backtest.json — V2-3 second half (the forecast test).
 
@@ -702,6 +736,7 @@ def main():
         ("v2_residual_surface.parquet", _validate_v2_residual_surface),
         ("v2_spreg_coefficients.json", _validate_v2_spreg_coefficients),
         ("v2_placebo.json", _validate_v2_placebo),
+        ("v2_placebo_per_event.json", _validate_v2_placebo_per_event),
         ("v2_temporal_backtest.json", _validate_v2_temporal_backtest),
     ]:
         try:

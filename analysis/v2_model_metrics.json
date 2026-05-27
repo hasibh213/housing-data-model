@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-05-27T14:13:55Z",
+  "generated_utc": "2026-05-27T14:35:06Z",
   "model": "sklearn.HistGradientBoostingRegressor",
   "model_params": {
     "max_iter": 200,
@@ -96,41 +96,46 @@
       "fold": 0,
       "n_train": 1065535,
       "n_test": 138314,
-      "median_ape": 0.12575762312999383,
-      "mean_ape": 0.6861701892118921
+      "median_ape": 0.12961438422845808,
+      "mean_ape": 0.7134003728320651,
+      "duan_smear": 1.0398190554795204
     },
     {
       "fold": 1,
       "n_train": 911833,
       "n_test": 292016,
-      "median_ape": 0.14876790115013683,
-      "mean_ape": 4.045908428102512
+      "median_ape": 0.1499004218058677,
+      "mean_ape": 4.201030438144414,
+      "duan_smear": 1.0383251554528417
     },
     {
       "fold": 2,
       "n_train": 924536,
       "n_test": 279313,
-      "median_ape": 0.1433284287841783,
-      "mean_ape": 0.367377173654004
+      "median_ape": 0.15030296792445877,
+      "mean_ape": 0.38683672795822605,
+      "duan_smear": 1.0406762651035997
     },
     {
       "fold": 3,
       "n_train": 1002473,
       "n_test": 201376,
-      "median_ape": 0.17417068893542476,
-      "mean_ape": 0.3260924653848374
+      "median_ape": 0.17312206846959788,
+      "mean_ape": 0.33360867635894237,
+      "duan_smear": 1.0397677075959153
     },
     {
       "fold": 4,
       "n_train": 911019,
       "n_test": 292830,
-      "median_ape": 0.14042815428178448,
-      "mean_ape": 1.2015170028139015
+      "median_ape": 0.14756329732783374,
+      "mean_ape": 1.2537100059045756,
+      "duan_smear": 1.0393410308620923
     }
   ],
   "summary": {
-    "median_ape_min": 0.12575762312999383,
-    "median_ape_median": 0.1433284287841783,
-    "median_ape_max": 0.17417068893542476
+    "median_ape_min": 0.12961438422845808,
+    "median_ape_median": 0.1499004218058677,
+    "median_ape_max": 0.17312206846959788
   }
 }

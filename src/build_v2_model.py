@@ -278,10 +278,14 @@ def build_features(txns):
 def cross_validate(X, y, folds, n_splits):
     """Run per-fold HistGB fit + predict, return out-of-fold predictions + metrics.
 
-    V2-3 refit: model fits on log(y) and we exp the predictions back to raw
-    £/m² before computing residuals. The downstream residual_surface and
-    placebo scripts read raw-unit residuals, so this is invisible outside
-    cross_validate's loop.
+    Log-target fit with Duan's smearing back-transform. The model learns
+    log(price_per_sqm); naive back-transform via exp(predicted_log) is
+    biased downward by Jensen's inequality (E[exp(X)] != exp(E[X])). Duan
+    (1983) gives a non-parametric correction: smear_factor = mean of
+    exp(training residuals on the log scale), applied as
+        predicted_raw = exp(predicted_log) * smear_factor
+    The smear factor absorbs the geometric-vs-arithmetic-mean gap that
+    Jensen creates. Reported per fold so the bias correction is auditable.
     """
     predictions = np.full(len(X), np.nan)
     metrics = []
@@ -296,7 +300,8 @@ def cross_validate(X, y, folds, n_splits):
         if n_test == 0:
             print(f"  fold {fold_id}: empty test set, skipping")
             metrics.append({"fold": fold_id, "n_train": n_train, "n_test": 0,
-                            "median_ape": None, "mean_ape": None})
+                            "median_ape": None, "mean_ape": None,
+                            "duan_smear": None})
             continue
 
         model = HistGradientBoostingRegressor(
@@ -305,9 +310,17 @@ def cross_validate(X, y, folds, n_splits):
             random_state=CV_SEED,
         )
         model.fit(X.values[train_mask], y_fit[train_mask])
-        preds_fit = model.predict(X.values[test_mask])
         # Convert back to raw £/m² units if we fit in log-space.
-        preds = np.exp(preds_fit) if TARGET_LOG_TRANSFORM else preds_fit
+        preds_fit = model.predict(X.values[test_mask])
+        if TARGET_LOG_TRANSFORM:
+            # Duan's smearing: training-set residuals on log scale.
+            train_preds_log = model.predict(X.values[train_mask])
+            log_residuals_train = y_fit[train_mask] - train_preds_log
+            smear_factor = float(np.mean(np.exp(log_residuals_train)))
+            preds = np.exp(preds_fit) * smear_factor
+        else:
+            smear_factor = None
+            preds = preds_fit
         predictions[test_mask] = preds
 
         # Honest per-fold MAPE (median, the design doc's headline metric).
@@ -318,9 +331,12 @@ def cross_validate(X, y, folds, n_splits):
         print(f"  fold {fold_id}: train={n_train:,} test={n_test:,} "
               f"median_APE={median_ape:.1%} mean_APE={mean_ape:.1%} "
               f"({elapsed:.1f}s)")
+        if smear_factor is not None:
+            print(f"    Duan smear factor: {smear_factor:.4f}")
         metrics.append({
             "fold": fold_id, "n_train": n_train, "n_test": n_test,
             "median_ape": median_ape, "mean_ape": mean_ape,
+            "duan_smear": smear_factor,
         })
     return predictions, metrics
 
