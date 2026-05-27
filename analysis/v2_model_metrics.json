@@ -1,11 +1,19 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-05-26T23:57:28Z",
+  "generated_utc": "2026-05-27T00:22:05Z",
   "model": "sklearn.HistGradientBoostingRegressor",
   "model_params": {
     "max_iter": 200,
     "random_state": 42
   },
+  "target_transform": "log",
+  "extra_features_v2_3_refit": [
+    "lat_sq",
+    "lng_sq",
+    "lat_lng",
+    "lat_cb",
+    "lng_cb"
+  ],
   "cv": {
     "method": "verde.BlockKFold",
     "spacing_deg": 0.05,
@@ -23,7 +31,8 @@
       "epc_construction_age_band",
       "epc_built_form",
       "epc_tenure",
-      "epc_property_type"
+      "epc_property_type",
+      "area"
     ],
     "numeric": [
       "year",
@@ -32,7 +41,12 @@
       "epc_floor_area_disagreement_pct",
       "epc_date_diff_days",
       "lat",
-      "lng"
+      "lng",
+      "lat_sq",
+      "lng_sq",
+      "lat_lng",
+      "lat_cb",
+      "lng_cb"
     ]
   },
   "folds": [
@@ -40,41 +54,41 @@
       "fold": 0,
       "n_train": 2236047,
       "n_test": 656948,
-      "median_ape": 0.1748009196755525,
-      "mean_ape": 0.5906496882625089
+      "median_ape": 0.14390404135410062,
+      "mean_ape": 0.3090584743109693
     },
     {
       "fold": 1,
       "n_train": 2255661,
       "n_test": 637334,
-      "median_ape": 0.1588367856145411,
-      "mean_ape": 0.4792099602939859
+      "median_ape": 0.1441758449467775,
+      "mean_ape": 0.265029012755619
     },
     {
       "fold": 2,
       "n_train": 2438796,
       "n_test": 454199,
-      "median_ape": 0.18214257205817133,
-      "mean_ape": 1.0518438256411045
+      "median_ape": 0.1568999513760835,
+      "mean_ape": 0.539532558818249
     },
     {
       "fold": 3,
       "n_train": 2167882,
       "n_test": 725113,
-      "median_ape": 0.1879479431048729,
-      "mean_ape": 2.876111535383381
+      "median_ape": 0.1752817567300758,
+      "mean_ape": 2.467298916918109
     },
     {
       "fold": 4,
       "n_train": 2473594,
       "n_test": 419401,
-      "median_ape": 0.15457699069105652,
-      "mean_ape": 1.4021979970161196
+      "median_ape": 0.12820921299964397,
+      "mean_ape": 0.894984153667043
     }
   ],
   "summary": {
-    "median_ape_min": 0.15457699069105652,
-    "median_ape_median": 0.1748009196755525,
-    "median_ape_max": 0.1879479431048729
+    "median_ape_min": 0.12820921299964397,
+    "median_ape_median": 0.1441758449467775,
+    "median_ape_max": 0.1752817567300758
   }
 }

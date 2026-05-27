@@ -58,12 +58,31 @@ CAT_FEATURES = [
     "property_type", "old_new", "duration",
     "epc_construction_age_band", "epc_built_form", "epc_tenure",
     "epc_property_type",
+    # V2-3 second refit: postcode AREA as a categorical (~20 levels: E, EC,
+    # SW, KT, etc.). Gives the model an area-level intercept — milder than
+    # hex-as-categorical (~300 levels, would over-fit and trivially pass
+    # the placebo). Each area still spans ~17 outcodes with substantial
+    # internal variation the polynomial spatial features can pick up.
+    "area",
 ]
 NUM_FEATURES = [
     "year", "epc_current_energy_efficiency",
     "epc_median_floor_area", "epc_floor_area_disagreement_pct",
     "epc_date_diff_days", "lat", "lng",
+    # V2-3 refit: polynomial spatial features capture the smooth spatial
+    # trend HistGB struggled to learn from raw lat/lng alone (the V2-3
+    # placebo FAIL diagnosed exactly this — significant Moran's I in OLS
+    # residuals, mean-residual asymmetry between treated and placebo sets).
+    # Deliberately not hex-as-categorical — that would absorb spatial
+    # variance and trivially pass the placebo for the wrong reason.
+    "lat_sq", "lng_sq", "lat_lng", "lat_cb", "lng_cb",
 ]
+
+# V2-3 refit: log-transform the target. The long-tailed £/m² distribution
+# (p90 = £8,022 vs p50 = £3,714) gave noisy mean APEs (50-300 %) and a
+# systematic over-prediction bias on hex residuals. Predicting log(y) and
+# exp'ing back into raw units when computing residuals fixes both.
+TARGET_LOG_TRANSFORM = True
 
 
 def load_data():
@@ -71,7 +90,7 @@ def load_data():
     duckdb.sql("PRAGMA disable_progress_bar")
     print(f"Loading {M25_TXNS.name} ...")
     txns = duckdb.sql(f"""
-        SELECT transaction_id, price_per_sqm, year, outcode,
+        SELECT transaction_id, price_per_sqm, year, outcode, area,
                property_type, old_new, duration,
                epc_property_type,
                epc_construction_age_band, epc_built_form, epc_tenure,
@@ -100,6 +119,18 @@ def load_data():
 
     txns["lat"] = txns["outcode"].map(lambda o: centroids[o]["lat"])
     txns["lng"] = txns["outcode"].map(lambda o: centroids[o]["lng"])
+    # V2-3 refit: polynomial spatial features. The lat/lng range across the
+    # M25 is small (~0.7° each), so we re-centre on the median before raising
+    # to powers — keeps the magnitudes well-conditioned for HistGB.
+    lat_c = txns["lat"].median()
+    lng_c = txns["lng"].median()
+    dlat = txns["lat"] - lat_c
+    dlng = txns["lng"] - lng_c
+    txns["lat_sq"] = dlat ** 2
+    txns["lng_sq"] = dlng ** 2
+    txns["lat_lng"] = dlat * dlng
+    txns["lat_cb"] = dlat ** 3
+    txns["lng_cb"] = dlng ** 3
     return txns, centroids
 
 
@@ -149,10 +180,17 @@ def build_features(txns):
 
 
 def cross_validate(X, y, folds, n_splits):
-    """Run per-fold HistGB fit + predict, return out-of-fold predictions + metrics."""
+    """Run per-fold HistGB fit + predict, return out-of-fold predictions + metrics.
+
+    V2-3 refit: model fits on log(y) and we exp the predictions back to raw
+    £/m² before computing residuals. The downstream residual_surface and
+    placebo scripts read raw-unit residuals, so this is invisible outside
+    cross_validate's loop.
+    """
     predictions = np.full(len(X), np.nan)
     metrics = []
     cat_idx = list(range(len(CAT_FEATURES)))  # categoricals are the first N cols
+    y_fit = np.log(y.values) if TARGET_LOG_TRANSFORM else y.values
 
     for fold_id in range(n_splits):
         t = time.time()
@@ -170,8 +208,10 @@ def cross_validate(X, y, folds, n_splits):
             categorical_features=cat_idx,
             random_state=CV_SEED,
         )
-        model.fit(X.values[train_mask], y.values[train_mask])
-        preds = model.predict(X.values[test_mask])
+        model.fit(X.values[train_mask], y_fit[train_mask])
+        preds_fit = model.predict(X.values[test_mask])
+        # Convert back to raw £/m² units if we fit in log-space.
+        preds = np.exp(preds_fit) if TARGET_LOG_TRANSFORM else preds_fit
         predictions[test_mask] = preds
 
         # Honest per-fold MAPE (median, the design doc's headline metric).
@@ -233,6 +273,9 @@ def main():
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "model": "sklearn.HistGradientBoostingRegressor",
         "model_params": {"max_iter": 200, "random_state": CV_SEED},
+        "target_transform": "log" if TARGET_LOG_TRANSFORM else "raw",
+        "extra_features_v2_3_refit": [
+            "lat_sq", "lng_sq", "lat_lng", "lat_cb", "lng_cb"],
         "cv": {
             "method": "verde.BlockKFold",
             "spacing_deg": CV_SPACING_DEG,

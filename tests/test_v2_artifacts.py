@@ -246,6 +246,7 @@ def test_build_v2_model_build_features_encodes_categoricals():
         "epc_built_form": ["Semi-Detached", "Detached", None],  # NULL handled
         "epc_tenure": ["owner-occupied", "rental", "owner-occupied"],
         "epc_property_type": ["Flat", "House", "House"],
+        "area": ["SW", "KT", "E"],  # V2-3 refit: postcode area as a category
         "year": [2020, 2021, 2018],
         "epc_current_energy_efficiency": [72, 60, 85],
         "epc_median_floor_area": [100.0, 80.0, 150.0],
@@ -253,11 +254,17 @@ def test_build_v2_model_build_features_encodes_categoricals():
         "epc_date_diff_days": [200, -50, 500],
         "lat": [51.5, 51.4, 51.6],
         "lng": [-0.1, 0.0, -0.2],
+        # V2-3 refit: polynomial spatial features
+        "lat_sq": [0.01, 0.01, 0.02],
+        "lng_sq": [0.005, 0.0, 0.01],
+        "lat_lng": [-0.005, 0.0, -0.012],
+        "lat_cb": [0.001, 0.001, 0.003],
+        "lng_cb": [-0.0001, 0.0, -0.0008],
         "price_per_sqm": [5000.0, 4500.0, 6000.0],
     })
     X, y, _enc = build_v2_model.build_features(txns)
-    # Shape: 3 rows × (7 cat + 7 num) = 14 cols
-    assert X.shape == (3, 14)
+    # 8 cat + 12 num = 20 cols after the V2-3 refit
+    assert X.shape == (3, 20)
     # y returns floats
     assert y.dtype == np.float64
     # Categoricals are integer-encoded
