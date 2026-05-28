@@ -97,6 +97,7 @@ class Event:
     treated_stations: list           # list[{"name", "lat", "lng", "kind", "outcode"}]
     treated_outcodes: list           # hand-curated, for V2-3 back-compat
     notes: str = ""
+    construction_milestones: dict = None  # V4-1; see data/events.json
 
     @property
     def announce_year(self) -> int:
@@ -105,6 +106,19 @@ class Event:
     @property
     def opening_year(self) -> int:
         return int(self.opening_date[:4])
+
+    @property
+    def construction_visible_date(self) -> str | None:
+        """V4-1: when did construction become physically visible at street level?
+        This is the V1 Abbey Wood / V3-2 dashboard finding's actual price-step
+        anchor. None for currently_pending events.
+        """
+        if not self.construction_milestones:
+            return None
+        cv = self.construction_milestones.get("construction_visible")
+        if cv is None or (isinstance(cv, dict) and cv.get("date") is None):
+            return None
+        return cv["date"] if isinstance(cv, dict) else cv
 
 
 class EventPanel:
@@ -138,6 +152,7 @@ class EventPanel:
                 treated_stations=raw.get("treated_stations", []),
                 treated_outcodes=raw.get("treated_outcodes", []),
                 notes=raw.get("notes", ""),
+                construction_milestones=raw.get("construction_milestones"),
             ))
         return cls(events)
 

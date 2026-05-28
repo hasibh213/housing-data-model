@@ -66,10 +66,17 @@ M25_PARQUET = ROOT / "data" / "m25.parquet"
 CENTROIDS = ROOT / "data" / "outcode_centroids.json"
 EVENTS = ROOT / "data" / "events.json"
 CPI_CSV = ROOT / "data" / "cpi.csv"
+# V3-1 output (announce anchor) — unchanged file path
 OUT = ROOT / "analysis" / "v3_formal_test.json"
+# V4-1 output (construction_visible anchor) — new file
+OUT_V4 = ROOT / "analysis" / "v4_formal_test_construction.json"
+
+# Anchor type — passed via CLI flag --anchor {announce,construction_visible}
+# Defaults to "announce" for backwards compatibility with V3-1 result file.
+import argparse
 
 # Pre-registered parameters (lock these BEFORE running)
-WINDOW_YEARS = 3        # ±3y around announcement date
+WINDOW_YEARS = 3        # ±3y around the chosen anchor date
 N_PERMUTATIONS = 1000   # for the DiD step permutation test
 N_EVENTS_REQUIRED = 4   # of 6 v3_usable events must pass for V3 to pass
 INDIVIDUAL_SIGNIFICANCE_THRESHOLD = 0.05  # per-outcode p value
@@ -126,10 +133,13 @@ def build_monthly_log_real_series(parquet_path: Path, cpi: dict,
 
 
 def analyse_treated_outcode(treated_oc, weight, ev, series_by_oc,
-                             pre_stats, used_controls):
+                             pre_stats, used_controls, anchor_date):
     """
     Per-outcode analysis. Returns a dict with the per-outcode result, or
     None if matching/testing failed for this outcode.
+
+    anchor_date: the date to test for a step — either ev.announce_date
+    (V3-1) or ev.construction_visible_date (V4-1).
     """
     if treated_oc not in series_by_oc:
         return None
@@ -146,13 +156,17 @@ def analyse_treated_outcode(treated_oc, weight, ev, series_by_oc,
     if control_series is None or len(control_series) < 24:
         return None
 
+    # Parallel-trends pre-period ends at the chosen anchor (announce vs
+    # construction_visible). Pre-period parallel-trends is the DiD
+    # identifying assumption — must hold up to the anchor date, not just
+    # the announce date.
     pt = v3.parallel_trends_test(
         treated_series, control_series,
-        pre_end_date=ev.announce_date)
+        pre_end_date=anchor_date)
 
     did = v3.did_step_test(
         treated_series, control_series,
-        anchor_date=ev.announce_date,
+        anchor_date=anchor_date,
         window_years=WINDOW_YEARS,
         n_permutations=N_PERMUTATIONS)
 
@@ -179,9 +193,21 @@ def analyse_treated_outcode(treated_oc, weight, ev, series_by_oc,
     }
 
 
-def analyse_event(ev, series_by_oc, pre_stats, centroids):
-    """Per-event analysis: iterate treated outcodes, aggregate."""
-    print(f"\n=== {ev.id} (announce {ev.announce_date}) ===")
+def analyse_event(ev, series_by_oc, pre_stats, centroids, anchor_type):
+    """Per-event analysis: iterate treated outcodes, aggregate.
+
+    anchor_type: "announce" or "construction_visible".
+    """
+    anchor_date = (ev.announce_date if anchor_type == "announce"
+                   else ev.construction_visible_date)
+    if anchor_date is None:
+        print(f"\n=== {ev.id}: SKIPPED ({anchor_type} date is None) ===")
+        return {
+            "id": ev.id, "name": ev.name, "kind": ev.kind,
+            "skipped": True, "skip_reason": f"no {anchor_type} date",
+            "event_passes": False,
+        }
+    print(f"\n=== {ev.id} ({anchor_type} {anchor_date}) ===")
     weighted_oc = v3.treated_outcomes_for(ev, centroids)
     print(f"  treated outcodes (weight >= {v3.SPARSITY_CUTOFF}): "
           f"{len(weighted_oc)}")
@@ -190,7 +216,8 @@ def analyse_event(ev, series_by_oc, pre_stats, centroids):
     used_controls = set()
     for treated_oc, w in sorted(weighted_oc.items(), key=lambda x: -x[1]):
         r = analyse_treated_outcode(
-            treated_oc, w, ev, series_by_oc, pre_stats, used_controls)
+            treated_oc, w, ev, series_by_oc, pre_stats, used_controls,
+            anchor_date)
         if r is None:
             continue
         per_outcode.append(r)
@@ -229,8 +256,11 @@ def analyse_event(ev, series_by_oc, pre_stats, centroids):
         "id": ev.id,
         "name": ev.name,
         "kind": ev.kind,
+        "anchor_date": anchor_date,
+        "anchor_type": anchor_type,
         "announce_date": ev.announce_date,
         "credibility_trigger_date": ev.credibility_trigger_date,
+        "construction_visible_date": ev.construction_visible_date,
         "opening_date": ev.opening_date,
         "tfl_ttwa": ev.tfl_ttwa,
         "n_treated_outcodes_total": n_total,
@@ -247,6 +277,19 @@ def analyse_event(ev, series_by_oc, pre_stats, centroids):
 def main():
     t0 = time.time()
     duckdb.sql("PRAGMA disable_progress_bar")
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument(
+        "--anchor", choices=["announce", "construction_visible"],
+        default="announce",
+        help="Anchor date for the DiD step test. 'announce' is V3-1 default; "
+             "'construction_visible' is the V4-1 hypothesis (per V1 Abbey Wood "
+             "+ V3-2 dashboard findings).",
+    )
+    args = ap.parse_args()
+    anchor_type = args.anchor
+    out_path = OUT if anchor_type == "announce" else OUT_V4
+    print(f"=== V3 formal test (anchor: {anchor_type}) → {out_path.name} ===\n")
 
     print("Loading CPI ...")
     cpi = v3.load_cpi(CPI_CSV)
@@ -268,7 +311,8 @@ def main():
     # Load event panel and filter to v3_usable
     panel = v3.EventPanel.load(EVENTS)
     usable = panel.v3_usable()
-    print(f"\nAnalysing {len(usable)} v3_usable events (pre-registered test)")
+    print(f"\nAnalysing {len(usable)} v3_usable events (pre-registered test, "
+          f"anchor={anchor_type})")
     print(f"  pass condition: >= {N_EVENTS_REQUIRED} of {len(usable)} events "
           f"pass individually")
 
@@ -276,7 +320,8 @@ def main():
     for ev in usable:
         try:
             event_results.append(
-                analyse_event(ev, series_by_oc, pre_stats, centroids))
+                analyse_event(ev, series_by_oc, pre_stats, centroids,
+                              anchor_type))
         except Exception as e:
             print(f"  ERROR analysing {ev.id}: {type(e).__name__}: {e}")
             event_results.append({
@@ -325,16 +370,21 @@ def main():
         "schema_version": 1,
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "test_specification": {
-            "anchor": "announcement_date",
+            "anchor": ("announcement_date" if anchor_type == "announce"
+                       else "construction_visible_date"),
+            "anchor_type": anchor_type,
             "window_years": WINDOW_YEARS,
             "n_permutations": N_PERMUTATIONS,
             "n_events_required": N_EVENTS_REQUIRED,
             "individual_significance_threshold": INDIVIDUAL_SIGNIFICANCE_THRESHOLD,
             "preregistered": True,
             "notes": (
-                "Single pre-registered hypothesis; no AIC race across "
-                "candidate dates. See V3 design doc D3 narrowed + "
-                "outside-voice T2 for rationale."
+                "Single pre-registered hypothesis per anchor. "
+                "anchor=announce: V3-1 test (does the parliamentary announce "
+                "predict a step?). anchor=construction_visible: V4-1 test "
+                "(does the date construction became visible predict a step? — "
+                "per V1 Abbey Wood + V3-2 dashboard finding that the actual "
+                "step is at construction visibility, not announcement)."
             ),
         },
         "events_analysed": len(event_results),
@@ -343,9 +393,9 @@ def main():
         "overall_pass": bool(overall_pass),
         "per_event": event_results,
     }
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(summary, indent=2, default=float) + "\n")
-    print(f"\nWrote {OUT.relative_to(ROOT)}  ({time.time() - t0:.1f}s)")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(summary, indent=2, default=float) + "\n")
+    print(f"\nWrote {out_path.relative_to(ROOT)}  ({time.time() - t0:.1f}s)")
 
 
 if __name__ == "__main__":
