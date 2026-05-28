@@ -811,6 +811,23 @@ def _validate_v3_formal_test():
           "v3_formal_test.json: per_event length != events_analysed")
 
 
+def _validate_planning_permissions_csv():
+    """data/planning_permissions_by_la.csv — V4-6 M25 LA-yearly planning grants."""
+    p = DATA / "planning_permissions_by_la.csv"
+    if not p.exists():
+        print("note: data/planning_permissions_by_la.csv not built yet — "
+              "run src/build_planning_permissions.py")
+        return
+    import csv as _csv
+    with p.open() as f:
+        rdr = _csv.DictReader(f)
+        rows = list(rdr)
+    check(len(rows) >= 300,
+          f"planning_permissions_by_la.csv: {len(rows)} rows < 300 floor")
+    bad = sum(1 for r in rows if int(r["total_granted"]) < 0)
+    check(bad == 0, f"planning_permissions_by_la.csv: {bad} negative grants")
+
+
 def _validate_v4_policy_test():
     """analysis/v4_policy_test.json — V4-5 policy differential placebo results."""
     p = ROOT / "analysis" / "v4_policy_test.json"
@@ -1098,6 +1115,7 @@ def main():
         ("jobs_accessibility.csv", _validate_jobs_accessibility_csv),
         ("ofsted_by_outcode.csv", _validate_ofsted_by_outcode_csv),
         ("v4_policy_test.json", _validate_v4_policy_test),
+        ("planning_permissions_by_la.csv", _validate_planning_permissions_csv),
         ("v3_formal_test.json", _validate_v3_formal_test),
         ("v3_dashboard.json", _validate_v3_dashboard),
         ("outcode_station_distance.json", _validate_outcode_station_distance),

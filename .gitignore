@@ -38,6 +38,9 @@ data/*
 # policy_events.json is the V4-5 hand-curated UK housing-policy-event panel
 # (SDLT changes, Section 24, Renters' Rights Bills). Committed as source-of-truth.
 !data/policy_events.json
+# planning_permissions_by_la.csv is the V4-6 M25 LA-quarterly planning grants
+# from gov.uk PS2 dataset. Frozen snapshot; regen via build_planning_permissions.py.
+!data/planning_permissions_by_la.csv
 
 # Python
 venv/
