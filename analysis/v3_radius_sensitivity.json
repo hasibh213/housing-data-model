@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-05-28T01:05:43Z",
+  "radii_km": [
+    0.5,
+    1.0,
+    1.5,
+    2.0
+  ],
+  "per_radius": {
+    "0.5km": {
+      "radius_km": 0.5,
+      "n_treated_outcodes": 23,
+      "n_treated_txns": 47855,
+      "n_placebo_txns": 122120,
+      "treated_mean_residual": 429.3,
+      "placebo_mean_residual": 575.0,
+      "placebo_ci_95": [
+        -237.5,
+        1307.1
+      ]
+    },
+    "1.0km": {
+      "radius_km": 1.0,
+      "n_treated_outcodes": 77,
+      "n_treated_txns": 112212,
+      "n_placebo_txns": 109771,
+      "treated_mean_residual": 528.1,
+      "placebo_mean_residual": 754.0,
+      "placebo_ci_95": [
+        55.4,
+        1463.9
+      ]
+    },
+    "1.5km": {
+      "radius_km": 1.5,
+      "n_treated_outcodes": 92,
+      "n_treated_txns": 160041,
+      "n_placebo_txns": 106113,
+      "treated_mean_residual": 726.4,
+      "placebo_mean_residual": 623.5,
+      "placebo_ci_95": [
+        -27.5,
+        1210.5
+      ]
+    },
+    "2.0km": {
+      "radius_km": 2.0,
+      "n_treated_outcodes": 112,
+      "n_treated_txns": 216297,
+      "n_placebo_txns": 114427,
+      "treated_mean_residual": 858.0,
+      "placebo_mean_residual": 166.9,
+      "placebo_ci_95": [
+        -605.5,
+        998.5
+      ]
+    }
+  },
+  "bandwidth_stable": false,
+  "max_swing_from_1km_pct": 62.5,
+  "stability_threshold_pct": 30.0,
+  "verdict": "BANDWIDTH-FRAGILE: V2-3 result is sensitive to the 1km radius choice. Either downgrade V2-3 verdict, or use distance-decay weighting in V3."
+}
