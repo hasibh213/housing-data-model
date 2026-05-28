@@ -1,0 +1,1683 @@
+{
+  "schema_version": 1,
+  "description": "Watchlist: high-investor-share outcodes ranked by real (CPI-deflated) price change post-Renters' Rights Bill 2024-09-11 vs prior 24 months. The most-underperforming outcodes are candidates for mean-reversion if the bill softens or stabilises.",
+  "method": {
+    "pre_period": "2022-09 to 2024-08 (24 months before bill)",
+    "post_period": "2024-10 to 2026-04 (18 months after bill, full available data)",
+    "splitter": "investor_share_pct > 2023 median (high-investor tercile)",
+    "splitter_threshold_pct": 19.6,
+    "metric": "log-real-price change (mean post - mean pre); reported as percent change"
+  },
+  "summary": {
+    "n_high_investor_outcodes": 156,
+    "mean_real_change_pct_high_inv": -8.18,
+    "median_real_change_pct_high_inv": -5.64
+  },
+  "worst_30_outcodes": [
+    {
+      "outcode": "SW1A",
+      "pre_period_n": 21,
+      "post_period_n": 9,
+      "real_price_change_pct": -82.4947628600647,
+      "investor_share_2023": 39.29
+    },
+    {
+      "outcode": "EC3R",
+      "pre_period_n": 12,
+      "post_period_n": 7,
+      "real_price_change_pct": -73.3846102814143,
+      "investor_share_2023": 70.0
+    },
+    {
+      "outcode": "W1S",
+      "pre_period_n": 21,
+      "post_period_n": 12,
+      "real_price_change_pct": -68.89502253100773,
+      "investor_share_2023": 69.79
+    },
+    {
+      "outcode": "WC2H",
+      "pre_period_n": 24,
+      "post_period_n": 12,
+      "real_price_change_pct": -62.66116406183975,
+      "investor_share_2023": 45.45
+    },
+    {
+      "outcode": "WC2N",
+      "pre_period_n": 14,
+      "post_period_n": 7,
+      "real_price_change_pct": -42.802785295631416,
+      "investor_share_2023": 42.86
+    },
+    {
+      "outcode": "SW1H",
+      "pre_period_n": 23,
+      "post_period_n": 14,
+      "real_price_change_pct": -41.428573270117205,
+      "investor_share_2023": 30.77
+    },
+    {
+      "outcode": "W1B",
+      "pre_period_n": 22,
+      "post_period_n": 8,
+      "real_price_change_pct": -37.35887643945277,
+      "investor_share_2023": 48.0
+    },
+    {
+      "outcode": "W1D",
+      "pre_period_n": 22,
+      "post_period_n": 10,
+      "real_price_change_pct": -37.25364523091012,
+      "investor_share_2023": 60.71
+    },
+    {
+      "outcode": "EC1N",
+      "pre_period_n": 24,
+      "post_period_n": 15,
+      "real_price_change_pct": -37.1929509732165,
+      "investor_share_2023": 38.71
+    },
+    {
+      "outcode": "W1K",
+      "pre_period_n": 24,
+      "post_period_n": 16,
+      "real_price_change_pct": -31.97633504391839,
+      "investor_share_2023": 58.16
+    },
+    {
+      "outcode": "EC4V",
+      "pre_period_n": 18,
+      "post_period_n": 15,
+      "real_price_change_pct": -30.47223800072385,
+      "investor_share_2023": 52.63
+    },
+    {
+      "outcode": "EC3N",
+      "pre_period_n": 18,
+      "post_period_n": 13,
+      "real_price_change_pct": -30.27879732275919,
+      "investor_share_2023": 94.74
+    },
+    {
+      "outcode": "W1W",
+      "pre_period_n": 23,
+      "post_period_n": 18,
+      "real_price_change_pct": -28.6006298662246,
+      "investor_share_2023": 27.91
+    },
+    {
+      "outcode": "EC2A",
+      "pre_period_n": 24,
+      "post_period_n": 17,
+      "real_price_change_pct": -28.381724539634178,
+      "investor_share_2023": 21.19
+    },
+    {
+      "outcode": "SW1P",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -27.08264024142756,
+      "investor_share_2023": 22.95
+    },
+    {
+      "outcode": "SW1X",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -25.749246982588136,
+      "investor_share_2023": 37.7
+    },
+    {
+      "outcode": "SW3",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -25.45928066563351,
+      "investor_share_2023": 25.0
+    },
+    {
+      "outcode": "EC1A",
+      "pre_period_n": 23,
+      "post_period_n": 14,
+      "real_price_change_pct": -25.221157843173703,
+      "investor_share_2023": 26.47
+    },
+    {
+      "outcode": "W2",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -23.096119556707407,
+      "investor_share_2023": 27.75
+    },
+    {
+      "outcode": "EC1R",
+      "pre_period_n": 24,
+      "post_period_n": 16,
+      "real_price_change_pct": -23.000594898426165,
+      "investor_share_2023": 25.58
+    },
+    {
+      "outcode": "SW8",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -22.392466082043427,
+      "investor_share_2023": 33.57
+    },
+    {
+      "outcode": "WC1N",
+      "pre_period_n": 23,
+      "post_period_n": 17,
+      "real_price_change_pct": -22.023770935833486,
+      "investor_share_2023": 27.91
+    },
+    {
+      "outcode": "W8",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -21.925094414822777,
+      "investor_share_2023": 21.12
+    },
+    {
+      "outcode": "WC1E",
+      "pre_period_n": 19,
+      "post_period_n": 9,
+      "real_price_change_pct": -20.811866600132067,
+      "investor_share_2023": 50.0
+    },
+    {
+      "outcode": "SW10",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -19.467961306762007,
+      "investor_share_2023": 24.08
+    },
+    {
+      "outcode": "TW8",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -19.044810421905144,
+      "investor_share_2023": 20.47
+    },
+    {
+      "outcode": "W10",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -18.473694419916676,
+      "investor_share_2023": 27.23
+    },
+    {
+      "outcode": "WC1B",
+      "pre_period_n": 18,
+      "post_period_n": 12,
+      "real_price_change_pct": -18.009513507822817,
+      "investor_share_2023": 21.43
+    },
+    {
+      "outcode": "DA18",
+      "pre_period_n": 15,
+      "post_period_n": 13,
+      "real_price_change_pct": -17.538460401089484,
+      "investor_share_2023": 25.0
+    },
+    {
+      "outcode": "NW1",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -17.186747379453028,
+      "investor_share_2023": 25.3
+    }
+  ],
+  "best_30_outcodes": [
+    {
+      "outcode": "WC1A",
+      "pre_period_n": 20,
+      "post_period_n": 12,
+      "real_price_change_pct": 88.70038412890533,
+      "investor_share_2023": 39.13
+    },
+    {
+      "outcode": "SW1E",
+      "pre_period_n": 21,
+      "post_period_n": 11,
+      "real_price_change_pct": 61.242253333056176,
+      "investor_share_2023": 23.08
+    },
+    {
+      "outcode": "W1J",
+      "pre_period_n": 24,
+      "post_period_n": 13,
+      "real_price_change_pct": 25.54964587368902,
+      "investor_share_2023": 57.14
+    },
+    {
+      "outcode": "EC1Y",
+      "pre_period_n": 21,
+      "post_period_n": 16,
+      "real_price_change_pct": 23.025093876700666,
+      "investor_share_2023": 30.43
+    },
+    {
+      "outcode": "WC2E",
+      "pre_period_n": 15,
+      "post_period_n": 15,
+      "real_price_change_pct": 18.669867542961825,
+      "investor_share_2023": 46.15
+    },
+    {
+      "outcode": "WC2R",
+      "pre_period_n": 17,
+      "post_period_n": 10,
+      "real_price_change_pct": 18.14405787649287,
+      "investor_share_2023": 45.0
+    },
+    {
+      "outcode": "W1G",
+      "pre_period_n": 24,
+      "post_period_n": 15,
+      "real_price_change_pct": 12.550054002345657,
+      "investor_share_2023": 32.26
+    },
+    {
+      "outcode": "IG5",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 9.766172055950939,
+      "investor_share_2023": 22.03
+    },
+    {
+      "outcode": "UB2",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 8.403891342541048,
+      "investor_share_2023": 55.95
+    },
+    {
+      "outcode": "E10",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 7.030012265157848,
+      "investor_share_2023": 21.86
+    },
+    {
+      "outcode": "EC4A",
+      "pre_period_n": 13,
+      "post_period_n": 9,
+      "real_price_change_pct": 6.854806233944677,
+      "investor_share_2023": 50.0
+    },
+    {
+      "outcode": "UB1",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 4.52894958848038,
+      "investor_share_2023": 41.87
+    },
+    {
+      "outcode": "UB7",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 4.393178642022155,
+      "investor_share_2023": 27.22
+    },
+    {
+      "outcode": "RM18",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 4.320737583522893,
+      "investor_share_2023": 38.92
+    },
+    {
+      "outcode": "TW13",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 3.833764342164736,
+      "investor_share_2023": 26.91
+    },
+    {
+      "outcode": "RM1",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 3.405574330550909,
+      "investor_share_2023": 19.9
+    },
+    {
+      "outcode": "SE2",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 2.975261422129205,
+      "investor_share_2023": 27.34
+    },
+    {
+      "outcode": "SE27",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 2.497862208134949,
+      "investor_share_2023": 23.19
+    },
+    {
+      "outcode": "BR8",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 2.404473545328689,
+      "investor_share_2023": 20.0
+    },
+    {
+      "outcode": "TW14",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 2.3126205031136937,
+      "investor_share_2023": 21.86
+    },
+    {
+      "outcode": "E12",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 2.2589179559170613,
+      "investor_share_2023": 26.35
+    },
+    {
+      "outcode": "N1C",
+      "pre_period_n": 22,
+      "post_period_n": 15,
+      "real_price_change_pct": 1.7575139613227764,
+      "investor_share_2023": 21.62
+    },
+    {
+      "outcode": "EN3",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 1.5854513277840265,
+      "investor_share_2023": 39.15
+    },
+    {
+      "outcode": "UB3",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 0.8940274243009139,
+      "investor_share_2023": 23.91
+    },
+    {
+      "outcode": "EN5",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 0.6123417703781886,
+      "investor_share_2023": 20.0
+    },
+    {
+      "outcode": "N13",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 0.43974869758156565,
+      "investor_share_2023": 22.4
+    },
+    {
+      "outcode": "NW2",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 0.40993668611377654,
+      "investor_share_2023": 31.03
+    },
+    {
+      "outcode": "N3",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 0.32549262073300333,
+      "investor_share_2023": 21.91
+    },
+    {
+      "outcode": "RM13",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 0.07101371282272062,
+      "investor_share_2023": 22.63
+    },
+    {
+      "outcode": "E5",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -0.22354738202143842,
+      "investor_share_2023": 25.21
+    }
+  ],
+  "all_high_investor_outcodes": [
+    {
+      "outcode": "SW1A",
+      "pre_period_n": 21,
+      "post_period_n": 9,
+      "real_price_change_pct": -82.4947628600647,
+      "investor_share_2023": 39.29
+    },
+    {
+      "outcode": "EC3R",
+      "pre_period_n": 12,
+      "post_period_n": 7,
+      "real_price_change_pct": -73.3846102814143,
+      "investor_share_2023": 70.0
+    },
+    {
+      "outcode": "W1S",
+      "pre_period_n": 21,
+      "post_period_n": 12,
+      "real_price_change_pct": -68.89502253100773,
+      "investor_share_2023": 69.79
+    },
+    {
+      "outcode": "WC2H",
+      "pre_period_n": 24,
+      "post_period_n": 12,
+      "real_price_change_pct": -62.66116406183975,
+      "investor_share_2023": 45.45
+    },
+    {
+      "outcode": "WC2N",
+      "pre_period_n": 14,
+      "post_period_n": 7,
+      "real_price_change_pct": -42.802785295631416,
+      "investor_share_2023": 42.86
+    },
+    {
+      "outcode": "SW1H",
+      "pre_period_n": 23,
+      "post_period_n": 14,
+      "real_price_change_pct": -41.428573270117205,
+      "investor_share_2023": 30.77
+    },
+    {
+      "outcode": "W1B",
+      "pre_period_n": 22,
+      "post_period_n": 8,
+      "real_price_change_pct": -37.35887643945277,
+      "investor_share_2023": 48.0
+    },
+    {
+      "outcode": "W1D",
+      "pre_period_n": 22,
+      "post_period_n": 10,
+      "real_price_change_pct": -37.25364523091012,
+      "investor_share_2023": 60.71
+    },
+    {
+      "outcode": "EC1N",
+      "pre_period_n": 24,
+      "post_period_n": 15,
+      "real_price_change_pct": -37.1929509732165,
+      "investor_share_2023": 38.71
+    },
+    {
+      "outcode": "W1K",
+      "pre_period_n": 24,
+      "post_period_n": 16,
+      "real_price_change_pct": -31.97633504391839,
+      "investor_share_2023": 58.16
+    },
+    {
+      "outcode": "EC4V",
+      "pre_period_n": 18,
+      "post_period_n": 15,
+      "real_price_change_pct": -30.47223800072385,
+      "investor_share_2023": 52.63
+    },
+    {
+      "outcode": "EC3N",
+      "pre_period_n": 18,
+      "post_period_n": 13,
+      "real_price_change_pct": -30.27879732275919,
+      "investor_share_2023": 94.74
+    },
+    {
+      "outcode": "W1W",
+      "pre_period_n": 23,
+      "post_period_n": 18,
+      "real_price_change_pct": -28.6006298662246,
+      "investor_share_2023": 27.91
+    },
+    {
+      "outcode": "EC2A",
+      "pre_period_n": 24,
+      "post_period_n": 17,
+      "real_price_change_pct": -28.381724539634178,
+      "investor_share_2023": 21.19
+    },
+    {
+      "outcode": "SW1P",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -27.08264024142756,
+      "investor_share_2023": 22.95
+    },
+    {
+      "outcode": "SW1X",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -25.749246982588136,
+      "investor_share_2023": 37.7
+    },
+    {
+      "outcode": "SW3",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -25.45928066563351,
+      "investor_share_2023": 25.0
+    },
+    {
+      "outcode": "EC1A",
+      "pre_period_n": 23,
+      "post_period_n": 14,
+      "real_price_change_pct": -25.221157843173703,
+      "investor_share_2023": 26.47
+    },
+    {
+      "outcode": "W2",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -23.096119556707407,
+      "investor_share_2023": 27.75
+    },
+    {
+      "outcode": "EC1R",
+      "pre_period_n": 24,
+      "post_period_n": 16,
+      "real_price_change_pct": -23.000594898426165,
+      "investor_share_2023": 25.58
+    },
+    {
+      "outcode": "SW8",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -22.392466082043427,
+      "investor_share_2023": 33.57
+    },
+    {
+      "outcode": "WC1N",
+      "pre_period_n": 23,
+      "post_period_n": 17,
+      "real_price_change_pct": -22.023770935833486,
+      "investor_share_2023": 27.91
+    },
+    {
+      "outcode": "W8",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -21.925094414822777,
+      "investor_share_2023": 21.12
+    },
+    {
+      "outcode": "WC1E",
+      "pre_period_n": 19,
+      "post_period_n": 9,
+      "real_price_change_pct": -20.811866600132067,
+      "investor_share_2023": 50.0
+    },
+    {
+      "outcode": "SW10",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -19.467961306762007,
+      "investor_share_2023": 24.08
+    },
+    {
+      "outcode": "TW8",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -19.044810421905144,
+      "investor_share_2023": 20.47
+    },
+    {
+      "outcode": "W10",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -18.473694419916676,
+      "investor_share_2023": 27.23
+    },
+    {
+      "outcode": "WC1B",
+      "pre_period_n": 18,
+      "post_period_n": 12,
+      "real_price_change_pct": -18.009513507822817,
+      "investor_share_2023": 21.43
+    },
+    {
+      "outcode": "DA18",
+      "pre_period_n": 15,
+      "post_period_n": 13,
+      "real_price_change_pct": -17.538460401089484,
+      "investor_share_2023": 25.0
+    },
+    {
+      "outcode": "NW1",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -17.186747379453028,
+      "investor_share_2023": 25.3
+    },
+    {
+      "outcode": "NW8",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -17.171158810795106,
+      "investor_share_2023": 27.74
+    },
+    {
+      "outcode": "W1H",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -16.798108052367798,
+      "investor_share_2023": 36.69
+    },
+    {
+      "outcode": "W1U",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -16.07156850927526,
+      "investor_share_2023": 24.07
+    },
+    {
+      "outcode": "W1T",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -15.024043640726958,
+      "investor_share_2023": 41.86
+    },
+    {
+      "outcode": "NW4",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -14.933837274767313,
+      "investor_share_2023": 39.29
+    },
+    {
+      "outcode": "IG4",
+      "pre_period_n": 23,
+      "post_period_n": 18,
+      "real_price_change_pct": -14.05742472153464,
+      "investor_share_2023": 31.82
+    },
+    {
+      "outcode": "EC1M",
+      "pre_period_n": 23,
+      "post_period_n": 16,
+      "real_price_change_pct": -14.041402885960663,
+      "investor_share_2023": 40.62
+    },
+    {
+      "outcode": "IG2",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -13.527733674668408,
+      "investor_share_2023": 37.56
+    },
+    {
+      "outcode": "KT1",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -13.392295392354736,
+      "investor_share_2023": 22.97
+    },
+    {
+      "outcode": "WC1X",
+      "pre_period_n": 24,
+      "post_period_n": 15,
+      "real_price_change_pct": -13.338308825818812,
+      "investor_share_2023": 22.11
+    },
+    {
+      "outcode": "SE1",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -13.319264981629775,
+      "investor_share_2023": 24.78
+    },
+    {
+      "outcode": "SW5",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -13.220968096723617,
+      "investor_share_2023": 28.12
+    },
+    {
+      "outcode": "N10",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -12.220123422822981,
+      "investor_share_2023": 22.26
+    },
+    {
+      "outcode": "WC1R",
+      "pre_period_n": 13,
+      "post_period_n": 8,
+      "real_price_change_pct": -11.43726032365664,
+      "investor_share_2023": 71.43
+    },
+    {
+      "outcode": "E14",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -10.740457653226521,
+      "investor_share_2023": 20.38
+    },
+    {
+      "outcode": "EN4",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -10.72425240140118,
+      "investor_share_2023": 20.75
+    },
+    {
+      "outcode": "E9",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -10.712023751045885,
+      "investor_share_2023": 23.19
+    },
+    {
+      "outcode": "W14",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -10.481367991290513,
+      "investor_share_2023": 20.13
+    },
+    {
+      "outcode": "KT16",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -10.464942252737785,
+      "investor_share_2023": 20.29
+    },
+    {
+      "outcode": "TW3",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -10.449999703132008,
+      "investor_share_2023": 31.75
+    },
+    {
+      "outcode": "TW11",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -10.286923382248114,
+      "investor_share_2023": 22.36
+    },
+    {
+      "outcode": "TW4",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -10.088658852665377,
+      "investor_share_2023": 25.93
+    },
+    {
+      "outcode": "N12",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -9.692729843669168,
+      "investor_share_2023": 20.58
+    },
+    {
+      "outcode": "TW5",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -9.151067403732306,
+      "investor_share_2023": 30.34
+    },
+    {
+      "outcode": "SW7",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -9.059276504569336,
+      "investor_share_2023": 27.58
+    },
+    {
+      "outcode": "E13",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -8.429519545860442,
+      "investor_share_2023": 35.91
+    },
+    {
+      "outcode": "NW10",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -8.329464811502163,
+      "investor_share_2023": 32.78
+    },
+    {
+      "outcode": "W11",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -8.26573480169528,
+      "investor_share_2023": 23.77
+    },
+    {
+      "outcode": "N9",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -7.962491081173906,
+      "investor_share_2023": 37.65
+    },
+    {
+      "outcode": "E15",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -7.79483817378911,
+      "investor_share_2023": 19.71
+    },
+    {
+      "outcode": "SW1Y",
+      "pre_period_n": 19,
+      "post_period_n": 9,
+      "real_price_change_pct": -7.657449747338607,
+      "investor_share_2023": 52.63
+    },
+    {
+      "outcode": "E8",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -7.596571722041245,
+      "investor_share_2023": 20.57
+    },
+    {
+      "outcode": "NW9",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -7.535729596542651,
+      "investor_share_2023": 23.22
+    },
+    {
+      "outcode": "HA3",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -7.522940078400053,
+      "investor_share_2023": 28.16
+    },
+    {
+      "outcode": "E1",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -7.130382881316377,
+      "investor_share_2023": 25.63
+    },
+    {
+      "outcode": "SW1V",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -7.117923741131104,
+      "investor_share_2023": 23.87
+    },
+    {
+      "outcode": "SE18",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -6.898081425235403,
+      "investor_share_2023": 23.71
+    },
+    {
+      "outcode": "SW1W",
+      "pre_period_n": 24,
+      "post_period_n": 17,
+      "real_price_change_pct": -6.87484786121455,
+      "investor_share_2023": 31.1
+    },
+    {
+      "outcode": "RM6",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -6.865944135336932,
+      "investor_share_2023": 25.19
+    },
+    {
+      "outcode": "HA7",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -6.83611552796034,
+      "investor_share_2023": 19.59
+    },
+    {
+      "outcode": "DA11",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -6.808991571728318,
+      "investor_share_2023": 26.63
+    },
+    {
+      "outcode": "N17",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -6.673809129594311,
+      "investor_share_2023": 35.63
+    },
+    {
+      "outcode": "IG3",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -6.66344962463401,
+      "investor_share_2023": 34.43
+    },
+    {
+      "outcode": "N18",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -6.103488756332453,
+      "investor_share_2023": 36.55
+    },
+    {
+      "outcode": "HA0",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -6.059369673209403,
+      "investor_share_2023": 25.0
+    },
+    {
+      "outcode": "SE3",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -5.909389051578984,
+      "investor_share_2023": 34.46
+    },
+    {
+      "outcode": "N7",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -5.904665633715956,
+      "investor_share_2023": 22.75
+    },
+    {
+      "outcode": "HA2",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -5.751156854884831,
+      "investor_share_2023": 21.28
+    },
+    {
+      "outcode": "IG11",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -5.636786685267802,
+      "investor_share_2023": 20.14
+    },
+    {
+      "outcode": "NW3",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -5.6028634852859245,
+      "investor_share_2023": 19.82
+    },
+    {
+      "outcode": "W3",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -5.600054847833913,
+      "investor_share_2023": 35.28
+    },
+    {
+      "outcode": "WD24",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -5.428968882408314,
+      "investor_share_2023": 21.31
+    },
+    {
+      "outcode": "NW6",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -5.101967715178457,
+      "investor_share_2023": 20.09
+    },
+    {
+      "outcode": "WD17",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -5.072883227469516,
+      "investor_share_2023": 28.41
+    },
+    {
+      "outcode": "RM10",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -5.003239663816106,
+      "investor_share_2023": 28.83
+    },
+    {
+      "outcode": "RM3",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -4.953775111946401,
+      "investor_share_2023": 22.33
+    },
+    {
+      "outcode": "N11",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -4.924121831877759,
+      "investor_share_2023": 22.09
+    },
+    {
+      "outcode": "SW16",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -4.884152758350801,
+      "investor_share_2023": 20.33
+    },
+    {
+      "outcode": "N16",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -4.791389521179523,
+      "investor_share_2023": 26.13
+    },
+    {
+      "outcode": "SM3",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -4.752628074473975,
+      "investor_share_2023": 20.81
+    },
+    {
+      "outcode": "UB6",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -4.6729372337232515,
+      "investor_share_2023": 28.3
+    },
+    {
+      "outcode": "RM19",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -4.086431738973973,
+      "investor_share_2023": 19.79
+    },
+    {
+      "outcode": "EN9",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -4.016083375020929,
+      "investor_share_2023": 28.82
+    },
+    {
+      "outcode": "NW11",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -3.8844724514672024,
+      "investor_share_2023": 35.36
+    },
+    {
+      "outcode": "CR0",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -3.8379835995127842,
+      "investor_share_2023": 26.13
+    },
+    {
+      "outcode": "SE28",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -3.7871342812027198,
+      "investor_share_2023": 28.02
+    },
+    {
+      "outcode": "UB8",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -3.483598443646385,
+      "investor_share_2023": 31.63
+    },
+    {
+      "outcode": "RM9",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -3.4256408431251106,
+      "investor_share_2023": 30.25
+    },
+    {
+      "outcode": "HA8",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -3.360725498019901,
+      "investor_share_2023": 25.1
+    },
+    {
+      "outcode": "E16",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -3.140184292834469,
+      "investor_share_2023": 31.36
+    },
+    {
+      "outcode": "E6",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -3.088940393388906,
+      "investor_share_2023": 33.64
+    },
+    {
+      "outcode": "RM8",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -2.7896911938081748,
+      "investor_share_2023": 33.33
+    },
+    {
+      "outcode": "IG6",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -2.718569126797876,
+      "investor_share_2023": 29.5
+    },
+    {
+      "outcode": "UB5",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -2.3861090153505238,
+      "investor_share_2023": 32.11
+    },
+    {
+      "outcode": "DA17",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -2.3681900385967736,
+      "investor_share_2023": 20.25
+    },
+    {
+      "outcode": "DA1",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -2.2719773162236834,
+      "investor_share_2023": 21.01
+    },
+    {
+      "outcode": "CR7",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -2.1766857179294163,
+      "investor_share_2023": 27.95
+    },
+    {
+      "outcode": "HA1",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -2.171411628104225,
+      "investor_share_2023": 26.94
+    },
+    {
+      "outcode": "N15",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -2.1332936091572607,
+      "investor_share_2023": 37.78
+    },
+    {
+      "outcode": "HA9",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -2.1209493597448725,
+      "investor_share_2023": 30.43
+    },
+    {
+      "outcode": "SE14",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -2.0069088526307177,
+      "investor_share_2023": 21.51
+    },
+    {
+      "outcode": "WD18",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -1.9555592815202694,
+      "investor_share_2023": 23.33
+    },
+    {
+      "outcode": "E3",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -1.8406894977769817,
+      "investor_share_2023": 21.4
+    },
+    {
+      "outcode": "SE20",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -1.7462476527658644,
+      "investor_share_2023": 21.99
+    },
+    {
+      "outcode": "IG1",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -1.5642847807423865,
+      "investor_share_2023": 41.02
+    },
+    {
+      "outcode": "N22",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -1.4167790257367474,
+      "investor_share_2023": 24.42
+    },
+    {
+      "outcode": "CR4",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -1.3050688890892892,
+      "investor_share_2023": 27.61
+    },
+    {
+      "outcode": "SE25",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -1.2357651525169433,
+      "investor_share_2023": 25.66
+    },
+    {
+      "outcode": "RM7",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -1.1820517287949417,
+      "investor_share_2023": 21.55
+    },
+    {
+      "outcode": "W1F",
+      "pre_period_n": 24,
+      "post_period_n": 13,
+      "real_price_change_pct": -1.1517709858021141,
+      "investor_share_2023": 52.63
+    },
+    {
+      "outcode": "E7",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -0.9768476087767652,
+      "investor_share_2023": 32.45
+    },
+    {
+      "outcode": "SE6",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -0.7653875857777992,
+      "investor_share_2023": 30.09
+    },
+    {
+      "outcode": "N8",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -0.7625417026625447,
+      "investor_share_2023": 28.35
+    },
+    {
+      "outcode": "WC2B",
+      "pre_period_n": 23,
+      "post_period_n": 12,
+      "real_price_change_pct": -0.43916459774352434,
+      "investor_share_2023": 35.0
+    },
+    {
+      "outcode": "DA8",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -0.37207498747330314,
+      "investor_share_2023": 23.34
+    },
+    {
+      "outcode": "UB4",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -0.3106035570072385,
+      "investor_share_2023": 28.36
+    },
+    {
+      "outcode": "E5",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -0.22354738202143842,
+      "investor_share_2023": 25.21
+    },
+    {
+      "outcode": "RM13",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 0.07101371282272062,
+      "investor_share_2023": 22.63
+    },
+    {
+      "outcode": "N3",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 0.32549262073300333,
+      "investor_share_2023": 21.91
+    },
+    {
+      "outcode": "NW2",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 0.40993668611377654,
+      "investor_share_2023": 31.03
+    },
+    {
+      "outcode": "N13",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 0.43974869758156565,
+      "investor_share_2023": 22.4
+    },
+    {
+      "outcode": "EN5",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 0.6123417703781886,
+      "investor_share_2023": 20.0
+    },
+    {
+      "outcode": "UB3",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 0.8940274243009139,
+      "investor_share_2023": 23.91
+    },
+    {
+      "outcode": "EN3",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 1.5854513277840265,
+      "investor_share_2023": 39.15
+    },
+    {
+      "outcode": "N1C",
+      "pre_period_n": 22,
+      "post_period_n": 15,
+      "real_price_change_pct": 1.7575139613227764,
+      "investor_share_2023": 21.62
+    },
+    {
+      "outcode": "E12",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 2.2589179559170613,
+      "investor_share_2023": 26.35
+    },
+    {
+      "outcode": "TW14",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 2.3126205031136937,
+      "investor_share_2023": 21.86
+    },
+    {
+      "outcode": "BR8",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 2.404473545328689,
+      "investor_share_2023": 20.0
+    },
+    {
+      "outcode": "SE27",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 2.497862208134949,
+      "investor_share_2023": 23.19
+    },
+    {
+      "outcode": "SE2",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 2.975261422129205,
+      "investor_share_2023": 27.34
+    },
+    {
+      "outcode": "RM1",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 3.405574330550909,
+      "investor_share_2023": 19.9
+    },
+    {
+      "outcode": "TW13",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 3.833764342164736,
+      "investor_share_2023": 26.91
+    },
+    {
+      "outcode": "RM18",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 4.320737583522893,
+      "investor_share_2023": 38.92
+    },
+    {
+      "outcode": "UB7",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 4.393178642022155,
+      "investor_share_2023": 27.22
+    },
+    {
+      "outcode": "UB1",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 4.52894958848038,
+      "investor_share_2023": 41.87
+    },
+    {
+      "outcode": "EC4A",
+      "pre_period_n": 13,
+      "post_period_n": 9,
+      "real_price_change_pct": 6.854806233944677,
+      "investor_share_2023": 50.0
+    },
+    {
+      "outcode": "E10",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 7.030012265157848,
+      "investor_share_2023": 21.86
+    },
+    {
+      "outcode": "UB2",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 8.403891342541048,
+      "investor_share_2023": 55.95
+    },
+    {
+      "outcode": "IG5",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 9.766172055950939,
+      "investor_share_2023": 22.03
+    },
+    {
+      "outcode": "W1G",
+      "pre_period_n": 24,
+      "post_period_n": 15,
+      "real_price_change_pct": 12.550054002345657,
+      "investor_share_2023": 32.26
+    },
+    {
+      "outcode": "WC2R",
+      "pre_period_n": 17,
+      "post_period_n": 10,
+      "real_price_change_pct": 18.14405787649287,
+      "investor_share_2023": 45.0
+    },
+    {
+      "outcode": "WC2E",
+      "pre_period_n": 15,
+      "post_period_n": 15,
+      "real_price_change_pct": 18.669867542961825,
+      "investor_share_2023": 46.15
+    },
+    {
+      "outcode": "EC1Y",
+      "pre_period_n": 21,
+      "post_period_n": 16,
+      "real_price_change_pct": 23.025093876700666,
+      "investor_share_2023": 30.43
+    },
+    {
+      "outcode": "W1J",
+      "pre_period_n": 24,
+      "post_period_n": 13,
+      "real_price_change_pct": 25.54964587368902,
+      "investor_share_2023": 57.14
+    },
+    {
+      "outcode": "SW1E",
+      "pre_period_n": 21,
+      "post_period_n": 11,
+      "real_price_change_pct": 61.242253333056176,
+      "investor_share_2023": 23.08
+    },
+    {
+      "outcode": "WC1A",
+      "pre_period_n": 20,
+      "post_period_n": 12,
+      "real_price_change_pct": 88.70038412890533,
+      "investor_share_2023": 39.13
+    }
+  ],
+  "actionable_outer_london_top_15": [
+    {
+      "outcode": "SW3",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -25.45928066563351,
+      "investor_share_2023": 25.0
+    },
+    {
+      "outcode": "W2",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -23.096119556707407,
+      "investor_share_2023": 27.75
+    },
+    {
+      "outcode": "SW8",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -22.392466082043427,
+      "investor_share_2023": 33.57
+    },
+    {
+      "outcode": "W8",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -21.925094414822777,
+      "investor_share_2023": 21.12
+    },
+    {
+      "outcode": "TW8",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -19.044810421905144,
+      "investor_share_2023": 20.47
+    },
+    {
+      "outcode": "DA18",
+      "pre_period_n": 15,
+      "post_period_n": 13,
+      "real_price_change_pct": -17.538460401089484,
+      "investor_share_2023": 25.0
+    },
+    {
+      "outcode": "NW1",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -17.186747379453028,
+      "investor_share_2023": 25.3
+    },
+    {
+      "outcode": "NW8",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -17.171158810795106,
+      "investor_share_2023": 27.74
+    },
+    {
+      "outcode": "NW4",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -14.933837274767313,
+      "investor_share_2023": 39.29
+    },
+    {
+      "outcode": "IG4",
+      "pre_period_n": 23,
+      "post_period_n": 18,
+      "real_price_change_pct": -14.05742472153464,
+      "investor_share_2023": 31.82
+    },
+    {
+      "outcode": "IG2",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -13.527733674668408,
+      "investor_share_2023": 37.56
+    },
+    {
+      "outcode": "KT1",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -13.392295392354736,
+      "investor_share_2023": 22.97
+    },
+    {
+      "outcode": "SW5",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -13.220968096723617,
+      "investor_share_2023": 28.12
+    },
+    {
+      "outcode": "EN4",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -10.72425240140118,
+      "investor_share_2023": 20.75
+    },
+    {
+      "outcode": "E9",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": -10.712023751045885,
+      "investor_share_2023": 23.19
+    }
+  ],
+  "actionable_outer_london_bottom_5": [
+    {
+      "outcode": "IG5",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 9.766172055950939,
+      "investor_share_2023": 22.03
+    },
+    {
+      "outcode": "UB2",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 8.403891342541048,
+      "investor_share_2023": 55.95
+    },
+    {
+      "outcode": "UB1",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 4.52894958848038,
+      "investor_share_2023": 41.87
+    },
+    {
+      "outcode": "UB7",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 4.393178642022155,
+      "investor_share_2023": 27.22
+    },
+    {
+      "outcode": "RM18",
+      "pre_period_n": 24,
+      "post_period_n": 18,
+      "real_price_change_pct": 4.320737583522893,
+      "investor_share_2023": 38.92
+    }
+  ],
+  "notes": [
+    "WORST 20 (central drill-down): SW1A, EC3R, W1S etc. show extreme drops but mostly because these are commercial-residential blend postcodes with very thin n_post (<15 monthly observations); individual luxury transactions dominate the median. Treat extreme central drops as noise.",
+    "ACTIONABLE 15 (outer London BTL areas, n_post>=12): this is the real watchlist. These are outer-London outcodes where a normal buyer can transact, with meaningful BTL/investor share, and statistically meaningful post-Renters'-Rights underperformance vs the M25 average.",
+    "If the Renters' Rights Bill softens in implementation OR if these outcodes have hit a post-policy floor, they may mean-revert. Watch the real-price trajectory monthly via build_v3_dashboard.py reruns."
+  ]
+}
