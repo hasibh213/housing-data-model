@@ -17,17 +17,75 @@
         "opening_precision": "day"
       },
       "treated_stations": [
-        {"name": "Southwark",           "outcode": "SE1",  "lat": 51.50360, "lng": -0.10510, "kind": "new"},
-        {"name": "Bermondsey",          "outcode": "SE16", "lat": 51.49790, "lng": -0.06390, "kind": "new"},
-        {"name": "Canada Water",        "outcode": "SE16", "lat": 51.49820, "lng": -0.05010, "kind": "new"},
-        {"name": "Canary Wharf",        "outcode": "E14",  "lat": 51.50300, "lng": -0.01770, "kind": "new"},
-        {"name": "North Greenwich",     "outcode": "SE10", "lat": 51.50050, "lng":  0.00400, "kind": "new"},
-        {"name": "Canning Town",        "outcode": "E16",  "lat": 51.51450, "lng":  0.00800, "kind": "new"},
-        {"name": "West Ham",            "outcode": "E15",  "lat": 51.52830, "lng":  0.00550, "kind": "new"},
-        {"name": "Stratford",           "outcode": "E15",  "lat": 51.54160, "lng": -0.00420, "kind": "new"}
+        {
+          "name": "Southwark",
+          "outcode": "SE1",
+          "lat": 51.5036,
+          "lng": -0.1051,
+          "kind": "new"
+        },
+        {
+          "name": "Bermondsey",
+          "outcode": "SE16",
+          "lat": 51.4979,
+          "lng": -0.0639,
+          "kind": "new"
+        },
+        {
+          "name": "Canada Water",
+          "outcode": "SE16",
+          "lat": 51.4982,
+          "lng": -0.0501,
+          "kind": "new"
+        },
+        {
+          "name": "Canary Wharf",
+          "outcode": "E14",
+          "lat": 51.503,
+          "lng": -0.0177,
+          "kind": "new"
+        },
+        {
+          "name": "North Greenwich",
+          "outcode": "SE10",
+          "lat": 51.5005,
+          "lng": 0.004,
+          "kind": "new"
+        },
+        {
+          "name": "Canning Town",
+          "outcode": "E16",
+          "lat": 51.5145,
+          "lng": 0.008,
+          "kind": "new"
+        },
+        {
+          "name": "West Ham",
+          "outcode": "E15",
+          "lat": 51.5283,
+          "lng": 0.0055,
+          "kind": "new"
+        },
+        {
+          "name": "Stratford",
+          "outcode": "E15",
+          "lat": 51.5416,
+          "lng": -0.0042,
+          "kind": "new"
+        }
       ],
-      "treated_outcodes": ["SE1", "SE10", "SE16", "E14", "E15", "E16"],
-      "notes": "Phased opening across 1999 (Stratford-Greenwich 1999-05-14; full Westminster through-service 1999-12-22). The 1993-09-15 credibility trigger is the September 1993 Canary Wharf funding restructure after Olympia & York's bankruptcy — the moment delivery confidence was re-established."
+      "treated_outcodes": [
+        "SE1",
+        "SE10",
+        "SE16",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "notes": "Phased opening across 1999 (Stratford-Greenwich 1999-05-14; full Westminster through-service 1999-12-22). The 1993-09-15 credibility trigger is the September 1993 Canary Wharf funding restructure after Olympia & York's bankruptcy — the moment delivery confidence was re-established.",
+      "v3_usable": false,
+      "currently_pending": false,
+      "tfl_ttwa": "central"
     },
     {
       "id": "dlr-lewisham",
@@ -43,14 +101,51 @@
         "opening_precision": "day"
       },
       "treated_stations": [
-        {"name": "Cutty Sark for Maritime Greenwich", "outcode": "SE10", "lat": 51.48270, "lng": -0.00960, "kind": "new"},
-        {"name": "Greenwich",        "outcode": "SE10", "lat": 51.47740, "lng": -0.01460, "kind": "new"},
-        {"name": "Deptford Bridge",  "outcode": "SE8",  "lat": 51.47440, "lng": -0.02180, "kind": "new"},
-        {"name": "Elverson Road",    "outcode": "SE13", "lat": 51.46900, "lng": -0.01660, "kind": "new"},
-        {"name": "Lewisham",         "outcode": "SE13", "lat": 51.46550, "lng": -0.01360, "kind": "new"}
+        {
+          "name": "Cutty Sark for Maritime Greenwich",
+          "outcode": "SE10",
+          "lat": 51.4827,
+          "lng": -0.0096,
+          "kind": "new"
+        },
+        {
+          "name": "Greenwich",
+          "outcode": "SE10",
+          "lat": 51.4774,
+          "lng": -0.0146,
+          "kind": "new"
+        },
+        {
+          "name": "Deptford Bridge",
+          "outcode": "SE8",
+          "lat": 51.4744,
+          "lng": -0.0218,
+          "kind": "new"
+        },
+        {
+          "name": "Elverson Road",
+          "outcode": "SE13",
+          "lat": 51.469,
+          "lng": -0.0166,
+          "kind": "new"
+        },
+        {
+          "name": "Lewisham",
+          "outcode": "SE13",
+          "lat": 51.4655,
+          "lng": -0.0136,
+          "kind": "new"
+        }
       ],
-      "treated_outcodes": ["SE8", "SE10", "SE13"],
-      "notes": "Credibility trigger is the City Greenwich Lewisham Rail Link plc PFI contract signature (October 1996). Overlaps with JLE on SE10 (North Greenwich vs Cutty Sark / Greenwich); the matched-DiD design treats them as independent treatments since the events open 1-3 years apart."
+      "treated_outcodes": [
+        "SE8",
+        "SE10",
+        "SE13"
+      ],
+      "notes": "Credibility trigger is the City Greenwich Lewisham Rail Link plc PFI contract signature (October 1996). Overlaps with JLE on SE10 (North Greenwich vs Cutty Sark / Greenwich); the matched-DiD design treats them as independent treatments since the events open 1-3 years apart.",
+      "v3_usable": false,
+      "currently_pending": false,
+      "tfl_ttwa": "inner_south"
     },
     {
       "id": "dlr-woolwich-arsenal",
@@ -66,10 +161,21 @@
         "opening_precision": "day"
       },
       "treated_stations": [
-        {"name": "Woolwich Arsenal", "outcode": "SE18", "lat": 51.49000, "lng": 0.06990, "kind": "new"}
+        {
+          "name": "Woolwich Arsenal",
+          "outcode": "SE18",
+          "lat": 51.49,
+          "lng": 0.0699,
+          "kind": "new"
+        }
       ],
-      "treated_outcodes": ["SE18"],
-      "notes": "Single-station extension under the Thames from King George V (E16). Built under a PFI contract with Serco."
+      "treated_outcodes": [
+        "SE18"
+      ],
+      "notes": "Single-station extension under the Thames from King George V (E16). Built under a PFI contract with Serco.",
+      "v3_usable": true,
+      "currently_pending": false,
+      "tfl_ttwa": "outer_east"
     },
     {
       "id": "ell-phase-1",
@@ -85,15 +191,60 @@
         "opening_precision": "day"
       },
       "treated_stations": [
-        {"name": "Dalston Junction",        "outcode": "E8",   "lat": 51.54540, "lng": -0.07580, "kind": "new"},
-        {"name": "Haggerston",              "outcode": "E8",   "lat": 51.53880, "lng": -0.07590, "kind": "new"},
-        {"name": "Hoxton",                  "outcode": "N1",   "lat": 51.53180, "lng": -0.07500, "kind": "new"},
-        {"name": "Shoreditch High Street",  "outcode": "E1",   "lat": 51.52350, "lng": -0.07500, "kind": "new"},
-        {"name": "Forest Hill",             "outcode": "SE23", "lat": 51.43930, "lng": -0.05330, "kind": "upgrade"},
-        {"name": "Sydenham",                "outcode": "SE26", "lat": 51.42710, "lng": -0.05300, "kind": "upgrade"}
+        {
+          "name": "Dalston Junction",
+          "outcode": "E8",
+          "lat": 51.5454,
+          "lng": -0.0758,
+          "kind": "new"
+        },
+        {
+          "name": "Haggerston",
+          "outcode": "E8",
+          "lat": 51.5388,
+          "lng": -0.0759,
+          "kind": "new"
+        },
+        {
+          "name": "Hoxton",
+          "outcode": "N1",
+          "lat": 51.5318,
+          "lng": -0.075,
+          "kind": "new"
+        },
+        {
+          "name": "Shoreditch High Street",
+          "outcode": "E1",
+          "lat": 51.5235,
+          "lng": -0.075,
+          "kind": "new"
+        },
+        {
+          "name": "Forest Hill",
+          "outcode": "SE23",
+          "lat": 51.4393,
+          "lng": -0.0533,
+          "kind": "upgrade"
+        },
+        {
+          "name": "Sydenham",
+          "outcode": "SE26",
+          "lat": 51.4271,
+          "lng": -0.053,
+          "kind": "upgrade"
+        }
       ],
-      "treated_outcodes": ["N1", "E1", "E8", "SE23", "SE26"],
-      "notes": "Preview service 2010-04-27; full timetable 2010-05-23. Mixed-kind: the northern extension created brand-new stations (Dalston Junction / Haggerston / Hoxton / Shoreditch HS); the southern half upgraded existing British Rail stops to TfL Overground turn-up-and-go service."
+      "treated_outcodes": [
+        "N1",
+        "E1",
+        "E8",
+        "SE23",
+        "SE26"
+      ],
+      "notes": "Preview service 2010-04-27; full timetable 2010-05-23. Mixed-kind: the northern extension created brand-new stations (Dalston Junction / Haggerston / Hoxton / Shoreditch HS); the southern half upgraded existing British Rail stops to TfL Overground turn-up-and-go service.",
+      "v3_usable": true,
+      "currently_pending": false,
+      "tfl_ttwa": "inner_south"
     },
     {
       "id": "overground-south-london",
@@ -109,14 +260,52 @@
         "opening_precision": "day"
       },
       "treated_stations": [
-        {"name": "Wandsworth Road",      "outcode": "SW8",  "lat": 51.46910, "lng": -0.13160, "kind": "upgrade"},
-        {"name": "Clapham High Street",  "outcode": "SW4",  "lat": 51.46540, "lng": -0.13100, "kind": "upgrade"},
-        {"name": "Denmark Hill",         "outcode": "SE5",  "lat": 51.46840, "lng": -0.08900, "kind": "upgrade"},
-        {"name": "Peckham Rye",          "outcode": "SE15", "lat": 51.47070, "lng": -0.06960, "kind": "upgrade"},
-        {"name": "Queens Road Peckham",  "outcode": "SE15", "lat": 51.47330, "lng": -0.05990, "kind": "upgrade"}
+        {
+          "name": "Wandsworth Road",
+          "outcode": "SW8",
+          "lat": 51.4691,
+          "lng": -0.1316,
+          "kind": "upgrade"
+        },
+        {
+          "name": "Clapham High Street",
+          "outcode": "SW4",
+          "lat": 51.4654,
+          "lng": -0.131,
+          "kind": "upgrade"
+        },
+        {
+          "name": "Denmark Hill",
+          "outcode": "SE5",
+          "lat": 51.4684,
+          "lng": -0.089,
+          "kind": "upgrade"
+        },
+        {
+          "name": "Peckham Rye",
+          "outcode": "SE15",
+          "lat": 51.4707,
+          "lng": -0.0696,
+          "kind": "upgrade"
+        },
+        {
+          "name": "Queens Road Peckham",
+          "outcode": "SE15",
+          "lat": 51.4733,
+          "lng": -0.0599,
+          "kind": "upgrade"
+        }
       ],
-      "treated_outcodes": ["SW4", "SW8", "SE5", "SE15"],
-      "notes": "Service-pattern upgrade only: existing British Rail stations gained London Overground turn-up-and-go frequency replacing peak-only Southern service. Originally scheduled for May 2012 (Olympics); slipped to December 2012."
+      "treated_outcodes": [
+        "SW4",
+        "SW8",
+        "SE5",
+        "SE15"
+      ],
+      "notes": "Service-pattern upgrade only: existing British Rail stations gained London Overground turn-up-and-go frequency replacing peak-only Southern service. Originally scheduled for May 2012 (Olympics); slipped to December 2012.",
+      "v3_usable": true,
+      "currently_pending": false,
+      "tfl_ttwa": "inner_south"
     },
     {
       "id": "northern-line-battersea",
@@ -132,11 +321,29 @@
         "opening_precision": "day"
       },
       "treated_stations": [
-        {"name": "Nine Elms",               "outcode": "SW8",  "lat": 51.48430, "lng": -0.12710, "kind": "new"},
-        {"name": "Battersea Power Station", "outcode": "SW11", "lat": 51.47910, "lng": -0.14320, "kind": "new"}
+        {
+          "name": "Nine Elms",
+          "outcode": "SW8",
+          "lat": 51.4843,
+          "lng": -0.1271,
+          "kind": "new"
+        },
+        {
+          "name": "Battersea Power Station",
+          "outcode": "SW11",
+          "lat": 51.4791,
+          "lng": -0.1432,
+          "kind": "new"
+        }
       ],
-      "treated_outcodes": ["SW8", "SW11"],
-      "notes": "Credibility trigger: 2012 Treasury / developer funding deal (tax-increment financing + £1bn loan). TWA order followed in Nov 2014. v1 deliberately excluded this from M2 because Nine Elms is a regeneration megaproject and the tube effect can't be separated; v2's matched-DiD + V2-3 placebo test treats the confound differently — the placebo will surface any treatment-confound problem."
+      "treated_outcodes": [
+        "SW8",
+        "SW11"
+      ],
+      "notes": "Credibility trigger: 2012 Treasury / developer funding deal (tax-increment financing + £1bn loan). TWA order followed in Nov 2014. v1 deliberately excluded this from M2 because Nine Elms is a regeneration megaproject and the tube effect can't be separated; v2's matched-DiD + V2-3 placebo test treats the confound differently — the placebo will surface any treatment-confound problem.",
+      "v3_usable": true,
+      "currently_pending": false,
+      "tfl_ttwa": "inner_south"
     },
     {
       "id": "elizabeth-line-central",
@@ -152,19 +359,92 @@
         "opening_precision": "day"
       },
       "treated_stations": [
-        {"name": "Paddington (Elizabeth Line)",            "outcode": "W2",  "lat": 51.51690, "lng": -0.17690, "kind": "new"},
-        {"name": "Bond Street",                            "outcode": "W1",  "lat": 51.51420, "lng": -0.14880, "kind": "new"},
-        {"name": "Tottenham Court Road (Elizabeth Line)",  "outcode": "W1",  "lat": 51.51600, "lng": -0.12970, "kind": "new"},
-        {"name": "Farringdon (Elizabeth Line)",            "outcode": "EC1", "lat": 51.52020, "lng": -0.10530, "kind": "new"},
-        {"name": "Liverpool Street (Elizabeth Line)",      "outcode": "EC2", "lat": 51.51810, "lng": -0.08230, "kind": "new"},
-        {"name": "Whitechapel (Elizabeth Line)",           "outcode": "E1",  "lat": 51.51910, "lng": -0.06120, "kind": "new"},
-        {"name": "Canary Wharf (Elizabeth Line)",          "outcode": "E14", "lat": 51.50540, "lng": -0.01820, "kind": "new"},
-        {"name": "Custom House",                           "outcode": "E16", "lat": 51.50930, "lng":  0.02650, "kind": "new"},
-        {"name": "Woolwich (Elizabeth Line)",              "outcode": "SE18","lat": 51.49020, "lng":  0.06970, "kind": "new"},
-        {"name": "Abbey Wood (Elizabeth Line)",            "outcode": "SE2", "lat": 51.49060, "lng":  0.12090, "kind": "new"}
+        {
+          "name": "Paddington (Elizabeth Line)",
+          "outcode": "W2",
+          "lat": 51.5169,
+          "lng": -0.1769,
+          "kind": "new"
+        },
+        {
+          "name": "Bond Street",
+          "outcode": "W1",
+          "lat": 51.5142,
+          "lng": -0.1488,
+          "kind": "new"
+        },
+        {
+          "name": "Tottenham Court Road (Elizabeth Line)",
+          "outcode": "W1",
+          "lat": 51.516,
+          "lng": -0.1297,
+          "kind": "new"
+        },
+        {
+          "name": "Farringdon (Elizabeth Line)",
+          "outcode": "EC1",
+          "lat": 51.5202,
+          "lng": -0.1053,
+          "kind": "new"
+        },
+        {
+          "name": "Liverpool Street (Elizabeth Line)",
+          "outcode": "EC2",
+          "lat": 51.5181,
+          "lng": -0.0823,
+          "kind": "new"
+        },
+        {
+          "name": "Whitechapel (Elizabeth Line)",
+          "outcode": "E1",
+          "lat": 51.5191,
+          "lng": -0.0612,
+          "kind": "new"
+        },
+        {
+          "name": "Canary Wharf (Elizabeth Line)",
+          "outcode": "E14",
+          "lat": 51.5054,
+          "lng": -0.0182,
+          "kind": "new"
+        },
+        {
+          "name": "Custom House",
+          "outcode": "E16",
+          "lat": 51.5093,
+          "lng": 0.0265,
+          "kind": "new"
+        },
+        {
+          "name": "Woolwich (Elizabeth Line)",
+          "outcode": "SE18",
+          "lat": 51.4902,
+          "lng": 0.0697,
+          "kind": "new"
+        },
+        {
+          "name": "Abbey Wood (Elizabeth Line)",
+          "outcode": "SE2",
+          "lat": 51.4906,
+          "lng": 0.1209,
+          "kind": "new"
+        }
       ],
-      "treated_outcodes": ["W1", "W2", "EC1", "EC2", "E1", "E14", "E16", "SE2", "SE18"],
-      "notes": "The 2007-10-04 funding agreement (Gordon Brown's £15.9bn announcement) precedes the 2008-07-22 Royal Assent for the Crossrail Act 2008 and is the earlier credibility trigger. Bond Street platforms actually opened 2022-10-24 (delayed); we use the headline 2022-05-24 opening for the event. Many treated outcodes (W1, EC1, E1, E14, SE18) already had tube service — the Elizabeth Line is a service-upgrade on those, hence the kind."
+      "treated_outcodes": [
+        "W1",
+        "W2",
+        "EC1",
+        "EC2",
+        "E1",
+        "E14",
+        "E16",
+        "SE2",
+        "SE18"
+      ],
+      "notes": "The 2007-10-04 funding agreement (Gordon Brown's £15.9bn announcement) precedes the 2008-07-22 Royal Assent for the Crossrail Act 2008 and is the earlier credibility trigger. Bond Street platforms actually opened 2022-10-24 (delayed); we use the headline 2022-05-24 opening for the event. Many treated outcodes (W1, EC1, E1, E14, SE18) already had tube service — the Elizabeth Line is a service-upgrade on those, hence the kind.",
+      "v3_usable": true,
+      "currently_pending": false,
+      "tfl_ttwa": "central"
     },
     {
       "id": "elizabeth-line-through",
@@ -180,14 +460,244 @@
         "opening_precision": "day"
       },
       "treated_stations": [
-        {"name": "Forest Gate",  "outcode": "E7",  "lat": 51.54950, "lng": 0.02440, "kind": "upgrade"},
-        {"name": "Manor Park",   "outcode": "E12", "lat": 51.55190, "lng": 0.04630, "kind": "upgrade"},
-        {"name": "Seven Kings",  "outcode": "IG3", "lat": 51.56370, "lng": 0.09540, "kind": "upgrade"},
-        {"name": "Gidea Park",   "outcode": "RM2", "lat": 51.58370, "lng": 0.20300, "kind": "upgrade"},
-        {"name": "Southall",     "outcode": "UB1", "lat": 51.50760, "lng": -0.37790, "kind": "upgrade"}
+        {
+          "name": "Forest Gate",
+          "outcode": "E7",
+          "lat": 51.5495,
+          "lng": 0.0244,
+          "kind": "upgrade"
+        },
+        {
+          "name": "Manor Park",
+          "outcode": "E12",
+          "lat": 51.5519,
+          "lng": 0.0463,
+          "kind": "upgrade"
+        },
+        {
+          "name": "Seven Kings",
+          "outcode": "IG3",
+          "lat": 51.5637,
+          "lng": 0.0954,
+          "kind": "upgrade"
+        },
+        {
+          "name": "Gidea Park",
+          "outcode": "RM2",
+          "lat": 51.5837,
+          "lng": 0.203,
+          "kind": "upgrade"
+        },
+        {
+          "name": "Southall",
+          "outcode": "UB1",
+          "lat": 51.5076,
+          "lng": -0.3779,
+          "kind": "upgrade"
+        }
       ],
-      "treated_outcodes": ["E7", "E12", "IG3", "RM2", "UB1"],
-      "notes": "Outer existing-station service-upgrade event. NOT independent of elizabeth-line-central — same announcement date, same credibility trigger, opening one year apart. Design doc V2-1 §: the two events may be merged for leave-one-event-out analysis, so the effective independent-event count across the panel is 6-7 rather than 8."
+      "treated_outcodes": [
+        "E7",
+        "E12",
+        "IG3",
+        "RM2",
+        "UB1"
+      ],
+      "notes": "Outer existing-station service-upgrade event. NOT independent of elizabeth-line-central — same announcement date, same credibility trigger, opening one year apart. Design doc V2-1 §: the two events may be merged for leave-one-event-out analysis, so the effective independent-event count across the panel is 6-7 rather than 8.",
+      "v3_usable": true,
+      "currently_pending": false,
+      "tfl_ttwa": "central"
+    },
+    {
+      "id": "crossrail-2",
+      "name": "Crossrail 2 (proposed Wimbledon–New Southgate)",
+      "kind": "new-rail-line",
+      "dates": {
+        "announcement": "1991-01-01",
+        "announcement_precision": "year",
+        "credibility_trigger": "2014-10-27",
+        "credibility_trigger_kind": "route_confirmed",
+        "credibility_trigger_precision": "day",
+        "opening": "2033-01-01",
+        "opening_precision": "speculative"
+      },
+      "v3_usable": false,
+      "currently_pending": true,
+      "tfl_ttwa": "central",
+      "treated_stations": [
+        {
+          "name": "Wimbledon",
+          "lat": 51.4214,
+          "lng": -0.2061,
+          "kind": "interchange",
+          "outcode": "SW19"
+        },
+        {
+          "name": "Tooting Broadway",
+          "lat": 51.4276,
+          "lng": -0.1681,
+          "kind": "interchange",
+          "outcode": "SW17"
+        },
+        {
+          "name": "Balham",
+          "lat": 51.4435,
+          "lng": -0.1525,
+          "kind": "interchange",
+          "outcode": "SW12"
+        },
+        {
+          "name": "Clapham Junction",
+          "lat": 51.4642,
+          "lng": -0.17,
+          "kind": "interchange",
+          "outcode": "SW11"
+        },
+        {
+          "name": "Victoria",
+          "lat": 51.4952,
+          "lng": -0.1438,
+          "kind": "interchange",
+          "outcode": "SW1E"
+        },
+        {
+          "name": "Tottenham Court Rd",
+          "lat": 51.5165,
+          "lng": -0.1308,
+          "kind": "interchange",
+          "outcode": "W1D"
+        },
+        {
+          "name": "Euston St Pancras",
+          "lat": 51.5285,
+          "lng": -0.1311,
+          "kind": "interchange",
+          "outcode": "WC1H"
+        },
+        {
+          "name": "Angel",
+          "lat": 51.5322,
+          "lng": -0.1058,
+          "kind": "interchange",
+          "outcode": "EC1V"
+        },
+        {
+          "name": "Dalston Junction",
+          "lat": 51.5462,
+          "lng": -0.0756,
+          "kind": "interchange",
+          "outcode": "E8"
+        },
+        {
+          "name": "Seven Sisters",
+          "lat": 51.5821,
+          "lng": -0.0739,
+          "kind": "interchange",
+          "outcode": "N15"
+        },
+        {
+          "name": "Turnpike Lane",
+          "lat": 51.5904,
+          "lng": -0.1027,
+          "kind": "interchange",
+          "outcode": "N22"
+        },
+        {
+          "name": "Alexandra Palace",
+          "lat": 51.5985,
+          "lng": -0.1196,
+          "kind": "interchange",
+          "outcode": "N22"
+        },
+        {
+          "name": "New Southgate",
+          "lat": 51.6166,
+          "lng": -0.1428,
+          "kind": "interchange",
+          "outcode": "N11"
+        }
+      ],
+      "treated_outcodes": [
+        "SW19",
+        "SW17",
+        "SW12",
+        "SW11",
+        "SW1V",
+        "WC2H",
+        "WC1H",
+        "N1",
+        "E8",
+        "N15",
+        "N8",
+        "N22",
+        "N11",
+        "SW1E",
+        "W1D",
+        "EC1V"
+      ],
+      "notes": "Proposed Crossrail 2 SW-NE alignment (Wimbledon-New Southgate). Hybrid Bill announced 2015 but currently UNFUNDED as of 2026. Carried as a LIVE THESIS CASE in the V3 dashboard — NOT in the formal-test training set. The opening date is speculative; users should look at the dashboard pre-period trajectory and form their own view on pricing-in."
+    },
+    {
+      "id": "bakerloo-southern-extension",
+      "name": "Bakerloo Line southern extension (proposed Lambeth North–Lewisham/Hayes)",
+      "kind": "new-station",
+      "dates": {
+        "announcement": "1931-01-01",
+        "announcement_precision": "year",
+        "credibility_trigger": "2019-03-25",
+        "credibility_trigger_kind": "consultation_funded",
+        "credibility_trigger_precision": "day",
+        "opening": "2030-01-01",
+        "opening_precision": "speculative"
+      },
+      "v3_usable": false,
+      "currently_pending": true,
+      "tfl_ttwa": "inner_south",
+      "treated_stations": [
+        {
+          "name": "Old Kent Road 1",
+          "lat": 51.4861,
+          "lng": -0.0686,
+          "kind": "new",
+          "outcode": "SE15"
+        },
+        {
+          "name": "Old Kent Road 2",
+          "lat": 51.4824,
+          "lng": -0.0533,
+          "kind": "new",
+          "outcode": "SE14"
+        },
+        {
+          "name": "New Cross Gate",
+          "lat": 51.476,
+          "lng": -0.0399,
+          "kind": "new",
+          "outcode": "SE14"
+        },
+        {
+          "name": "New Cross",
+          "lat": 51.4767,
+          "lng": -0.0327,
+          "kind": "interchange",
+          "outcode": "SE8"
+        },
+        {
+          "name": "Lewisham",
+          "lat": 51.4654,
+          "lng": -0.0125,
+          "kind": "interchange",
+          "outcode": "SE13"
+        }
+      ],
+      "treated_outcodes": [
+        "SE15",
+        "SE14",
+        "SE13",
+        "SE17",
+        "SE8"
+      ],
+      "notes": "Bakerloo Line southern extension. Live consultation since 2019 but no construction commitment. Carried in V3 dashboard as a thesis case. If V3 finds that announcements pre-price within ~3 years, the Bakerloo case would expect to see a step around 2019-2022."
     }
   ]
 }

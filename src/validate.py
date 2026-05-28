@@ -65,12 +65,15 @@ M25_EPC_NULL_RATIO_THRESHOLD = 0.01
 # V2-1: events.json schema constants. The curated panel must have ≥8 events
 # (design doc §V2-1) with valid kinds, triggers, and UK outcodes.
 EVENTS_MIN_COUNT = 8
-EVENT_KINDS = {"new-station", "service-upgrade", "mixed"}
+EVENT_KINDS = {"new-station", "service-upgrade", "mixed", "new-rail-line"}
 TRIGGER_KINDS = {
     "funding_agreement", "funding_restructure", "funding_specification",
     "royal_assent", "twa_order", "construction_contract",
+    # V3 additions for currently-pending events that haven't reached funding:
+    "route_confirmed",        # TfL/promoter board confirmed alignment (e.g. Crossrail 2 Oct 2014)
+    "consultation_funded",    # Public consultation announced for a funding-ready scheme
 }
-PRECISION_VALUES = {"day", "month", "year"}
+PRECISION_VALUES = {"day", "month", "year", "speculative"}
 _OUTCODE_RE = re.compile(r"[A-Z]{1,2}[0-9][A-Z0-9]?")
 # London-ish lat/lng box: catches a station mistyped to Manchester or the
 # southern hemisphere. Wide enough to cover M25-edge outcodes (DA13 in north

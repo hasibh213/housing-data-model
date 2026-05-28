@@ -114,11 +114,14 @@ def test_station_coords_inside_london_box(events):
 
 
 def test_station_kind_is_new_or_upgrade(events):
+    # V3 added 'interchange' for currently-pending events where an existing
+    # station gains a new line/platform (e.g. Crossrail 2 at Wimbledon,
+    # Tottenham Court Rd, etc.) — semantically between 'new' and 'upgrade'.
     for ev in events:
         for s in ev["treated_stations"]:
-            assert s["kind"] in {"new", "upgrade"}, (
+            assert s["kind"] in {"new", "upgrade", "interchange"}, (
                 f"{ev['id']}/{s['name']}: station kind {s['kind']!r} not "
-                f"in {{new, upgrade}}")
+                f"in {{new, upgrade, interchange}}")
 
 
 # ----- semantic spot-checks (regressions on specific known-good events) ---
