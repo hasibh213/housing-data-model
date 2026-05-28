@@ -721,6 +721,52 @@ def _validate_outcode_centroids():
           f"{LON_BOX}: {outliers[:5]}{'...' if len(outliers) > 5 else ''}")
 
 
+def _validate_cpi_csv():
+    """data/cpi.csv — V3-0 CPI deflator (ONS series D7BT).
+
+    Foundation of every V3 real-growth number. Schema:
+        year_month,cpi_index_2015,yoy_growth_pct
+    Must cover 1995-present at monthly cadence; YoY values in plausible UK
+    bounds. A schema drift here would silently break real-vs-nominal toggle.
+    """
+    p = DATA / "cpi.csv"
+    if not p.exists():
+        print("note: data/cpi.csv not built yet — run src/build_cpi.py")
+        return
+    import csv as _csv
+    with p.open() as f:
+        rdr = _csv.DictReader(f)
+        header = rdr.fieldnames or []
+        check(header == ["year_month", "cpi_index_2015", "yoy_growth_pct"],
+              f"cpi.csv: unexpected header {header}; "
+              f"expected ['year_month', 'cpi_index_2015', 'yoy_growth_pct']")
+        rows = list(rdr)
+    check(len(rows) >= 360,
+          f"cpi.csv: only {len(rows)} rows; expected >=360 (30+ years monthly)")
+    if rows:
+        check(rows[0]["year_month"].startswith("1995-"),
+              f"cpi.csv: first row {rows[0]['year_month']} should start 1995-XX")
+        last_year = int(rows[-1]["year_month"].split("-")[0])
+        check(last_year >= 2025,
+              f"cpi.csv: last row year {last_year} is stale; re-run build_cpi.py")
+        # YoY sanity bounds
+        bad = 0
+        for r in rows:
+            yoy = r["yoy_growth_pct"]
+            if yoy == "":
+                continue
+            try:
+                v = float(yoy)
+            except ValueError:
+                bad += 1
+                continue
+            if not (-5.0 <= v <= 15.0):
+                bad += 1
+        check(bad == 0,
+              f"cpi.csv: {bad} YoY values outside [-5, +15] sanity range "
+              f"(suggests ONS schema drift or stale series)")
+
+
 def _validate_outcode_polygons():
     """data/outcode_polygons.geojson — V3-0 spatial frame for choropleth.
 
@@ -861,6 +907,7 @@ def main():
         ("m25_transactions_epc.parquet", _validate_m25_transactions_epc_parquet),
         ("outcode_centroids.json", _validate_outcode_centroids),
         ("outcode_polygons.geojson", _validate_outcode_polygons),
+        ("cpi.csv", _validate_cpi_csv),
         ("outcode_station_distance.json", _validate_outcode_station_distance),
         ("outcode_journey_times.json", _validate_outcode_journey_times),
         ("events.json", _validate_events),
