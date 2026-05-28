@@ -721,6 +721,72 @@ def _validate_outcode_centroids():
           f"{LON_BOX}: {outliers[:5]}{'...' if len(outliers) > 5 else ''}")
 
 
+def _validate_outcode_polygons():
+    """data/outcode_polygons.geojson — V3-0 spatial frame for choropleth.
+
+    Voronoi tessellation of outcode centroids. Each outcode that has a centroid
+    must have a corresponding polygon; CRS must be WGS84; polygons must be
+    inside the M25 lat/lng box. A typo here would render the V3-3 choropleth
+    layer somewhere in the wrong continent.
+    """
+    p = DATA / "outcode_polygons.geojson"
+    if not p.exists():
+        print("note: data/outcode_polygons.geojson not built yet — "
+              "run src/build_outcode_polygons.py")
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"outcode_polygons.geojson: invalid JSON ({e})")
+        return
+
+    check(d.get("type") == "FeatureCollection",
+          "outcode_polygons.geojson: top-level type must be FeatureCollection")
+    crs_name = d.get("crs", {}).get("properties", {}).get("name", "")
+    check("84" in crs_name or "4326" in crs_name,
+          f"outcode_polygons.geojson: CRS {crs_name!r} is not WGS84 / CRS84")
+
+    features = d.get("features", [])
+    check(len(features) >= 300,
+          f"outcode_polygons.geojson: {len(features)} polygons; "
+          f"V3-3 choropleth needs >=300 for meaningful M25 coverage")
+
+    # Every centroid should have a matching polygon.
+    cp = DATA / "outcode_centroids.json"
+    if cp.exists():
+        try:
+            centroids = json.loads(cp.read_text())["outcodes"]
+            poly_outcodes = {f["properties"]["outcode"] for f in features}
+            missing = set(centroids) - poly_outcodes
+            check(not missing,
+                  f"outcode_polygons.geojson: {len(missing)} centroid outcodes "
+                  f"have no polygon (first 5: {sorted(missing)[:5]})")
+        except (KeyError, json.JSONDecodeError):
+            pass  # silent — outcode_centroids has its own validator
+
+    # All polygon vertices inside the lat/lng box (Voronoi can extend a little)
+    lat_min, lat_max, lng_min, lng_max = LON_BOX
+    lat_min -= 0.1; lat_max += 0.1; lng_min -= 0.2; lng_max += 0.2
+    out_of_box = 0
+    for f in features:
+        coords = f["geometry"]["coordinates"]
+        # Polygon: [[[lng, lat], ...]]; MultiPolygon: [[[[lng, lat], ...]]]
+        flat = []
+        def collect(c):
+            if c and isinstance(c[0], (int, float)) and len(c) == 2:
+                flat.append(c)
+            else:
+                for sub in c:
+                    collect(sub)
+        collect(coords)
+        for lng, lat in flat:
+            if not (lat_min <= lat <= lat_max and lng_min <= lng <= lng_max):
+                out_of_box += 1
+                break
+    check(out_of_box == 0,
+          f"outcode_polygons.geojson: {out_of_box} polygons with vertices outside the M25 box")
+
+
 def _validate_m25_transactions_epc_parquet():
     """data/m25_transactions_epc.parquet — V2-1 finale (optional until built).
 
@@ -794,6 +860,7 @@ def main():
         ("m25_epc.parquet", _validate_m25_epc_parquet),
         ("m25_transactions_epc.parquet", _validate_m25_transactions_epc_parquet),
         ("outcode_centroids.json", _validate_outcode_centroids),
+        ("outcode_polygons.geojson", _validate_outcode_polygons),
         ("outcode_station_distance.json", _validate_outcode_station_distance),
         ("outcode_journey_times.json", _validate_outcode_journey_times),
         ("events.json", _validate_events),

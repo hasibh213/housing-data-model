@@ -15,6 +15,14 @@ data/*
 # Journey Planner API (8 destinations × 2 times-of-day per outcode). Committed
 # so the V2-2 model build is deterministic against a frozen snapshot.
 !data/outcode_journey_times.json
+# outcode_polygons.geojson is the V3-0 Voronoi tessellation of outcode
+# centroids, used for the V3-3 polygon-choropleth layer in web/m5.html.
+# Committed so the choropleth is reproducible against a frozen snapshot
+# rather than a Voronoi-on-the-fly build step.
+!data/outcode_polygons.geojson
+# cpi.csv is the V3-0 ONS CPI series D7BT snapshot, used for nominal -> real
+# growth deflation throughout V3. Committed so the deflator is deterministic.
+!data/cpi.csv
 
 # Python
 venv/
