@@ -811,6 +811,40 @@ def _validate_v3_formal_test():
           "v3_formal_test.json: per_event length != events_analysed")
 
 
+def _validate_investor_share_csv():
+    """data/investor_share.csv — V4-2 per-outcode-year investor share.
+
+    Schema: outcode, year, n_total, n_category_b, investor_share_pct.
+    M25-wide share should be in the 7-25% band post-2014 (historical PPD).
+    """
+    p = DATA / "investor_share.csv"
+    if not p.exists():
+        print("note: data/investor_share.csv not built yet — run src/build_investor_share.py")
+        return
+    import csv as _csv
+    with p.open() as f:
+        rdr = _csv.DictReader(f)
+        header = rdr.fieldnames or []
+        check(header == ["outcode", "year", "n_total", "n_category_b",
+                         "investor_share_pct"],
+              f"investor_share.csv: unexpected header {header}")
+        rows = list(rdr)
+    check(len(rows) >= 3000,
+          f"investor_share.csv: only {len(rows)} rows; expected >=3000 "
+          f"(>=300 outcodes × >=10 years)")
+    # All shares in [0, 100]
+    bad = 0
+    for r in rows:
+        try:
+            s = float(r["investor_share_pct"])
+            if not (0 <= s <= 100):
+                bad += 1
+        except ValueError:
+            bad += 1
+    check(bad == 0,
+          f"investor_share.csv: {bad} shares outside [0, 100]%")
+
+
 def _validate_cpi_csv():
     """data/cpi.csv — V3-0 CPI deflator (ONS series D7BT).
 
@@ -998,6 +1032,7 @@ def main():
         ("outcode_centroids.json", _validate_outcode_centroids),
         ("outcode_polygons.geojson", _validate_outcode_polygons),
         ("cpi.csv", _validate_cpi_csv),
+        ("investor_share.csv", _validate_investor_share_csv),
         ("v3_formal_test.json", _validate_v3_formal_test),
         ("v3_dashboard.json", _validate_v3_dashboard),
         ("outcode_station_distance.json", _validate_outcode_station_distance),

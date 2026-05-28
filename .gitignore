@@ -23,6 +23,10 @@ data/*
 # cpi.csv is the V3-0 ONS CPI series D7BT snapshot, used for nominal -> real
 # growth deflation throughout V3. Committed so the deflator is deterministic.
 !data/cpi.csv
+# investor_share.csv is the V4-2 per-outcode-year share of PPD category-B
+# transactions (investor / non-standard proxy). Committed as a frozen
+# snapshot — re-derive via src/build_investor_share.py whenever PPD updates.
+!data/investor_share.csv
 
 # Python
 venv/
