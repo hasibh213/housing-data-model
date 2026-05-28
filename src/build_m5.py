@@ -46,6 +46,11 @@ TEMPORAL = ROOT / "analysis" / "v2_temporal_backtest.json"
 V3_FORMAL_TEST = ROOT / "analysis" / "v3_formal_test.json"       # V3-1
 V3_DASHBOARD = ROOT / "web" / "v3_dashboard.json"                # V3-2
 V3_RADIUS_SENSITIVITY = ROOT / "analysis" / "v3_radius_sensitivity.json"  # V3-0 T1
+V4_FORMAL_CONSTRUCTION = ROOT / "analysis" / "v4_formal_test_construction.json"  # V4-1
+V4_POLICY_TEST = ROOT / "analysis" / "v4_policy_test.json"  # V4-5
+V4_INVESTOR_SHARE_CSV = ROOT / "data" / "investor_share.csv"  # V4-2
+V4_JOBS_ACCESSIBILITY_CSV = ROOT / "data" / "jobs_accessibility.csv"  # V4-3
+V4_OFSTED_CSV = ROOT / "data" / "ofsted_by_outcode.csv"  # V4-4
 OUT = ROOT / "web" / "m5_data.json"
 
 # Compress the payload by limiting repeat-sales to recent decade.
@@ -229,6 +234,41 @@ def main():
         }),
     }
 
+    # V4-1: construction-anchor formal test
+    v4_construction = (json.loads(V4_FORMAL_CONSTRUCTION.read_text())
+                       if V4_FORMAL_CONSTRUCTION.exists() else None)
+    if v4_construction:
+        verdict["v4_formal_test_construction"] = {
+            "events_analysed": v4_construction["events_analysed"],
+            "events_passing": v4_construction["events_passing"],
+            "n_events_required": v4_construction["test_specification"]["n_events_required"],
+            "median_step_pct": v4_construction["median_step_pct_across_events"],
+            "overall_pass": v4_construction["overall_pass"],
+            "anchor": "construction_visible",
+            "per_event_step_pct": [
+                {"id": e["id"], "step_pct": e.get("median_step_magnitude_pct"),
+                 "n_significant": e.get("n_treated_outcodes_individually_significant", 0)}
+                for e in v4_construction["per_event"]
+            ],
+        }
+
+    # V4-5: policy test (the tradeable finding)
+    v4_policy = (json.loads(V4_POLICY_TEST.read_text())
+                 if V4_POLICY_TEST.exists() else None)
+    if v4_policy:
+        verdict["v4_policy_test"] = {
+            "policies_analysed": v4_policy["policies_analysed"],
+            "policies_significant": v4_policy["policies_significant_p_lt_005"],
+            "significant_policies": [
+                {"id": r["id"], "name": r["name"],
+                 "effective_date": r["effective_date"],
+                 "step_pct": r["step_magnitude_high_minus_low_pct"],
+                 "p_value": r["permutation_p_value"]}
+                for r in v4_policy["per_policy"]
+                if r["permutation_p_value"] < 0.05
+            ],
+        }
+
     # ----- CPI (V3-0 T4) — full monthly series, aggregated to YEAR for the UI ----
     print(f"  loading {CPI_CSV.name} (aggregating to year) ...")
     import csv
@@ -268,6 +308,52 @@ def main():
                     if V3_DASHBOARD.exists() else None)
     if v3_dashboard is not None:
         print(f"  v3_dashboard: {v3_dashboard['n_panels']} panels")
+
+    # ----- V4 per-outcode enrichments (investor share, accessibility, Ofsted) ----
+    import csv as _csv
+    v4_investor = {}  # {outcode: {year: share}}
+    if V4_INVESTOR_SHARE_CSV.exists():
+        with V4_INVESTOR_SHARE_CSV.open() as f:
+            for r in _csv.DictReader(f):
+                v4_investor.setdefault(r["outcode"], {})[r["year"]] = float(r["investor_share_pct"])
+        print(f"  v4 investor_share: {len(v4_investor)} outcodes")
+
+    v4_accessibility = {}  # {outcode: score}
+    if V4_JOBS_ACCESSIBILITY_CSV.exists():
+        with V4_JOBS_ACCESSIBILITY_CSV.open() as f:
+            for r in _csv.DictReader(f):
+                v4_accessibility[r["outcode"]] = {
+                    "score": float(r["accessibility_score"]),
+                    "rank": int(r["rank_in_m25"]),
+                    "best_destination": r["best_destination"],
+                    "best_destination_minutes": float(r["best_destination_minutes"]),
+                }
+        print(f"  v4 jobs_accessibility: {len(v4_accessibility)} outcodes")
+
+    v4_ofsted = {}  # {outcode: mean_quality + counts}
+    if V4_OFSTED_CSV.exists():
+        with V4_OFSTED_CSV.open() as f:
+            for r in _csv.DictReader(f):
+                v4_ofsted[r["outcode"]] = {
+                    "mean_quality_score": float(r["mean_quality_score"]),
+                    "n_schools": int(r["n_schools_total"]),
+                    "pct_outstanding": float(r["pct_outstanding"]),
+                    "pct_good_plus": float(r["pct_good_plus"]),
+                }
+        print(f"  v4 ofsted: {len(v4_ofsted)} outcodes")
+
+    # Merge V4 enrichments into per-outcode payload
+    for oc, rec in outcodes_payload.items():
+        if oc in v4_investor:
+            # Last 3 years' mean as a stable signal
+            yrs = sorted(v4_investor[oc].keys())[-3:]
+            if yrs:
+                rec["investor_share_recent"] = round(
+                    sum(v4_investor[oc][y] for y in yrs) / len(yrs), 1)
+        if oc in v4_accessibility:
+            rec["jobs_accessibility"] = v4_accessibility[oc]
+        if oc in v4_ofsted:
+            rec["ofsted"] = v4_ofsted[oc]
 
     # ----- assemble payload -----
     payload = {
