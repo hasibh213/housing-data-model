@@ -1,0 +1,3585 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-05-28T01:42:40Z",
+  "test_specification": {
+    "anchor": "announcement_date",
+    "window_years": 3,
+    "n_permutations": 1000,
+    "n_events_required": 4,
+    "individual_significance_threshold": 0.05,
+    "preregistered": true,
+    "notes": "Single pre-registered hypothesis; no AIC race across candidate dates. See V3 design doc D3 narrowed + outside-voice T2 for rationale."
+  },
+  "events_analysed": 6,
+  "events_passing": 0,
+  "median_step_pct_across_events": 1.0576497220187497,
+  "overall_pass": false,
+  "per_event": [
+    {
+      "id": "dlr-woolwich-arsenal",
+      "name": "DLR Woolwich Arsenal extension",
+      "kind": "new-station",
+      "announce_date": "2003-01-01",
+      "credibility_trigger_date": "2004-06-01",
+      "opening_date": "2009-01-10",
+      "tfl_ttwa": "outer_east",
+      "n_treated_outcodes_total": 3,
+      "n_treated_outcodes_pt_pass": 2,
+      "n_treated_outcodes_individually_significant": 0,
+      "median_step_magnitude_log": 0.012531662942470531,
+      "median_step_magnitude_pct": 1.2610513261474,
+      "plurality_significant": 0.0,
+      "event_passes": false,
+      "per_outcode": [
+        {
+          "treated_outcode": "SE18",
+          "weight": 0.8138877715037878,
+          "matched_control": "SE20",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.41519485538453704,
+            "slope_diff": 0.006100862287921821
+          },
+          "did_step": {
+            "step_magnitude": 0.012531662942470531,
+            "step_magnitude_pct": 1.2610513261474,
+            "p_value": 0.5514485514485514,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE7",
+          "weight": 0.03593967143920842,
+          "matched_control": "UB1",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.4024417140764238,
+            "slope_diff": -0.006809565100929719
+          },
+          "did_step": {
+            "step_magnitude": -0.07245646841994736,
+            "step_magnitude_pct": -6.9893765226967215,
+            "p_value": 0.017982017982017984,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE28",
+          "weight": 0.023994915136959456,
+          "matched_control": "SE25",
+          "parallel_trends": {
+            "passes": 0.0,
+            "p_value": 6.717290586566449e-05,
+            "slope_diff": 0.02696991482896187
+          },
+          "did_step": {
+            "step_magnitude": -0.015017758037649265,
+            "step_magnitude_pct": -1.4905553896523926,
+            "p_value": 0.5034965034965035,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        }
+      ]
+    },
+    {
+      "id": "ell-phase-1",
+      "name": "East London Line / Overground extension, phase 1",
+      "kind": "mixed",
+      "announce_date": "2005-01-01",
+      "credibility_trigger_date": "2006-09-01",
+      "opening_date": "2010-05-23",
+      "tfl_ttwa": "inner_south",
+      "n_treated_outcodes_total": 39,
+      "n_treated_outcodes_pt_pass": 26,
+      "n_treated_outcodes_individually_significant": 0,
+      "median_step_magnitude_log": 0.009213401900223052,
+      "median_step_magnitude_pct": 0.9255975937633165,
+      "plurality_significant": 0.0,
+      "event_passes": false,
+      "per_outcode": [
+        {
+          "treated_outcode": "SE26",
+          "weight": 0.9916562015893968,
+          "matched_control": "N15",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.13386078792644662,
+            "slope_diff": -0.006603018701403642
+          },
+          "did_step": {
+            "step_magnitude": -0.01814771413205607,
+            "step_magnitude_pct": -1.7984035991546965,
+            "p_value": 0.3886113886113886,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE23",
+          "weight": 0.9310113388301855,
+          "matched_control": "SE13",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.1501361157844483,
+            "slope_diff": -0.006564531940602561
+          },
+          "did_step": {
+            "step_magnitude": 0.02328295266851656,
+            "step_magnitude_pct": 2.3556116511541436,
+            "p_value": 0.22777222777222778,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "E8",
+          "weight": 0.7858403146505545,
+          "matched_control": "WC1H",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.13341374714801946,
+            "slope_diff": 0.012160476458210941
+          },
+          "did_step": {
+            "step_magnitude": -0.0019204297563720635,
+            "step_magnitude_pct": -0.19185869110213138,
+            "p_value": 0.967032967032967,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC2A",
+          "weight": 0.7715666009156893,
+          "matched_control": "EC2Y",
+          "parallel_trends": {
+            "passes": 0.0,
+            "p_value": 0.01015325662410027,
+            "slope_diff": 0.03562126885962714
+          },
+          "did_step": {
+            "step_magnitude": -0.3089352002896322,
+            "step_magnitude_pct": -26.57716537310345,
+            "p_value": 0.000999000999000999,
+            "passes": false,
+            "n_obs_pre": 32,
+            "n_obs_post": 36
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "E2",
+          "weight": 0.6727363174773209,
+          "matched_control": "SE4",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.18414937067235204,
+            "slope_diff": 0.007093827820708489
+          },
+          "did_step": {
+            "step_magnitude": 0.016555880950466416,
+            "step_magnitude_pct": 1.6693689008355328,
+            "p_value": 0.5204795204795205,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC2M",
+          "weight": 0.6377307252306158,
+          "matched_control": "EC3N",
+          "parallel_trends": {
+            "passes": false,
+            "p_value": NaN,
+            "slope_diff": NaN
+          },
+          "did_step": {
+            "step_magnitude": NaN,
+            "step_magnitude_pct": NaN,
+            "p_value": NaN,
+            "passes": false,
+            "n_obs_pre": 0,
+            "n_obs_post": 0
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC3A",
+          "weight": 0.588779287674659,
+          "matched_control": "N6",
+          "parallel_trends": {
+            "passes": 0.0,
+            "p_value": 0.007729081357463086,
+            "slope_diff": 0.05988715469809249
+          },
+          "did_step": {
+            "step_magnitude": -0.06595687428060354,
+            "step_magnitude_pct": -6.382876352087575,
+            "p_value": 0.3996003996003996,
+            "passes": false,
+            "n_obs_pre": 11,
+            "n_obs_post": 11
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC1Y",
+          "weight": 0.4804676791816246,
+          "matched_control": "SW12",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.8718041490764343,
+            "slope_diff": 0.0019072844985843478
+          },
+          "did_step": {
+            "step_magnitude": 0.032567156481756405,
+            "step_magnitude_pct": 3.3103270395311357,
+            "p_value": 0.5554445554445554,
+            "passes": false,
+            "n_obs_pre": 34,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "E1",
+          "weight": 0.4435644026920147,
+          "matched_control": "E18",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.7206944530485959,
+            "slope_diff": 0.0025161128012252607
+          },
+          "did_step": {
+            "step_magnitude": -0.03897360297773819,
+            "step_magnitude_pct": -3.822390316367541,
+            "p_value": 0.2727272727272727,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC3N",
+          "weight": 0.42393632638813383,
+          "matched_control": "EC2M",
+          "parallel_trends": {
+            "passes": false,
+            "p_value": NaN,
+            "slope_diff": NaN
+          },
+          "did_step": {
+            "step_magnitude": NaN,
+            "step_magnitude_pct": NaN,
+            "p_value": NaN,
+            "passes": false,
+            "n_obs_pre": 0,
+            "n_obs_post": 0
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC2Y",
+          "weight": 0.39602426256618456,
+          "matched_control": "EC2A",
+          "parallel_trends": {
+            "passes": 0.0,
+            "p_value": 0.010153256616069806,
+            "slope_diff": -0.03562126885965105
+          },
+          "did_step": {
+            "step_magnitude": 0.3089352002896322,
+            "step_magnitude_pct": 36.19741121159004,
+            "p_value": 0.000999000999000999,
+            "passes": true,
+            "n_obs_pre": 32,
+            "n_obs_post": 36
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "N1",
+          "weight": 0.34286541384190233,
+          "matched_control": "SE1",
+          "parallel_trends": {
+            "passes": 0.0,
+            "p_value": 0.0052264887914734715,
+            "slope_diff": -0.014610530900015281
+          },
+          "did_step": {
+            "step_magnitude": 0.08813805979161032,
+            "step_magnitude_pct": 9.213889208816761,
+            "p_value": 0.000999000999000999,
+            "passes": true,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC3R",
+          "weight": 0.29701599067385664,
+          "matched_control": "EC4R",
+          "parallel_trends": {
+            "passes": false,
+            "p_value": NaN,
+            "slope_diff": NaN
+          },
+          "did_step": {
+            "step_magnitude": NaN,
+            "step_magnitude_pct": NaN,
+            "p_value": NaN,
+            "passes": false,
+            "n_obs_pre": 0,
+            "n_obs_post": 0
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC1V",
+          "weight": 0.27047492860686406,
+          "matched_control": "KT21",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.39643773123509285,
+            "slope_diff": 0.006853351333211973
+          },
+          "did_step": {
+            "step_magnitude": -0.026578781937269667,
+            "step_magnitude_pct": -2.622867477790447,
+            "p_value": 0.5384615384615384,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE20",
+          "weight": 0.23114823775977292,
+          "matched_control": "SE18",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.38926824998069787,
+            "slope_diff": -0.00450502156528464
+          },
+          "did_step": {
+            "step_magnitude": 0.009213401900223052,
+            "step_magnitude_pct": 0.9255975937633165,
+            "p_value": 0.7152847152847153,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC4R",
+          "weight": 0.21086434182263802,
+          "matched_control": "EC3R",
+          "parallel_trends": {
+            "passes": false,
+            "p_value": NaN,
+            "slope_diff": NaN
+          },
+          "did_step": {
+            "step_magnitude": NaN,
+            "step_magnitude_pct": NaN,
+            "p_value": NaN,
+            "passes": false,
+            "n_obs_pre": 0,
+            "n_obs_post": 0
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "N5",
+          "weight": 0.18582898563365297,
+          "matched_control": "W5",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.3034755593279248,
+            "slope_diff": -0.005329633884084073
+          },
+          "did_step": {
+            "step_magnitude": 0.023387577783454586,
+            "step_magnitude_pct": 2.366321179020714,
+            "p_value": 0.4435564435564436,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC1M",
+          "weight": 0.16362916143541106,
+          "matched_control": "W1N",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.51948842482891,
+            "slope_diff": -0.02270089499429318
+          },
+          "did_step": {
+            "step_magnitude": 0.37020518088350113,
+            "step_magnitude_pct": 44.80316926069514,
+            "p_value": 0.3876123876123876,
+            "passes": false,
+            "n_obs_pre": 10,
+            "n_obs_post": 6
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "N16",
+          "weight": 0.16273264896165976,
+          "matched_control": "SW17",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.3884150943735807,
+            "slope_diff": -0.0038922647413562805
+          },
+          "did_step": {
+            "step_magnitude": -0.04142218739743783,
+            "step_magnitude_pct": -4.057601228556839,
+            "p_value": 0.05194805194805195,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "E1W",
+          "weight": 0.15557129467891231,
+          "matched_control": "TW11",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.13943245840044605,
+            "slope_diff": -0.009154936191386706
+          },
+          "did_step": {
+            "step_magnitude": 0.016066804951975378,
+            "step_magnitude_pct": 1.6196570101615793,
+            "p_value": 0.6363636363636364,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC4M",
+          "weight": 0.14097175921175326,
+          "matched_control": "WC1E",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.3709893938543152,
+            "slope_diff": 0.042817023939478095
+          },
+          "did_step": {
+            "step_magnitude": 0.04388667022060032,
+            "step_magnitude_pct": 4.486393397912214,
+            "p_value": 0.8891108891108891,
+            "passes": false,
+            "n_obs_pre": 7,
+            "n_obs_post": 8
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC1A",
+          "weight": 0.12369601963557847,
+          "matched_control": "W1P",
+          "parallel_trends": {
+            "passes": false,
+            "p_value": NaN,
+            "slope_diff": NaN
+          },
+          "did_step": {
+            "step_magnitude": NaN,
+            "step_magnitude_pct": NaN,
+            "p_value": NaN,
+            "passes": false,
+            "n_obs_pre": 0,
+            "n_obs_post": 0
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC4V",
+          "weight": 0.10629372052475186,
+          "matched_control": "EC1R",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.45512567449133634,
+            "slope_diff": -0.01358481681632444
+          },
+          "did_step": {
+            "step_magnitude": 0.0336919393513873,
+            "step_magnitude_pct": 3.4265941009828493,
+            "p_value": 0.7132867132867133,
+            "passes": false,
+            "n_obs_pre": 34,
+            "n_obs_post": 27
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE22",
+          "weight": 0.1003458988684047,
+          "matched_control": "E2",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.929983572355533,
+            "slope_diff": -0.00043548501736720766
+          },
+          "did_step": {
+            "step_magnitude": -0.014959318954650386,
+            "step_magnitude_pct": -1.4847984198282593,
+            "p_value": 0.4855144855144855,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "E5",
+          "weight": 0.09356275678097756,
+          "matched_control": "SE7",
+          "parallel_trends": {
+            "passes": 0.0,
+            "p_value": 0.0068315098913542815,
+            "slope_diff": 0.01571833057036219
+          },
+          "did_step": {
+            "step_magnitude": -0.0454559012441262,
+            "step_magnitude_pct": -4.4438259273245855,
+            "p_value": 0.12987012987012986,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "E9",
+          "weight": 0.07147166337432873,
+          "matched_control": "E5",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.6409806971722127,
+            "slope_diff": -0.00229649174739698
+          },
+          "did_step": {
+            "step_magnitude": 0.010004298509078628,
+            "step_magnitude_pct": 1.00545088033126,
+            "p_value": 0.7372627372627373,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC1R",
+          "weight": 0.06897140439473316,
+          "matched_control": "EC4V",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.4551256744817185,
+            "slope_diff": 0.013584816816326617
+          },
+          "did_step": {
+            "step_magnitude": -0.0336919393513873,
+            "step_magnitude_pct": -3.3130686848657387,
+            "p_value": 0.7132867132867133,
+            "passes": false,
+            "n_obs_pre": 34,
+            "n_obs_post": 27
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC1N",
+          "weight": 0.059767378959964416,
+          "matched_control": "TW10",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.8892744792690956,
+            "slope_diff": -0.0020708075628862945
+          },
+          "did_step": {
+            "step_magnitude": 0.0924154701190152,
+            "step_magnitude_pct": 9.682042354177401,
+            "p_value": 0.18181818181818182,
+            "passes": false,
+            "n_obs_pre": 35,
+            "n_obs_post": 35
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC4A",
+          "weight": 0.04964324419927619,
+          "matched_control": "KT20",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.6515347834311034,
+            "slope_diff": -0.0083183289474562
+          },
+          "did_step": {
+            "step_magnitude": 0.0765603709375815,
+            "step_magnitude_pct": 7.956736286376098,
+            "p_value": 0.4165834165834166,
+            "passes": false,
+            "n_obs_pre": 26,
+            "n_obs_post": 34
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE21",
+          "weight": 0.049066103186563056,
+          "matched_control": "BR7",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.7032092840306094,
+            "slope_diff": 0.003125823882302905
+          },
+          "did_step": {
+            "step_magnitude": 0.011014749047272235,
+            "step_magnitude_pct": 1.1075634737080842,
+            "p_value": 0.8201798201798202,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE19",
+          "weight": 0.042706400861681405,
+          "matched_control": "E13",
+          "parallel_trends": {
+            "passes": 0.0,
+            "p_value": 0.03738309008356322,
+            "slope_diff": -0.010009640770133095
+          },
+          "did_step": {
+            "step_magnitude": 0.015597531502113347,
+            "step_magnitude_pct": 1.5719807906095618,
+            "p_value": 0.45054945054945056,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE6",
+          "weight": 0.03844457461776171,
+          "matched_control": "WD18",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.15145259578662107,
+            "slope_diff": -0.005596998157511898
+          },
+          "did_step": {
+            "step_magnitude": 0.013470144249109998,
+            "step_magnitude_pct": 1.3561275365525427,
+            "p_value": 0.42857142857142855,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC4Y",
+          "weight": 0.03232284464345827,
+          "matched_control": "SW1Y",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.07954542715115731,
+            "slope_diff": -0.07864931007863638
+          },
+          "did_step": {
+            "step_magnitude": -0.0009044648103493924,
+            "step_magnitude_pct": -0.09040559053421493,
+            "p_value": 1.0,
+            "passes": false,
+            "n_obs_pre": 12,
+            "n_obs_post": 16
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE4",
+          "weight": 0.024718573675572057,
+          "matched_control": "SE15",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.6335212843313214,
+            "slope_diff": -0.0023742367606568483
+          },
+          "did_step": {
+            "step_magnitude": 0.007821972561003095,
+            "step_magnitude_pct": 0.7852644106884465,
+            "p_value": 0.7342657342657343,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "WC1X",
+          "weight": 0.020451530320250655,
+          "matched_control": "RM4",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.4438358903813353,
+            "slope_diff": 0.011219122850431954
+          },
+          "did_step": {
+            "step_magnitude": -0.14884214115546393,
+            "step_magnitude_pct": -13.829486806061187,
+            "p_value": 0.1008991008991009,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "WC1R",
+          "weight": 0.017043901965850077,
+          "matched_control": "W1F",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.8836018954191336,
+            "slope_diff": -0.0036427829166260205
+          },
+          "did_step": {
+            "step_magnitude": -0.545022403872709,
+            "step_magnitude_pct": -42.0171207216139,
+            "p_value": 0.011988011988011988,
+            "passes": false,
+            "n_obs_pre": 16,
+            "n_obs_post": 22
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE1",
+          "weight": 0.013460153409103797,
+          "matched_control": "N1",
+          "parallel_trends": {
+            "passes": 0.0,
+            "p_value": 0.005226488791511663,
+            "slope_diff": 0.014610530900002725
+          },
+          "did_step": {
+            "step_magnitude": -0.08813805979161032,
+            "step_magnitude_pct": -8.43655443054484,
+            "p_value": 0.000999000999000999,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "WC1V",
+          "weight": 0.013334707125237499,
+          "matched_control": "W1S",
+          "parallel_trends": {
+            "passes": false,
+            "p_value": NaN,
+            "slope_diff": NaN
+          },
+          "did_step": {
+            "step_magnitude": -0.1405341762543085,
+            "step_magnitude_pct": -13.110603111591823,
+            "p_value": 0.8121878121878122,
+            "passes": false,
+            "n_obs_pre": 7,
+            "n_obs_post": 7
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "BR3",
+          "weight": 0.012053043493205153,
+          "matched_control": "SW9",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.7577628680032931,
+            "slope_diff": -0.0015078505381149162
+          },
+          "did_step": {
+            "step_magnitude": -0.026785043122759276,
+            "step_magnitude_pct": -2.6429505293358413,
+            "p_value": 0.23776223776223776,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        }
+      ]
+    },
+    {
+      "id": "overground-south-london",
+      "name": "Overground orbital \u2014 South London Line section",
+      "kind": "service-upgrade",
+      "announce_date": "2010-01-01",
+      "credibility_trigger_date": "2011-04-01",
+      "opening_date": "2012-12-09",
+      "tfl_ttwa": "inner_south",
+      "n_treated_outcodes_total": 19,
+      "n_treated_outcodes_pt_pass": 19,
+      "n_treated_outcodes_individually_significant": 5,
+      "median_step_magnitude_log": 0.00440342007972511,
+      "median_step_magnitude_pct": 0.4413129380069325,
+      "plurality_significant": 0.2631578947368421,
+      "event_passes": false,
+      "per_outcode": [
+        {
+          "treated_outcode": "SE15",
+          "weight": 0.9369613411040688,
+          "matched_control": "SE4",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.7460615120609577,
+            "slope_diff": -0.0012717998981839375
+          },
+          "did_step": {
+            "step_magnitude": 0.00440342007972511,
+            "step_magnitude_pct": 0.4413129380069325,
+            "p_value": 0.8891108891108891,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW4",
+          "weight": 0.8252782770340921,
+          "matched_control": "SW15",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.914166194165182,
+            "slope_diff": -0.0003435897453794015
+          },
+          "did_step": {
+            "step_magnitude": -0.017107056070378733,
+            "step_magnitude_pct": -1.6961561230880107,
+            "p_value": 0.5524475524475524,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE5",
+          "weight": 0.8172711646251963,
+          "matched_control": "UB4",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.7305243951147573,
+            "slope_diff": 0.0013506130745876944
+          },
+          "did_step": {
+            "step_magnitude": 0.1231054206439511,
+            "step_magnitude_pct": 13.10036457956496,
+            "p_value": 0.000999000999000999,
+            "passes": true,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": true
+        },
+        {
+          "treated_outcode": "SW8",
+          "weight": 0.6934257802899587,
+          "matched_control": "SE24",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.32402191772864763,
+            "slope_diff": 0.004963169610598739
+          },
+          "did_step": {
+            "step_magnitude": -0.0869857086399064,
+            "step_magnitude_pct": -8.330980371077157,
+            "p_value": 0.11688311688311688,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW9",
+          "weight": 0.4708623067900842,
+          "matched_control": "BR3",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.951671545119575,
+            "slope_diff": 0.00025230274773565815
+          },
+          "did_step": {
+            "step_magnitude": -0.0005394051733190412,
+            "step_magnitude_pct": -0.05392597205023941,
+            "p_value": 0.9820179820179821,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE14",
+          "weight": 0.45540172056680067,
+          "matched_control": "E13",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.7852610237080513,
+            "slope_diff": -0.0011819559659045013
+          },
+          "did_step": {
+            "step_magnitude": 0.18522088117539556,
+            "step_magnitude_pct": 20.34842377847772,
+            "p_value": 0.000999000999000999,
+            "passes": true,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": true
+        },
+        {
+          "treated_outcode": "SE24",
+          "weight": 0.27475470785481365,
+          "matched_control": "SW17",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.6304824330330621,
+            "slope_diff": -0.002023129306294587
+          },
+          "did_step": {
+            "step_magnitude": 0.08157582602977716,
+            "step_magnitude_pct": 8.499548536492195,
+            "p_value": 0.054945054945054944,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE22",
+          "weight": 0.19242270410346102,
+          "matched_control": "E8",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.2871102520458537,
+            "slope_diff": 0.004508389101101814
+          },
+          "did_step": {
+            "step_magnitude": 0.006479040887989701,
+            "step_magnitude_pct": 0.6500075276420159,
+            "p_value": 0.8891108891108891,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW2",
+          "weight": 0.1486448050064307,
+          "matched_control": "N22",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.924471654623841,
+            "slope_diff": 0.0003610581851395992
+          },
+          "did_step": {
+            "step_magnitude": 0.024154843795199984,
+            "step_magnitude_pct": 2.4448935170964248,
+            "p_value": 0.38461538461538464,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW11",
+          "weight": 0.0944396234244881,
+          "matched_control": "W9",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.816114830225956,
+            "slope_diff": -0.0007379629760197808
+          },
+          "did_step": {
+            "step_magnitude": -0.002976922548737616,
+            "step_magnitude_pct": -0.2972495908484918,
+            "p_value": 0.926073926073926,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE4",
+          "weight": 0.09047890551163,
+          "matched_control": "SE15",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.7460615120629024,
+            "slope_diff": 0.0012717998981738572
+          },
+          "did_step": {
+            "step_magnitude": -0.00440342007972511,
+            "step_magnitude_pct": -0.4393739240339367,
+            "p_value": 0.8891108891108891,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE17",
+          "weight": 0.08237265965711293,
+          "matched_control": "IG1",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.9357994604553985,
+            "slope_diff": 0.00035931535737884285
+          },
+          "did_step": {
+            "step_magnitude": 0.11658846087865359,
+            "step_magnitude_pct": 12.36569057480299,
+            "p_value": 0.000999000999000999,
+            "passes": true,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": true
+        },
+        {
+          "treated_outcode": "SE8",
+          "weight": 0.06939164968535108,
+          "matched_control": "SE19",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.620314340258348,
+            "slope_diff": 0.002401328718049821
+          },
+          "did_step": {
+            "step_magnitude": 0.07081770464854707,
+            "step_magnitude_pct": 7.338553483879884,
+            "p_value": 0.04995004995004995,
+            "passes": true,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": true
+        },
+        {
+          "treated_outcode": "SW1P",
+          "weight": 0.06724271250720938,
+          "matched_control": "W1D",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.8930938970463442,
+            "slope_diff": -0.001670099619066169
+          },
+          "did_step": {
+            "step_magnitude": 0.09159577840961186,
+            "step_magnitude_pct": 9.592173730703891,
+            "p_value": 0.7972027972027972,
+            "passes": false,
+            "n_obs_pre": 21,
+            "n_obs_post": 14
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW1V",
+          "weight": 0.06375101225932048,
+          "matched_control": "TW9",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.9113336795403764,
+            "slope_diff": -0.0004493196422290443
+          },
+          "did_step": {
+            "step_magnitude": 0.09437940837484916,
+            "step_magnitude_pct": 9.897662776427808,
+            "p_value": 0.04695304695304695,
+            "passes": true,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": true
+        },
+        {
+          "treated_outcode": "SW12",
+          "weight": 0.04815751157187512,
+          "matched_control": "EC1Y",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.9350745158248506,
+            "slope_diff": -0.0005512046098407006
+          },
+          "did_step": {
+            "step_magnitude": -0.1049809977301687,
+            "step_magnitude_pct": -9.965836904167203,
+            "p_value": 0.2007992007992008,
+            "passes": false,
+            "n_obs_pre": 31,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE16",
+          "weight": 0.03159594710141565,
+          "matched_control": "HA4",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.8537708547749259,
+            "slope_diff": 0.0006372611657236384
+          },
+          "did_step": {
+            "step_magnitude": -0.021954830989640694,
+            "step_magnitude_pct": -2.1715577807541853,
+            "p_value": 0.4095904095904096,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE11",
+          "weight": 0.026797394930046268,
+          "matched_control": "N19",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.988031178636906,
+            "slope_diff": 7.300372616072456e-05
+          },
+          "did_step": {
+            "step_magnitude": -0.060200271974848577,
+            "step_magnitude_pct": -5.842405657344251,
+            "p_value": 0.2037962037962038,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW1W",
+          "weight": 0.012921579552885587,
+          "matched_control": "W1J",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.6989565282240449,
+            "slope_diff": -0.0036279853238200374
+          },
+          "did_step": {
+            "step_magnitude": -0.040813963503423534,
+            "step_magnitude_pct": -3.9992290192882862,
+            "p_value": 0.7922077922077922,
+            "passes": false,
+            "n_obs_pre": 32,
+            "n_obs_post": 32
+          },
+          "contributes": false
+        }
+      ]
+    },
+    {
+      "id": "northern-line-battersea",
+      "name": "Northern Line extension to Battersea",
+      "kind": "new-station",
+      "announce_date": "2010-11-01",
+      "credibility_trigger_date": "2012-12-01",
+      "opening_date": "2021-09-20",
+      "tfl_ttwa": "inner_south",
+      "n_treated_outcodes_total": 21,
+      "n_treated_outcodes_pt_pass": 21,
+      "n_treated_outcodes_individually_significant": 3,
+      "median_step_magnitude_log": 0.011826805314551075,
+      "median_step_magnitude_pct": 1.189701850274183,
+      "plurality_significant": 0.14285714285714285,
+      "event_passes": false,
+      "per_outcode": [
+        {
+          "treated_outcode": "SW1P",
+          "weight": 0.7593409806196606,
+          "matched_control": "W1D",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.47742346485185005,
+            "slope_diff": -0.008205917862229344
+          },
+          "did_step": {
+            "step_magnitude": 0.06407166006692838,
+            "step_magnitude_pct": 6.616879775149798,
+            "p_value": 0.8751248751248751,
+            "passes": false,
+            "n_obs_pre": 17,
+            "n_obs_post": 18
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW8",
+          "weight": 0.7151948466055277,
+          "matched_control": "SE24",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.43430059577583546,
+            "slope_diff": 0.00376734133252135
+          },
+          "did_step": {
+            "step_magnitude": -0.0951424204854891,
+            "step_magnitude_pct": -9.075656964434797,
+            "p_value": 0.07792207792207792,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW1V",
+          "weight": 0.565801888442528,
+          "matched_control": "TW9",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.5302059905334509,
+            "slope_diff": 0.0024098117617490063
+          },
+          "did_step": {
+            "step_magnitude": 0.051366400520835034,
+            "step_magnitude_pct": 5.270853558484534,
+            "p_value": 0.3006993006993007,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE11",
+          "weight": 0.4625905418386932,
+          "matched_control": "N19",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.8905471122448028,
+            "slope_diff": -0.0006212124858059755
+          },
+          "did_step": {
+            "step_magnitude": 0.011826805314551075,
+            "step_magnitude_pct": 1.189701850274183,
+            "p_value": 0.8031968031968032,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW1W",
+          "weight": 0.27540995936572843,
+          "matched_control": "W1J",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.5697837839068831,
+            "slope_diff": -0.00486969702209718
+          },
+          "did_step": {
+            "step_magnitude": -0.1436009451477324,
+            "step_magnitude_pct": -13.37666462801913,
+            "p_value": 0.4035964035964036,
+            "passes": false,
+            "n_obs_pre": 32,
+            "n_obs_post": 30
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW1H",
+          "weight": 0.25383463026998543,
+          "matched_control": "SW1E",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.5732216316301209,
+            "slope_diff": 0.009559861866114574
+          },
+          "did_step": {
+            "step_magnitude": -0.48084409073910217,
+            "step_magnitude_pct": -38.173869714816874,
+            "p_value": 0.11788211788211789,
+            "passes": false,
+            "n_obs_pre": 22,
+            "n_obs_post": 28
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW1E",
+          "weight": 0.20975430420855729,
+          "matched_control": "SW1H",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.5732216316484542,
+            "slope_diff": -0.009559861866104353
+          },
+          "did_step": {
+            "step_magnitude": 0.48084409073910217,
+            "step_magnitude_pct": 61.74390915092643,
+            "p_value": 0.11788211788211789,
+            "passes": false,
+            "n_obs_pre": 22,
+            "n_obs_post": 28
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW11",
+          "weight": 0.20105045053691972,
+          "matched_control": "W9",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.8870262305989427,
+            "slope_diff": -0.0004287851942081081
+          },
+          "did_step": {
+            "step_magnitude": -0.024797502092229425,
+            "step_magnitude_pct": -2.449256975721603,
+            "p_value": 0.4515484515484515,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW9",
+          "weight": 0.16573613661823478,
+          "matched_control": "BR3",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.7405252332780159,
+            "slope_diff": -0.0013341414450277953
+          },
+          "did_step": {
+            "step_magnitude": 0.04766780769728814,
+            "step_magnitude_pct": 4.8822186791027455,
+            "p_value": 0.06793206793206794,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW3",
+          "weight": 0.14880864667320556,
+          "matched_control": "WC2E",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.36932462382551723,
+            "slope_diff": 0.009826549838561457
+          },
+          "did_step": {
+            "step_magnitude": -0.4280494742202755,
+            "step_magnitude_pct": -34.822083226507615,
+            "p_value": 0.04495504495504495,
+            "passes": false,
+            "n_obs_pre": 18,
+            "n_obs_post": 25
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW4",
+          "weight": 0.11813120261136059,
+          "matched_control": "SW15",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.9278514258198429,
+            "slope_diff": -0.00028123053224608406
+          },
+          "did_step": {
+            "step_magnitude": -0.006119503460624419,
+            "step_magnitude_pct": -0.6100817435151118,
+            "p_value": 0.8611388611388612,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW1A",
+          "weight": 0.07494727312682888,
+          "matched_control": "WC2R",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.37045902314243273,
+            "slope_diff": 0.021520311590385192
+          },
+          "did_step": {
+            "step_magnitude": -0.2074280429303695,
+            "step_magnitude_pct": -18.732828285544844,
+            "p_value": 0.3946053946053946,
+            "passes": false,
+            "n_obs_pre": 6,
+            "n_obs_post": 8
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW1X",
+          "weight": 0.0667998729252502,
+          "matched_control": "W1K",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.9330265598758629,
+            "slope_diff": 0.0006727727971294463
+          },
+          "did_step": {
+            "step_magnitude": 0.20094373637288263,
+            "step_magnitude_pct": 22.255598445419245,
+            "p_value": 0.21878121878121878,
+            "passes": false,
+            "n_obs_pre": 35,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE17",
+          "weight": 0.05842702923688951,
+          "matched_control": "IG1",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.6255156568502929,
+            "slope_diff": 0.0021964633252103106
+          },
+          "did_step": {
+            "step_magnitude": 0.12003644074240127,
+            "step_magnitude_pct": 12.753793915032862,
+            "p_value": 0.002997002997002997,
+            "passes": true,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": true
+        },
+        {
+          "treated_outcode": "SW1Y",
+          "weight": 0.030218226518804004,
+          "matched_control": "SW13",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.9111648943382744,
+            "slope_diff": 0.0012345522447449297
+          },
+          "did_step": {
+            "step_magnitude": 0.4220845315389453,
+            "step_magnitude_pct": 52.513744144946514,
+            "p_value": 0.08291708291708291,
+            "passes": false,
+            "n_obs_pre": 25,
+            "n_obs_post": 27
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE5",
+          "weight": 0.02441282553102806,
+          "matched_control": "UB4",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.6921736472128042,
+            "slope_diff": 0.0015288380427078338
+          },
+          "did_step": {
+            "step_magnitude": 0.16992056495913055,
+            "step_magnitude_pct": 18.521070032055185,
+            "p_value": 0.000999000999000999,
+            "passes": true,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": true
+        },
+        {
+          "treated_outcode": "WC2N",
+          "weight": 0.021996399618125446,
+          "matched_control": "SW1Y",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.6889298977975922,
+            "slope_diff": -0.005886316524804961
+          },
+          "did_step": {
+            "step_magnitude": -0.5426039052234796,
+            "step_magnitude_pct": -41.876719494747405,
+            "p_value": 0.11588411588411589,
+            "passes": false,
+            "n_obs_pre": 14,
+            "n_obs_post": 24
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW10",
+          "weight": 0.020628328474893858,
+          "matched_control": "KT11",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.9840390588956782,
+            "slope_diff": -9.595717620429875e-05
+          },
+          "did_step": {
+            "step_magnitude": 0.12827389500531916,
+            "step_magnitude_pct": 13.686434152290783,
+            "p_value": 0.04095904095904096,
+            "passes": true,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": true
+        },
+        {
+          "treated_outcode": "W1J",
+          "weight": 0.014834505337012503,
+          "matched_control": "W8",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.9456269552531842,
+            "slope_diff": 0.0005211524350887599
+          },
+          "did_step": {
+            "step_magnitude": 0.15216139163191592,
+            "step_magnitude_pct": 16.434813731488894,
+            "p_value": 0.35564435564435565,
+            "passes": false,
+            "n_obs_pre": 32,
+            "n_obs_post": 30
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE1",
+          "weight": 0.012251576408707577,
+          "matched_control": "N1",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.7757602614049428,
+            "slope_diff": -0.0008992475046578088
+          },
+          "did_step": {
+            "step_magnitude": 0.00890694654531863,
+            "step_magnitude_pct": 0.8946731426576315,
+            "p_value": 0.7242757242757243,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW7",
+          "weight": 0.010411358290358476,
+          "matched_control": "SW1W",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.054160342809502326,
+            "slope_diff": 0.010784418726381815
+          },
+          "did_step": {
+            "step_magnitude": 0.027106033779399227,
+            "step_magnitude_pct": 2.747674423008517,
+            "p_value": 0.7772227772227772,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        }
+      ]
+    },
+    {
+      "id": "elizabeth-line-central",
+      "name": "Elizabeth Line \u2014 central section",
+      "kind": "service-upgrade",
+      "announce_date": "2007-07-26",
+      "credibility_trigger_date": "2007-10-04",
+      "opening_date": "2022-05-24",
+      "tfl_ttwa": "central",
+      "n_treated_outcodes_total": 79,
+      "n_treated_outcodes_pt_pass": 71,
+      "n_treated_outcodes_individually_significant": 8,
+      "median_step_magnitude_log": 0.09144311224443454,
+      "median_step_magnitude_pct": 9.57544399087209,
+      "plurality_significant": 0.11267605633802817,
+      "event_passes": false,
+      "per_outcode": [
+        {
+          "treated_outcode": "E14",
+          "weight": 0.9965126761095332,
+          "matched_control": "N2",
+          "parallel_trends": {
+            "passes": 0.0,
+            "p_value": 0.024731591392611163,
+            "slope_diff": 0.011220510682270647
+          },
+          "did_step": {
+            "step_magnitude": -0.15888853344965503,
+            "step_magnitude_pct": -14.69085551699294,
+            "p_value": 0.000999000999000999,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC1A",
+          "weight": 0.9961599941289727,
+          "matched_control": "W1P",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.5783167995406244,
+            "slope_diff": 0.010837259816437917
+          },
+          "did_step": {
+            "step_magnitude": NaN,
+            "step_magnitude_pct": NaN,
+            "p_value": NaN,
+            "passes": false,
+            "n_obs_pre": 0,
+            "n_obs_post": 0
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "E1",
+          "weight": 0.9745052205700754,
+          "matched_control": "E18",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.18299070467887346,
+            "slope_diff": -0.0069662201155312985
+          },
+          "did_step": {
+            "step_magnitude": 0.14159070256685968,
+            "step_magnitude_pct": 15.21049984024405,
+            "p_value": 0.000999000999000999,
+            "passes": true,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": true
+        },
+        {
+          "treated_outcode": "EC1M",
+          "weight": 0.9709813645146169,
+          "matched_control": "EC2A",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.5864889526232617,
+            "slope_diff": 0.007224196931311656
+          },
+          "did_step": {
+            "step_magnitude": -0.18412201578959506,
+            "step_magnitude_pct": -16.81656992847075,
+            "p_value": 0.052947052947052944,
+            "passes": false,
+            "n_obs_pre": 34,
+            "n_obs_post": 28
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC1N",
+          "weight": 0.9702953280259913,
+          "matched_control": "TW10",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.9011856442737831,
+            "slope_diff": -0.0012312956451708582
+          },
+          "did_step": {
+            "step_magnitude": 0.0682374807147814,
+            "step_magnitude_pct": 7.061952978244279,
+            "p_value": 0.3596403596403596,
+            "passes": false,
+            "n_obs_pre": 34,
+            "n_obs_post": 32
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "E16",
+          "weight": 0.9689234531049764,
+          "matched_control": "SE8",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.2859315617915068,
+            "slope_diff": 0.00634696460574922
+          },
+          "did_step": {
+            "step_magnitude": -0.04456394186504861,
+            "step_magnitude_pct": -4.358555678485942,
+            "p_value": 0.26673326673326675,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC2M",
+          "weight": 0.9635958989623801,
+          "matched_control": "EC3N",
+          "parallel_trends": {
+            "passes": false,
+            "p_value": NaN,
+            "slope_diff": NaN
+          },
+          "did_step": {
+            "step_magnitude": NaN,
+            "step_magnitude_pct": NaN,
+            "p_value": NaN,
+            "passes": false,
+            "n_obs_pre": 0,
+            "n_obs_post": 0
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE2",
+          "weight": 0.9451744831218012,
+          "matched_control": "IG11",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.6503042928708418,
+            "slope_diff": 0.0017183839477325385
+          },
+          "did_step": {
+            "step_magnitude": 0.029320148002798942,
+            "step_magnitude_pct": 2.975421546401935,
+            "p_value": 0.24575424575424576,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "WC2H",
+          "weight": 0.9442813150711815,
+          "matched_control": "W2",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.8437254239499283,
+            "slope_diff": -0.0017787343864612308
+          },
+          "did_step": {
+            "step_magnitude": 0.0008303885484143778,
+            "step_magnitude_pct": 0.08307334164365798,
+            "p_value": 0.996003996003996,
+            "passes": false,
+            "n_obs_pre": 34,
+            "n_obs_post": 35
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "W1D",
+          "weight": 0.9363064569265178,
+          "matched_control": "SW1P",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.3231865764280428,
+            "slope_diff": -0.014174509531632103
+          },
+          "did_step": {
+            "step_magnitude": 0.4551912269172986,
+            "step_magnitude_pct": 57.64748186315383,
+            "p_value": 0.061938061938061936,
+            "passes": false,
+            "n_obs_pre": 30,
+            "n_obs_post": 17
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "W1K",
+          "weight": 0.9318111229543162,
+          "matched_control": "SW7",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.774579273836953,
+            "slope_diff": -0.0027530460445125676
+          },
+          "did_step": {
+            "step_magnitude": 0.09144311224443454,
+            "step_magnitude_pct": 9.57544399087209,
+            "p_value": 0.46853146853146854,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 36
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC3A",
+          "weight": 0.9263277663821664,
+          "matched_control": "N6",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.3873103234068651,
+            "slope_diff": 0.012226663522671596
+          },
+          "did_step": {
+            "step_magnitude": NaN,
+            "step_magnitude_pct": NaN,
+            "p_value": NaN,
+            "passes": false,
+            "n_obs_pre": 9,
+            "n_obs_post": 5
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "WC1B",
+          "weight": 0.902626017402609,
+          "matched_control": "W1U",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.341961531754573,
+            "slope_diff": 0.01071453554277467
+          },
+          "did_step": {
+            "step_magnitude": -0.22790373598538788,
+            "step_magnitude_pct": -20.379909835829956,
+            "p_value": 0.11988011988011989,
+            "passes": false,
+            "n_obs_pre": 29,
+            "n_obs_post": 29
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC4A",
+          "weight": 0.8675857326495297,
+          "matched_control": "KT20",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.36694538323452397,
+            "slope_diff": -0.010852129975900323
+          },
+          "did_step": {
+            "step_magnitude": 0.16887333487295184,
+            "step_magnitude_pct": 18.39701616947751,
+            "p_value": 0.11388611388611389,
+            "passes": false,
+            "n_obs_pre": 30,
+            "n_obs_post": 23
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "W1F",
+          "weight": 0.8625685090056393,
+          "matched_control": "W1N",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.8103437412644441,
+            "slope_diff": 0.006967623398775003
+          },
+          "did_step": {
+            "step_magnitude": NaN,
+            "step_magnitude_pct": NaN,
+            "p_value": NaN,
+            "passes": false,
+            "n_obs_pre": 0,
+            "n_obs_post": 0
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "W1B",
+          "weight": 0.8623335018354955,
+          "matched_control": "WC1B",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.9956336656920557,
+            "slope_diff": -0.0001092457866057282
+          },
+          "did_step": {
+            "step_magnitude": 0.006294317357428636,
+            "step_magnitude_pct": 0.6314168200239445,
+            "p_value": 0.984015984015984,
+            "passes": false,
+            "n_obs_pre": 20,
+            "n_obs_post": 17
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "W1S",
+          "weight": 0.8566985442340973,
+          "matched_control": "WC2R",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.8841600182741678,
+            "slope_diff": -0.006336585130115502
+          },
+          "did_step": {
+            "step_magnitude": NaN,
+            "step_magnitude_pct": NaN,
+            "p_value": NaN,
+            "passes": false,
+            "n_obs_pre": 0,
+            "n_obs_post": 0
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "W1G",
+          "weight": 0.8499207042386374,
+          "matched_control": "W1B",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.7752016694885098,
+            "slope_diff": 0.004881450504382866
+          },
+          "did_step": {
+            "step_magnitude": 0.123806834591409,
+            "step_magnitude_pct": 13.17972258089457,
+            "p_value": 0.5734265734265734,
+            "passes": false,
+            "n_obs_pre": 26,
+            "n_obs_post": 23
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC1R",
+          "weight": 0.8482298156070782,
+          "matched_control": "EC4V",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.34818096122576825,
+            "slope_diff": 0.01152576465255764
+          },
+          "did_step": {
+            "step_magnitude": -0.10196981942505104,
+            "step_magnitude_pct": -9.694319396878381,
+            "p_value": 0.33166833166833165,
+            "passes": false,
+            "n_obs_pre": 27,
+            "n_obs_post": 27
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "W1U",
+          "weight": 0.8367340505429802,
+          "matched_control": "W1G",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.08773618982959142,
+            "slope_diff": -0.015486740260547003
+          },
+          "did_step": {
+            "step_magnitude": 0.0755577434804584,
+            "step_magnitude_pct": 7.848550142656019,
+            "p_value": 0.5264735264735265,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "WC2E",
+          "weight": 0.817685032059966,
+          "matched_control": "SW3",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.18059621850699759,
+            "slope_diff": 0.02062997768389723
+          },
+          "did_step": {
+            "step_magnitude": -0.2995711751733915,
+            "step_magnitude_pct": -25.886402994870995,
+            "p_value": 0.08691308691308691,
+            "passes": false,
+            "n_obs_pre": 24,
+            "n_obs_post": 20
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "W2",
+          "weight": 0.8162050777892543,
+          "matched_control": "WC2H",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.843725423950914,
+            "slope_diff": 0.0017787343864498683
+          },
+          "did_step": {
+            "step_magnitude": -0.0008303885484143778,
+            "step_magnitude_pct": -0.08300438712556257,
+            "p_value": 0.996003996003996,
+            "passes": false,
+            "n_obs_pre": 34,
+            "n_obs_post": 35
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "WC2B",
+          "weight": 0.8094082394536721,
+          "matched_control": "SW1E",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.5757720187418944,
+            "slope_diff": 0.01069876990665774
+          },
+          "did_step": {
+            "step_magnitude": 0.39181228835290066,
+            "step_magnitude_pct": 47.965993592853806,
+            "p_value": 0.060939060939060936,
+            "passes": false,
+            "n_obs_pre": 27,
+            "n_obs_post": 22
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC2A",
+          "weight": 0.8068403319524259,
+          "matched_control": "EC2Y",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.8811729221804696,
+            "slope_diff": 0.0014862312089976343
+          },
+          "did_step": {
+            "step_magnitude": 0.10424232125180347,
+            "step_magnitude_pct": 10.986936726709228,
+            "p_value": 0.24675324675324675,
+            "passes": false,
+            "n_obs_pre": 34,
+            "n_obs_post": 28
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE18",
+          "weight": 0.8005800616851448,
+          "matched_control": "SE20",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.4915906789073443,
+            "slope_diff": 0.0026309972790715683
+          },
+          "did_step": {
+            "step_magnitude": -0.0694979379223986,
+            "step_magnitude_pct": -6.713794298347442,
+            "p_value": 0.008991008991008992,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "WC1E",
+          "weight": 0.7985875843332823,
+          "matched_control": "EC4M",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.5150381655923388,
+            "slope_diff": -0.01895492928010707
+          },
+          "did_step": {
+            "step_magnitude": NaN,
+            "step_magnitude_pct": NaN,
+            "p_value": NaN,
+            "passes": false,
+            "n_obs_pre": 0,
+            "n_obs_post": 0
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "W1T",
+          "weight": 0.7933325478953365,
+          "matched_control": "SW6",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.7045254332730608,
+            "slope_diff": -0.0031485057438728095
+          },
+          "did_step": {
+            "step_magnitude": 0.043809756629975743,
+            "step_magnitude_pct": 4.47835728327175,
+            "p_value": 0.6393606393606394,
+            "passes": false,
+            "n_obs_pre": 35,
+            "n_obs_post": 33
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "WC1R",
+          "weight": 0.7674573250325059,
+          "matched_control": "W1F",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.12574095704867494,
+            "slope_diff": -0.026872634147826178
+          },
+          "did_step": {
+            "step_magnitude": 0.4777552221154264,
+            "step_magnitude_pct": 61.24507427919108,
+            "p_value": 0.016983016983016984,
+            "passes": true,
+            "n_obs_pre": 25,
+            "n_obs_post": 15
+          },
+          "contributes": true
+        },
+        {
+          "treated_outcode": "W1J",
+          "weight": 0.7555355021164291,
+          "matched_control": "W8",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.26354340996566505,
+            "slope_diff": 0.011384229384375917
+          },
+          "did_step": {
+            "step_magnitude": -0.13786864092748308,
+            "step_magnitude_pct": -12.878687402216048,
+            "p_value": 0.3096903096903097,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 33
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC4M",
+          "weight": 0.7443252232609372,
+          "matched_control": "WC1E",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.5150381656081748,
+            "slope_diff": 0.018954929280078713
+          },
+          "did_step": {
+            "step_magnitude": NaN,
+            "step_magnitude_pct": NaN,
+            "p_value": NaN,
+            "passes": false,
+            "n_obs_pre": 0,
+            "n_obs_post": 0
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "W1W",
+          "weight": 0.73710403986117,
+          "matched_control": "EC1Y",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.3551220308393588,
+            "slope_diff": 0.009399924645698882
+          },
+          "did_step": {
+            "step_magnitude": -0.008766727287159742,
+            "step_magnitude_pct": -0.8728411583023732,
+            "p_value": 0.9270729270729271,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 32
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC2Y",
+          "weight": 0.7289464387711052,
+          "matched_control": "EC1M",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.37316621538668127,
+            "slope_diff": -0.008710428140322564
+          },
+          "did_step": {
+            "step_magnitude": 0.036727449057829195,
+            "step_magnitude_pct": 3.7410235166144723,
+            "p_value": 0.5634365634365635,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 36
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC3N",
+          "weight": 0.7214701600356007,
+          "matched_control": "EC2M",
+          "parallel_trends": {
+            "passes": false,
+            "p_value": NaN,
+            "slope_diff": NaN
+          },
+          "did_step": {
+            "step_magnitude": NaN,
+            "step_magnitude_pct": NaN,
+            "p_value": NaN,
+            "passes": false,
+            "n_obs_pre": 0,
+            "n_obs_post": 0
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "WC1A",
+          "weight": 0.7176188878924872,
+          "matched_control": "NW11",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.4302399361727971,
+            "slope_diff": -0.012428363025521649
+          },
+          "did_step": {
+            "step_magnitude": 0.19128931208603403,
+            "step_magnitude_pct": 21.08097032939522,
+            "p_value": 0.15784215784215785,
+            "passes": false,
+            "n_obs_pre": 25,
+            "n_obs_post": 21
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "WC1V",
+          "weight": 0.717382243386532,
+          "matched_control": "W1S",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.8967553780653015,
+            "slope_diff": 0.007173854285388111
+          },
+          "did_step": {
+            "step_magnitude": NaN,
+            "step_magnitude_pct": NaN,
+            "p_value": NaN,
+            "passes": false,
+            "n_obs_pre": 0,
+            "n_obs_post": 0
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "WC2N",
+          "weight": 0.7047650506523281,
+          "matched_control": "SW1Y",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.3373692767280523,
+            "slope_diff": -0.019045882762590012
+          },
+          "did_step": {
+            "step_magnitude": 0.18498004149733407,
+            "step_magnitude_pct": 20.31944259288949,
+            "p_value": 0.4835164835164835,
+            "passes": false,
+            "n_obs_pre": 22,
+            "n_obs_post": 14
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC4Y",
+          "weight": 0.7001360539543655,
+          "matched_control": "EC1R",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.582030964836866,
+            "slope_diff": -0.008175762823492564
+          },
+          "did_step": {
+            "step_magnitude": -0.06131169126806332,
+            "step_magnitude_pct": -5.946996091619794,
+            "p_value": 0.7162837162837162,
+            "passes": false,
+            "n_obs_pre": 19,
+            "n_obs_post": 11
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC3R",
+          "weight": 0.6980655343985877,
+          "matched_control": "EC4R",
+          "parallel_trends": {
+            "passes": false,
+            "p_value": NaN,
+            "slope_diff": NaN
+          },
+          "did_step": {
+            "step_magnitude": NaN,
+            "step_magnitude_pct": NaN,
+            "p_value": NaN,
+            "passes": false,
+            "n_obs_pre": 0,
+            "n_obs_post": 0
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC1Y",
+          "weight": 0.6697108184306125,
+          "matched_control": "SW12",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.49318412684938706,
+            "slope_diff": -0.005649356816014049
+          },
+          "did_step": {
+            "step_magnitude": 0.11646288444340978,
+            "step_magnitude_pct": 12.35158097787188,
+            "p_value": 0.06893106893106893,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 32
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC1V",
+          "weight": 0.6674900264448654,
+          "matched_control": "KT21",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.6154295952628366,
+            "slope_diff": -0.00290580848669239
+          },
+          "did_step": {
+            "step_magnitude": 0.11244462858641116,
+            "step_magnitude_pct": 11.901029401550979,
+            "p_value": 0.023976023976023976,
+            "passes": true,
+            "n_obs_pre": 36,
+            "n_obs_post": 36
+          },
+          "contributes": true
+        },
+        {
+          "treated_outcode": "WC2R",
+          "weight": 0.6489425247357131,
+          "matched_control": "SW1A",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.42843113846014136,
+            "slope_diff": -0.026691949568052202
+          },
+          "did_step": {
+            "step_magnitude": NaN,
+            "step_magnitude_pct": NaN,
+            "p_value": NaN,
+            "passes": false,
+            "n_obs_pre": 0,
+            "n_obs_post": 0
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC4V",
+          "weight": 0.6458383260708814,
+          "matched_control": "EC4A",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.6109065473933799,
+            "slope_diff": -0.009128824383914932
+          },
+          "did_step": {
+            "step_magnitude": 0.07374685199537193,
+            "step_magnitude_pct": 7.653424850212365,
+            "p_value": 0.6503496503496503,
+            "passes": false,
+            "n_obs_pre": 21,
+            "n_obs_post": 16
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "W1H",
+          "weight": 0.6422358968979746,
+          "matched_control": "SW14",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.5825588658757275,
+            "slope_diff": 0.0036133646233459573
+          },
+          "did_step": {
+            "step_magnitude": 0.05043875100007672,
+            "step_magnitude_pct": 5.1732443821836505,
+            "p_value": 0.4595404595404595,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "WC1X",
+          "weight": 0.6183953465130316,
+          "matched_control": "RM4",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.5663634819375551,
+            "slope_diff": -0.00595880785482944
+          },
+          "did_step": {
+            "step_magnitude": 0.18610741173967446,
+            "step_magnitude_pct": 20.455163641604777,
+            "p_value": 0.0979020979020979,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 33
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "EC4R",
+          "weight": 0.6178819224854598,
+          "matched_control": "EC3R",
+          "parallel_trends": {
+            "passes": false,
+            "p_value": NaN,
+            "slope_diff": NaN
+          },
+          "did_step": {
+            "step_magnitude": NaN,
+            "step_magnitude_pct": NaN,
+            "p_value": NaN,
+            "passes": false,
+            "n_obs_pre": 0,
+            "n_obs_post": 0
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW1Y",
+          "weight": 0.6135968303209702,
+          "matched_control": "SW13",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.27277784668272487,
+            "slope_diff": 0.01701110480451376
+          },
+          "did_step": {
+            "step_magnitude": -0.19202517313095352,
+            "step_magnitude_pct": -17.47139068047042,
+            "p_value": 0.2907092907092907,
+            "passes": false,
+            "n_obs_pre": 28,
+            "n_obs_post": 26
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "WC1N",
+          "weight": 0.5865597203717321,
+          "matched_control": "KT23",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.38818499794301564,
+            "slope_diff": -0.006835653524676495
+          },
+          "did_step": {
+            "step_magnitude": 0.12475320690815783,
+            "step_magnitude_pct": 13.286883436197927,
+            "p_value": 0.15784215784215785,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 36
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "E1W",
+          "weight": 0.5468473457423625,
+          "matched_control": "TW11",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.1731254338113113,
+            "slope_diff": -0.0065203552753619765
+          },
+          "did_step": {
+            "step_magnitude": 0.13023979843530126,
+            "step_magnitude_pct": 13.910150533482636,
+            "p_value": 0.004995004995004995,
+            "passes": true,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": true
+        },
+        {
+          "treated_outcode": "DA18",
+          "weight": 0.5206794297662111,
+          "matched_control": "RM19",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.2533053629957456,
+            "slope_diff": -0.009140919886231107
+          },
+          "did_step": {
+            "step_magnitude": 0.13542024956538326,
+            "step_magnitude_pct": 14.501787651981024,
+            "p_value": 0.02197802197802198,
+            "passes": true,
+            "n_obs_pre": 36,
+            "n_obs_post": 27
+          },
+          "contributes": true
+        },
+        {
+          "treated_outcode": "E2",
+          "weight": 0.5004478659466954,
+          "matched_control": "SE4",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.2702985431618994,
+            "slope_diff": 0.0046269035764745095
+          },
+          "did_step": {
+            "step_magnitude": -0.008855754023271566,
+            "step_magnitude_pct": -0.8816657328967303,
+            "p_value": 0.7022977022977023,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "WC1H",
+          "weight": 0.4630634652410424,
+          "matched_control": "E11",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.07926638895041815,
+            "slope_diff": -0.009485873898197552
+          },
+          "did_step": {
+            "step_magnitude": 0.14415902605503428,
+            "step_magnitude_pct": 15.506777979258569,
+            "p_value": 0.002997002997002997,
+            "passes": true,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": true
+        },
+        {
+          "treated_outcode": "SW1A",
+          "weight": 0.4361473958465478,
+          "matched_control": "EC4Y",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.8598079329061448,
+            "slope_diff": 0.0052127954442241185
+          },
+          "did_step": {
+            "step_magnitude": 0.485287705118745,
+            "step_magnitude_pct": 62.464235953438084,
+            "p_value": 0.17782217782217782,
+            "passes": false,
+            "n_obs_pre": 11,
+            "n_obs_post": 7
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "W9",
+          "weight": 0.37380173928738497,
+          "matched_control": "SW11",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.8161058936768475,
+            "slope_diff": -0.0008250288876366249
+          },
+          "did_step": {
+            "step_magnitude": 0.016847518698886774,
+            "step_magnitude_pct": 1.699023850706305,
+            "p_value": 0.5644355644355644,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "NW8",
+          "weight": 0.23120028424410916,
+          "matched_control": "WD7",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.9343095225294737,
+            "slope_diff": -0.00048318755325549344
+          },
+          "did_step": {
+            "step_magnitude": 0.12318626831005669,
+            "step_magnitude_pct": 13.109508849718377,
+            "p_value": 0.0969030969030969,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE28",
+          "weight": 0.2190800009141804,
+          "matched_control": "SE25",
+          "parallel_trends": {
+            "passes": 0.0,
+            "p_value": 0.0006809806028720278,
+            "slope_diff": 0.012973269463402262
+          },
+          "did_step": {
+            "step_magnitude": -0.17321259587364476,
+            "step_magnitude_pct": -15.904118853435644,
+            "p_value": 0.000999000999000999,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW1X",
+          "weight": 0.17818859059694858,
+          "matched_control": "W1K",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.4743950593189392,
+            "slope_diff": 0.007235256338568422
+          },
+          "did_step": {
+            "step_magnitude": -0.13627746279684505,
+            "step_magnitude_pct": -12.73995152742453,
+            "p_value": 0.34665334665334663,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 36
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW1E",
+          "weight": 0.16534557838680125,
+          "matched_control": "SW1H",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.7186710351519685,
+            "slope_diff": -0.008281712005591683
+          },
+          "did_step": {
+            "step_magnitude": -0.27091517384331426,
+            "step_magnitude_pct": -23.731881102474716,
+            "p_value": 0.24075924075924077,
+            "passes": false,
+            "n_obs_pre": 27,
+            "n_obs_post": 24
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW1H",
+          "weight": 0.15002045221909377,
+          "matched_control": "WC2B",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.9049536858092524,
+            "slope_diff": -0.0024170579010614115
+          },
+          "did_step": {
+            "step_magnitude": -0.04293301875629346,
+            "step_magnitude_pct": -4.202444568782548,
+            "p_value": 0.8091908091908092,
+            "passes": false,
+            "n_obs_pre": 29,
+            "n_obs_post": 26
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "DA17",
+          "weight": 0.13967859107152944,
+          "matched_control": "RM8",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.4495159245791669,
+            "slope_diff": -0.002581082375897604
+          },
+          "did_step": {
+            "step_magnitude": 0.008134501589586798,
+            "step_magnitude_pct": 0.8167676540528745,
+            "p_value": 0.6673326673326674,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "N1",
+          "weight": 0.12594100919012716,
+          "matched_control": "SE1",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.3174690428806979,
+            "slope_diff": -0.003943207133959677
+          },
+          "did_step": {
+            "step_magnitude": 0.028255047207112232,
+            "step_magnitude_pct": 2.8658007319482204,
+            "p_value": 0.23276723276723277,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "E13",
+          "weight": 0.11837527048389233,
+          "matched_control": "SE14",
+          "parallel_trends": {
+            "passes": 0.0,
+            "p_value": 0.008819076391482827,
+            "slope_diff": 0.01064163573232383
+          },
+          "did_step": {
+            "step_magnitude": -0.16020574758715933,
+            "step_magnitude_pct": -14.80315195270131,
+            "p_value": 0.000999000999000999,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "W8",
+          "weight": 0.10562761509992057,
+          "matched_control": "W1J",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.263543409897232,
+            "slope_diff": -0.01138422938438623
+          },
+          "did_step": {
+            "step_magnitude": 0.13786864092748308,
+            "step_magnitude_pct": 14.782476317446624,
+            "p_value": 0.3096903096903097,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 33
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "NW1",
+          "weight": 0.09737512913378421,
+          "matched_control": "W6",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.9479800419692557,
+            "slope_diff": 0.00030712209464830444
+          },
+          "did_step": {
+            "step_magnitude": 1.7647293950626836e-05,
+            "step_magnitude_pct": 0.001764744966492593,
+            "p_value": 1.0,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE1",
+          "weight": 0.0893883118790246,
+          "matched_control": "N1",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.31746904288063993,
+            "slope_diff": 0.003943207133960172
+          },
+          "did_step": {
+            "step_magnitude": -0.028255047207112232,
+            "step_magnitude_pct": -2.785960651213948,
+            "p_value": 0.23276723276723277,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW7",
+          "weight": 0.07244487295053326,
+          "matched_control": "SW1X",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.43123468321791525,
+            "slope_diff": -0.004482210294057964
+          },
+          "did_step": {
+            "step_magnitude": 0.05179524531864485,
+            "step_magnitude_pct": 5.316008097846714,
+            "p_value": 0.5334665334665335,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW1W",
+          "weight": 0.05634527621355345,
+          "matched_control": "WC2N",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.8254886048479606,
+            "slope_diff": 0.0025965977975698495
+          },
+          "did_step": {
+            "step_magnitude": 0.2764473484805899,
+            "step_magnitude_pct": 31.843753315088396,
+            "p_value": 0.07992007992007992,
+            "passes": false,
+            "n_obs_pre": 28,
+            "n_obs_post": 22
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "E3",
+          "weight": 0.037450285824906615,
+          "matched_control": "IG3",
+          "parallel_trends": {
+            "passes": 0.0,
+            "p_value": 0.0023614938493383697,
+            "slope_diff": -0.011116895710254877
+          },
+          "did_step": {
+            "step_magnitude": 0.14086917167629953,
+            "step_magnitude_pct": 15.127401888167235,
+            "p_value": 0.000999000999000999,
+            "passes": true,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE16",
+          "weight": 0.037054070170936954,
+          "matched_control": "HA4",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.20336783778678602,
+            "slope_diff": -0.004428561824308521
+          },
+          "did_step": {
+            "step_magnitude": 0.10429533007182892,
+            "step_magnitude_pct": 10.992820169199158,
+            "p_value": 0.000999000999000999,
+            "passes": true,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": true
+        },
+        {
+          "treated_outcode": "SE7",
+          "weight": 0.03665351434099699,
+          "matched_control": "UB1",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.1091965606345413,
+            "slope_diff": -0.006587541934426246
+          },
+          "did_step": {
+            "step_magnitude": 0.10906059962760484,
+            "step_magnitude_pct": 11.522993081225241,
+            "p_value": 0.000999000999000999,
+            "passes": true,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": true
+        },
+        {
+          "treated_outcode": "SE10",
+          "weight": 0.030802379781706548,
+          "matched_control": "HA7",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.9786877004909416,
+            "slope_diff": 0.00010557955738844943
+          },
+          "did_step": {
+            "step_magnitude": 0.030692454616993943,
+            "step_magnitude_pct": 3.1168324058260533,
+            "p_value": 0.42957042957042957,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "E6",
+          "weight": 0.026501179437721206,
+          "matched_control": "E17",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.5223690851012894,
+            "slope_diff": 0.0020223570069594983
+          },
+          "did_step": {
+            "step_magnitude": -0.0499334018251742,
+            "step_magnitude_pct": -4.8707223246224896,
+            "p_value": 0.000999000999000999,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "W11",
+          "weight": 0.025865452063388375,
+          "matched_control": "SW5",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.8672046103538584,
+            "slope_diff": 0.0007980867849570288
+          },
+          "did_step": {
+            "step_magnitude": 0.0063444432919203125,
+            "step_magnitude_pct": 0.6364611902571093,
+            "p_value": 0.9280719280719281,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SE8",
+          "weight": 0.024788777609200487,
+          "matched_control": "SE19",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.17072150808487052,
+            "slope_diff": 0.007542670532795351
+          },
+          "did_step": {
+            "step_magnitude": -0.05765417775172221,
+            "step_magnitude_pct": -5.6023660983309576,
+            "p_value": 0.11988011988011989,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "E8",
+          "weight": 0.021792890947657143,
+          "matched_control": "SE15",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.9044958304547253,
+            "slope_diff": -0.0005551045371472496
+          },
+          "did_step": {
+            "step_magnitude": 0.023310925953648656,
+            "step_magnitude_pct": 2.3584749139109684,
+            "p_value": 0.4175824175824176,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW1V",
+          "weight": 0.019366177179177442,
+          "matched_control": "TW9",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.18177166715894,
+            "slope_diff": -0.006483081990409394
+          },
+          "did_step": {
+            "step_magnitude": 0.025454550119797498,
+            "step_magnitude_pct": 2.5781283574502156,
+            "p_value": 0.5354645354645354,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "W10",
+          "weight": 0.01701343733660863,
+          "matched_control": "SW15",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.6993772756620813,
+            "slope_diff": 0.0014157795573706959
+          },
+          "did_step": {
+            "step_magnitude": 0.007361833076456983,
+            "step_magnitude_pct": 0.7388997989850044,
+            "p_value": 0.8611388611388612,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW1P",
+          "weight": 0.014908487956062998,
+          "matched_control": "W1D",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.32318657646292737,
+            "slope_diff": 0.014174509531641354
+          },
+          "did_step": {
+            "step_magnitude": -0.4551912269172986,
+            "step_magnitude_pct": -36.5673343981446,
+            "p_value": 0.061938061938061936,
+            "passes": false,
+            "n_obs_pre": 30,
+            "n_obs_post": 17
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW5",
+          "weight": 0.011231826316713926,
+          "matched_control": "W11",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.8672046103520201,
+            "slope_diff": -0.000798086784968186
+          },
+          "did_step": {
+            "step_magnitude": -0.0063444432919203125,
+            "step_magnitude_pct": -0.6324359806868185,
+            "p_value": 0.9280719280719281,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "SW3",
+          "weight": 0.011117413862519495,
+          "matched_control": "WC2E",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.18059621852352303,
+            "slope_diff": -0.020629977683903632
+          },
+          "did_step": {
+            "step_magnitude": 0.2995711751733915,
+            "step_magnitude_pct": 34.928007870242126,
+            "p_value": 0.08691308691308691,
+            "passes": false,
+            "n_obs_pre": 24,
+            "n_obs_post": 20
+          },
+          "contributes": false
+        }
+      ]
+    },
+    {
+      "id": "elizabeth-line-through",
+      "name": "Elizabeth Line \u2014 full through-running",
+      "kind": "service-upgrade",
+      "announce_date": "2007-07-26",
+      "credibility_trigger_date": "2007-10-04",
+      "opening_date": "2023-05-21",
+      "tfl_ttwa": "central",
+      "n_treated_outcodes_total": 21,
+      "n_treated_outcodes_pt_pass": 18,
+      "n_treated_outcodes_individually_significant": 1,
+      "median_step_magnitude_log": -0.05113802974324631,
+      "median_step_magnitude_pct": -4.985248713644119,
+      "plurality_significant": 0.05555555555555555,
+      "event_passes": false,
+      "per_outcode": [
+        {
+          "treated_outcode": "RM2",
+          "weight": 0.9971148684962956,
+          "matched_control": "TW18",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.11503105498915156,
+            "slope_diff": -0.006165468239437561
+          },
+          "did_step": {
+            "step_magnitude": 0.038154540827754546,
+            "step_magnitude_pct": 3.889177166762048,
+            "p_value": 0.3086913086913087,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "E7",
+          "weight": 0.9441206519823407,
+          "matched_control": "E10",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.2359852449574853,
+            "slope_diff": 0.004187321037364875
+          },
+          "did_step": {
+            "step_magnitude": -0.06486701005593762,
+            "step_magnitude_pct": -6.280790778605205,
+            "p_value": 0.002997002997002997,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "E12",
+          "weight": 0.8885172284388855,
+          "matched_control": "E17",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.22563571472167654,
+            "slope_diff": 0.004249047064350739
+          },
+          "did_step": {
+            "step_magnitude": -0.06774760742692318,
+            "step_magnitude_pct": -6.550369625829722,
+            "p_value": 0.003996003996003996,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "IG3",
+          "weight": 0.8730239806610975,
+          "matched_control": "E3",
+          "parallel_trends": {
+            "passes": 0.0,
+            "p_value": 0.002361493849344587,
+            "slope_diff": 0.011116895710251727
+          },
+          "did_step": {
+            "step_magnitude": -0.14086917167629953,
+            "step_magnitude_pct": -13.139705786865342,
+            "p_value": 0.000999000999000999,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "UB2",
+          "weight": 0.6762593235643779,
+          "matched_control": "UB3",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.49943324746724027,
+            "slope_diff": 0.002331989286736041
+          },
+          "did_step": {
+            "step_magnitude": -0.017747020297601862,
+            "step_magnitude_pct": -1.7590469404846543,
+            "p_value": 0.45554445554445555,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "UB1",
+          "weight": 0.6617200277274649,
+          "matched_control": "SE27",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.2360084088351826,
+            "slope_diff": 0.004516105248297249
+          },
+          "did_step": {
+            "step_magnitude": -0.11486512335088077,
+            "step_magnitude_pct": -10.851362350643823,
+            "p_value": 0.002997002997002997,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "RM1",
+          "weight": 0.40482532127168797,
+          "matched_control": "EN11",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.7686163001165027,
+            "slope_diff": -0.0010628466538800602
+          },
+          "did_step": {
+            "step_magnitude": 0.010899341172571004,
+            "step_magnitude_pct": 1.0958955379901436,
+            "p_value": 0.6913086913086913,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "IG1",
+          "weight": 0.2821601579158233,
+          "matched_control": "SE17",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.9930208266560223,
+            "slope_diff": -3.782961598320302e-05
+          },
+          "did_step": {
+            "step_magnitude": -0.08127856191089479,
+            "step_magnitude_pct": -7.806316081600673,
+            "p_value": 0.008991008991008992,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "IG2",
+          "weight": 0.24151887124120175,
+          "matched_control": "TW5",
+          "parallel_trends": {
+            "passes": 0.0,
+            "p_value": 0.03841179794623839,
+            "slope_diff": 0.006792862772113354
+          },
+          "did_step": {
+            "step_magnitude": -0.12174413229452397,
+            "step_magnitude_pct": -11.46251216382751,
+            "p_value": 0.000999000999000999,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "RM11",
+          "weight": 0.21024635181254858,
+          "matched_control": "HA2",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.071273451859722,
+            "slope_diff": -0.0054075227427981785
+          },
+          "did_step": {
+            "step_magnitude": 0.028006376978781795,
+            "step_magnitude_pct": 2.8402242499794284,
+            "p_value": 0.23676323676323677,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "E15",
+          "weight": 0.19989982021996502,
+          "matched_control": "E16",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.06964800393324166,
+            "slope_diff": 0.008311128105031868
+          },
+          "did_step": {
+            "step_magnitude": -0.03514041609927769,
+            "step_magnitude_pct": -3.4530160769604357,
+            "p_value": 0.14885114885114886,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "E11",
+          "weight": 0.07731597482252779,
+          "matched_control": "SE15",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.6700148900833338,
+            "slope_diff": -0.0015721527305221905
+          },
+          "did_step": {
+            "step_magnitude": -0.05113802974324631,
+            "step_magnitude_pct": -4.985248713644119,
+            "p_value": 0.027972027972027972,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "E13",
+          "weight": 0.05487339131797031,
+          "matched_control": "SE14",
+          "parallel_trends": {
+            "passes": 0.0,
+            "p_value": 0.008819076391482827,
+            "slope_diff": 0.01064163573232383
+          },
+          "did_step": {
+            "step_magnitude": -0.16020574758715933,
+            "step_magnitude_pct": -14.80315195270131,
+            "p_value": 0.000999000999000999,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "RM8",
+          "weight": 0.04889098315442722,
+          "matched_control": "DA17",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.4495159245790574,
+            "slope_diff": 0.0025810823758982385
+          },
+          "did_step": {
+            "step_magnitude": -0.008134501589586798,
+            "step_magnitude_pct": -0.8101506059543295,
+            "p_value": 0.6673326673326674,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "RM3",
+          "weight": 0.04234989308875502,
+          "matched_control": "DA8",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.8371627281222209,
+            "slope_diff": -0.0006468596091522022
+          },
+          "did_step": {
+            "step_magnitude": 0.02519852855824009,
+            "step_magnitude_pct": 2.551869506405957,
+            "p_value": 0.13986013986013987,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "RM7",
+          "weight": 0.037495244555084135,
+          "matched_control": "WD24",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.6312585220698925,
+            "slope_diff": 0.0012745648893818708
+          },
+          "did_step": {
+            "step_magnitude": -0.03825983141152563,
+            "step_magnitude_pct": -3.7537169676428173,
+            "p_value": 0.004995004995004995,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "RM6",
+          "weight": 0.024599350429173935,
+          "matched_control": "CR7",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.5180087531889139,
+            "slope_diff": -0.0022190722208499055
+          },
+          "did_step": {
+            "step_magnitude": -0.00123382795437698,
+            "step_magnitude_pct": -0.12330671016190786,
+            "p_value": 0.9590409590409591,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "TW5",
+          "weight": 0.01705821911363128,
+          "matched_control": "HA1",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.8735455833485548,
+            "slope_diff": -0.000596444420603191
+          },
+          "did_step": {
+            "step_magnitude": 0.014565970657486008,
+            "step_magnitude_pct": 1.4672571360120568,
+            "p_value": 0.5564435564435565,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "E6",
+          "weight": 0.016570485105904736,
+          "matched_control": "E12",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.5321670835773797,
+            "slope_diff": -0.0022266900573928404
+          },
+          "did_step": {
+            "step_magnitude": 0.01781420560174898,
+            "step_magnitude_pct": 1.7973824984453879,
+            "p_value": 0.3996003996003996,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        },
+        {
+          "treated_outcode": "W7",
+          "weight": 0.013243292435560881,
+          "matched_control": "N11",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.05404649217174584,
+            "slope_diff": -0.00736135742169808
+          },
+          "did_step": {
+            "step_magnitude": 0.09849403845318058,
+            "step_magnitude_pct": 10.35078257612132,
+            "p_value": 0.003996003996003996,
+            "passes": true,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": true
+        },
+        {
+          "treated_outcode": "UB4",
+          "weight": 0.013122840010552585,
+          "matched_control": "SE5",
+          "parallel_trends": {
+            "passes": 1.0,
+            "p_value": 0.5766300053365727,
+            "slope_diff": -0.002096531606720311
+          },
+          "did_step": {
+            "step_magnitude": -0.02738927557589321,
+            "step_magnitude_pct": -2.7017590493699895,
+            "p_value": 0.3096903096903097,
+            "passes": false,
+            "n_obs_pre": 36,
+            "n_obs_post": 37
+          },
+          "contributes": false
+        }
+      ]
+    }
+  ]
+}

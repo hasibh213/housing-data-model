@@ -721,6 +721,52 @@ def _validate_outcode_centroids():
           f"{LON_BOX}: {outliers[:5]}{'...' if len(outliers) > 5 else ''}")
 
 
+def _validate_v3_formal_test():
+    """analysis/v3_formal_test.json — V3-1 pre-registered hypothesis test.
+
+    Pre-registered spec: single anchor (announce date), ±3y window,
+    permutation test. ≥4 of 6 events must pass for V3 to pass overall.
+
+    Invariants:
+      - Pre-registered spec fields are present + the flag is set to True
+      - Test ran on exactly 6 v3_usable events (no scope creep)
+      - Per-event records present with required schema
+    """
+    p = ROOT / "analysis" / "v3_formal_test.json"
+    if not p.exists():
+        print("note: analysis/v3_formal_test.json not built yet — "
+              "run src/build_v3_formal_test.py")
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"v3_formal_test.json: invalid JSON ({e})")
+        return
+
+    spec = d.get("test_specification", {})
+    check(spec.get("preregistered") is True,
+          "v3_formal_test.json: test_specification.preregistered must be True "
+          "— the whole point of this test is the pre-registration")
+    check(spec.get("anchor") == "announcement_date",
+          f"v3_formal_test.json: anchor must be 'announcement_date', "
+          f"got {spec.get('anchor')!r}")
+    check(spec.get("window_years") == 3,
+          f"v3_formal_test.json: window_years must be 3 (pre-registered), "
+          f"got {spec.get('window_years')}")
+    check(spec.get("n_events_required") == 4,
+          f"v3_formal_test.json: n_events_required must be 4 (>=4 of 6 "
+          f"pre-registered pass condition)")
+
+    check(d.get("events_analysed") == 6,
+          f"v3_formal_test.json: should test exactly 6 v3_usable events, "
+          f"got {d.get('events_analysed')}")
+    check("overall_pass" in d and isinstance(d["overall_pass"], bool),
+          "v3_formal_test.json: overall_pass field missing or wrong type")
+    check(isinstance(d.get("per_event"), list)
+          and len(d["per_event"]) == d.get("events_analysed"),
+          "v3_formal_test.json: per_event length != events_analysed")
+
+
 def _validate_cpi_csv():
     """data/cpi.csv — V3-0 CPI deflator (ONS series D7BT).
 
@@ -908,6 +954,7 @@ def main():
         ("outcode_centroids.json", _validate_outcode_centroids),
         ("outcode_polygons.geojson", _validate_outcode_polygons),
         ("cpi.csv", _validate_cpi_csv),
+        ("v3_formal_test.json", _validate_v3_formal_test),
         ("outcode_station_distance.json", _validate_outcode_station_distance),
         ("outcode_journey_times.json", _validate_outcode_journey_times),
         ("events.json", _validate_events),
