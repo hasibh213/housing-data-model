@@ -27,6 +27,10 @@ data/*
 # transactions (investor / non-standard proxy). Committed as a frozen
 # snapshot — re-derive via src/build_investor_share.py whenever PPD updates.
 !data/investor_share.csv
+# jobs_accessibility.csv is the V4-3 Hansen-style jobs-weighted access score
+# per outcode, derived from TfL Journey Planner times + published jobs counts
+# per major London employment node. Committed as a frozen snapshot.
+!data/jobs_accessibility.csv
 
 # Python
 venv/

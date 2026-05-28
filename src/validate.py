@@ -811,6 +811,30 @@ def _validate_v3_formal_test():
           "v3_formal_test.json: per_event length != events_analysed")
 
 
+def _validate_jobs_accessibility_csv():
+    """data/jobs_accessibility.csv — V4-3 jobs-weighted accessibility per outcode."""
+    p = DATA / "jobs_accessibility.csv"
+    if not p.exists():
+        print("note: data/jobs_accessibility.csv not built yet — "
+              "run src/build_jobs_weighted_accessibility.py")
+        return
+    import csv as _csv
+    with p.open() as f:
+        rdr = _csv.DictReader(f)
+        header = rdr.fieldnames or []
+        check(header == ["outcode", "accessibility_score", "rank_in_m25",
+                         "best_destination", "best_destination_minutes"],
+              f"jobs_accessibility.csv: unexpected header {header}")
+        rows = list(rdr)
+    check(len(rows) >= 300,
+          f"jobs_accessibility.csv: only {len(rows)} outcodes; expected >=300")
+    # All scores in [0, 100]
+    bad = sum(1 for r in rows
+              if not (0 <= float(r["accessibility_score"]) <= 100))
+    check(bad == 0,
+          f"jobs_accessibility.csv: {bad} scores outside [0, 100]")
+
+
 def _validate_investor_share_csv():
     """data/investor_share.csv — V4-2 per-outcode-year investor share.
 
@@ -1033,6 +1057,7 @@ def main():
         ("outcode_polygons.geojson", _validate_outcode_polygons),
         ("cpi.csv", _validate_cpi_csv),
         ("investor_share.csv", _validate_investor_share_csv),
+        ("jobs_accessibility.csv", _validate_jobs_accessibility_csv),
         ("v3_formal_test.json", _validate_v3_formal_test),
         ("v3_dashboard.json", _validate_v3_dashboard),
         ("outcode_station_distance.json", _validate_outcode_station_distance),
