@@ -31,6 +31,10 @@ data/*
 # per outcode, derived from TfL Journey Planner times + published jobs counts
 # per major London employment node. Committed as a frozen snapshot.
 !data/jobs_accessibility.csv
+# ofsted_by_outcode.csv is the V4-4 per-outcode mean Ofsted school quality,
+# aggregated from the gov.uk state-funded-schools snapshot. Frozen snapshot;
+# regenerate via src/build_ofsted_by_outcode.py.
+!data/ofsted_by_outcode.csv
 
 # Python
 venv/
@@ -55,3 +59,4 @@ web/v3_dashboard.json
 
 # pytest
 .pytest_cache/
+data/raw/

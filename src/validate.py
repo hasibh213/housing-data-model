@@ -811,6 +811,25 @@ def _validate_v3_formal_test():
           "v3_formal_test.json: per_event length != events_analysed")
 
 
+def _validate_ofsted_by_outcode_csv():
+    """data/ofsted_by_outcode.csv — V4-4 per-outcode Ofsted mean quality."""
+    p = DATA / "ofsted_by_outcode.csv"
+    if not p.exists():
+        print("note: data/ofsted_by_outcode.csv not built yet — "
+              "run src/build_ofsted_by_outcode.py")
+        return
+    import csv as _csv
+    with p.open() as f:
+        rdr = _csv.DictReader(f)
+        rows = list(rdr)
+    check(len(rows) >= 200,
+          f"ofsted_by_outcode.csv: {len(rows)} outcodes < 200 floor")
+    bad = sum(1 for r in rows
+              if not (1.0 <= float(r["mean_quality_score"]) <= 4.0))
+    check(bad == 0,
+          f"ofsted_by_outcode.csv: {bad} mean_quality_score values outside [1,4]")
+
+
 def _validate_jobs_accessibility_csv():
     """data/jobs_accessibility.csv — V4-3 jobs-weighted accessibility per outcode."""
     p = DATA / "jobs_accessibility.csv"
@@ -1058,6 +1077,7 @@ def main():
         ("cpi.csv", _validate_cpi_csv),
         ("investor_share.csv", _validate_investor_share_csv),
         ("jobs_accessibility.csv", _validate_jobs_accessibility_csv),
+        ("ofsted_by_outcode.csv", _validate_ofsted_by_outcode_csv),
         ("v3_formal_test.json", _validate_v3_formal_test),
         ("v3_dashboard.json", _validate_v3_dashboard),
         ("outcode_station_distance.json", _validate_outcode_station_distance),
