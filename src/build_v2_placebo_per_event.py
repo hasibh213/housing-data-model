@@ -25,6 +25,14 @@ For each event in data/events.json:
 
 Output: analysis/v2_placebo_per_event.json with one record per event +
 a meta-summary (how many events pass).
+
+V3-0 T6 refactor (2026-05-28): EventPanel now loaded via src/v3.py
+(`v3.EventPanel.load`). The Event dataclass replaces dict access (so
+`ev.treated_outcodes` instead of `ev["treated_outcodes"]`). Currently-
+pending V3 events (Crossrail 2, Bakerloo southern extension) are
+EXCLUDED from V2-3 per-event analysis — they exist only in the V3-2
+dashboard. With the exclusion, the V2-3 per-event meta-summary
+(3/8 pass overall) is unchanged, as pinned by validate.py.
 """
 import json
 import time
@@ -33,6 +41,8 @@ from pathlib import Path
 import duckdb
 import numpy as np
 import pandas as pd
+
+import v3
 
 ROOT = Path(__file__).resolve().parent.parent
 PREDICTIONS = ROOT / "data" / "v2_predictions.parquet"
@@ -117,9 +127,12 @@ def cluster_bootstrap_ci(residual_groups, n_resamples, seed):
 def analyse_event(event, preds, feat_z, all_treated_globally,
                   candidate_pool_outcodes):
     """Run the placebo analysis for one event. Returns a dict with all the
-    numbers + the pass condition."""
-    ocs = set(event["treated_outcodes"])
-    opening_year = int(event["dates"]["opening"][:4])
+    numbers + the pass condition.
+
+    `event` is a v3.Event dataclass instance (V3-0 T6 refactor).
+    """
+    ocs = set(event.treated_outcodes)
+    opening_year = event.opening_year
     treated_mask = (preds["outcode"].isin(ocs)
                     & (preds["year"] >= opening_year))
     treated = preds[treated_mask]
@@ -175,10 +188,10 @@ def analyse_event(event, preds, feat_z, all_treated_globally,
         flagged = None
 
     return {
-        "id": event["id"],
-        "name": event["name"],
-        "kind": event["kind"],
-        "opening_date": event["dates"]["opening"],
+        "id": event.id,
+        "name": event.name,
+        "kind": event.kind,
+        "opening_date": event.opening_date,
         "treated_outcode_count": int(n_treated_outcodes),
         "treated_transaction_count": int(len(treated_resid)),
         "treated_mean_residual": treated_mean,
@@ -213,8 +226,15 @@ def main():
         FROM '{TXNS_EPC}'
     """).df()
     centroids = json.loads(CENTROIDS.read_text())["outcodes"]
-    events = json.loads(EVENTS.read_text())["events"]
-    print(f"Predictions: {len(preds):,}  Events: {len(events)}")
+    # V3-0 T6: use EventPanel; exclude currently-pending events from V2-3
+    # per-event analysis (they're for V3 dashboard only). This preserves the
+    # V2-3 result (3/8 pass overall) since the new pending events have
+    # opening dates in 2030/2033 with zero post-opening txns.
+    panel = v3.EventPanel.load(EVENTS)
+    events = [e for e in panel.all() if not e.currently_pending]
+    print(f"Predictions: {len(preds):,}  Events: {len(events)} "
+          f"(excluding {sum(1 for e in panel.all() if e.currently_pending)} "
+          f"currently-pending)")
 
     # ----- shared feature matrix -----
     print("Building 4-axis feature matrix (z-scored) ...")
@@ -224,7 +244,7 @@ def main():
     # ----- candidate placebo pool: NOT in ANY event's treated set -----
     all_treated_globally = set()
     for ev in events:
-        all_treated_globally.update(ev["treated_outcodes"])
+        all_treated_globally.update(ev.treated_outcodes)
     all_outcodes = set(preds["outcode"].unique())
     candidate_pool = sorted(all_outcodes - all_treated_globally)
     print(f"  candidate pool size: {len(candidate_pool)} outcodes "
