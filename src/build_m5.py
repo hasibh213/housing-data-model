@@ -35,12 +35,17 @@ M25_TXNS_EPC = ROOT / "data" / "m25_transactions_epc.parquet"
 RESIDUAL_SURFACE = ROOT / "data" / "v2_residual_surface.parquet"
 REPEAT_SALES = ROOT / "data" / "repeat_sales_index.parquet"
 CENTROIDS = ROOT / "data" / "outcode_centroids.json"
+OUTCODE_POLYGONS = ROOT / "data" / "outcode_polygons.geojson"   # V3-0 T3
+CPI_CSV = ROOT / "data" / "cpi.csv"                              # V3-0 T4
 JOURNEY_TIMES = ROOT / "data" / "outcode_journey_times.json"
 EVENTS = ROOT / "data" / "events.json"
 MODEL_METRICS = ROOT / "analysis" / "v2_model_metrics.json"
 PLACEBO = ROOT / "analysis" / "v2_placebo.json"
 PLACEBO_PER_EVENT = ROOT / "analysis" / "v2_placebo_per_event.json"
 TEMPORAL = ROOT / "analysis" / "v2_temporal_backtest.json"
+V3_FORMAL_TEST = ROOT / "analysis" / "v3_formal_test.json"       # V3-1
+V3_DASHBOARD = ROOT / "web" / "v3_dashboard.json"                # V3-2
+V3_RADIUS_SENSITIVITY = ROOT / "analysis" / "v3_radius_sensitivity.json"  # V3-0 T1
 OUT = ROOT / "web" / "m5_data.json"
 
 # Compress the payload by limiting repeat-sales to recent decade.
@@ -175,6 +180,13 @@ def main():
     placebo = json.loads(PLACEBO.read_text())
     placebo_pe = json.loads(PLACEBO_PER_EVENT.read_text())
     temporal = json.loads(TEMPORAL.read_text())
+
+    # V3 additions (if built)
+    v3_formal = (json.loads(V3_FORMAL_TEST.read_text())
+                 if V3_FORMAL_TEST.exists() else None)
+    v3_radius = (json.loads(V3_RADIUS_SENSITIVITY.read_text())
+                 if V3_RADIUS_SENSITIVITY.exists() else None)
+
     verdict = {
         "tool_positioning": "screen-and-flag",
         "per_fold_median_ape": model_meta["summary"]["median_ape_median"],
@@ -199,20 +211,81 @@ def main():
             "permutation_p": temporal["correlation"]["permutation_p_one_sided"],
             "passes": temporal["pass_condition"]["overall_pass"],
         },
+        "v3_formal_test": (None if v3_formal is None else {
+            "events_analysed": v3_formal["events_analysed"],
+            "events_passing": v3_formal["events_passing"],
+            "n_events_required": v3_formal["test_specification"]["n_events_required"],
+            "median_step_pct": v3_formal["median_step_pct_across_events"],
+            "overall_pass": v3_formal["overall_pass"],
+            "preregistered": True,
+        }),
+        "v3_radius_sensitivity": (None if v3_radius is None else {
+            "bandwidth_stable": v3_radius["bandwidth_stable"],
+            "max_swing_from_1km_pct": v3_radius["max_swing_from_1km_pct"],
+            "per_radius_summary": {
+                k: {"treated_mean": r["treated_mean_residual"]}
+                for k, r in v3_radius["per_radius"].items()
+            },
+        }),
     }
+
+    # ----- CPI (V3-0 T4) — full monthly series, aggregated to YEAR for the UI ----
+    print(f"  loading {CPI_CSV.name} (aggregating to year) ...")
+    import csv
+    cpi_yearly = {}
+    with CPI_CSV.open() as f:
+        for row in csv.DictReader(f):
+            y = int(row["year_month"][:4])
+            v = float(row["cpi_index_2015"])
+            cpi_yearly.setdefault(y, []).append(v)
+    cpi_payload = {}
+    for y, vs in cpi_yearly.items():
+        cpi_payload[str(y)] = round(sum(vs) / len(vs), 2)
+    # YoY growth per year
+    cpi_yoy = {}
+    years_sorted = sorted(int(y) for y in cpi_payload)
+    for i, y in enumerate(years_sorted):
+        if i == 0:
+            cpi_yoy[str(y)] = None
+        else:
+            prev = cpi_payload[str(years_sorted[i - 1])]
+            cur = cpi_payload[str(y)]
+            cpi_yoy[str(y)] = round((cur / prev - 1) * 100, 2)
+    print(f"    CPI: {len(cpi_payload)} years")
+
+    # ----- outcode polygons (V3-0 T3) ---------------------------------------------
+    print(f"  loading {OUTCODE_POLYGONS.name} ...")
+    polygons_doc = json.loads(OUTCODE_POLYGONS.read_text())
+    # Pre-keyed by outcode for fast JS lookup. Coordinates are already rounded.
+    polygons_by_outcode = {}
+    for feat in polygons_doc["features"]:
+        oc = feat["properties"]["outcode"]
+        polygons_by_outcode[oc] = feat["geometry"]
+    print(f"    {len(polygons_by_outcode)} outcode polygons")
+
+    # ----- V3-2 dashboard (eyeball panels per event) ------------------------------
+    v3_dashboard = (json.loads(V3_DASHBOARD.read_text())
+                    if V3_DASHBOARD.exists() else None)
+    if v3_dashboard is not None:
+        print(f"  v3_dashboard: {v3_dashboard['n_panels']} panels")
 
     # ----- assemble payload -----
     payload = {
-        "schema_version": 1,
+        "schema_version": 2,  # V3 additions (cpi, polygons, v3_formal, v3_dashboard)
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "meta": {
-            "title": "London infrastructure-driven mispricing (V2)",
-            "subtitle": "Screen-and-flag tool — see README for the V2-3 honesty gate",
+            "title": "London infrastructure-driven mispricing (V3)",
+            "subtitle": "Honest screen-and-flag tool — V2 verdicts + V3 pre-registered test",
             "h3_resolution": 8,
             "verdict": verdict,
         },
         "residual_hexes": residual_hexes,
         "outcodes": outcodes_payload,
+        "outcode_polygons": polygons_by_outcode,   # V3-0 T3
+        "cpi": {                                   # V3-0 T4
+            "index_2015": cpi_payload,
+            "yoy_growth_pct": cpi_yoy,
+        },
         "events": events_payload,
         "repeat_sales": {
             "by_outcode": repeat_sales_by_outcode,
@@ -220,6 +293,19 @@ def main():
             "min_year": REPEAT_SALES_MIN_YEAR,
         },
         "journey_times_peak": journey_times_by_outcode,
+        "v3_formal_test_per_event": (
+            None if v3_formal is None else [
+                {
+                    "id": e["id"],
+                    "median_step_pct": e.get("median_step_magnitude_pct"),
+                    "n_outcodes_significant": e.get("n_treated_outcodes_individually_significant", 0),
+                    "n_outcodes_total": e.get("n_treated_outcodes_pt_pass", 0),
+                    "event_passes": e.get("event_passes", False),
+                }
+                for e in v3_formal["per_event"]
+            ]
+        ),
+        "v3_dashboard": v3_dashboard,
     }
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
