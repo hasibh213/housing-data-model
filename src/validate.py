@@ -721,6 +721,50 @@ def _validate_outcode_centroids():
           f"{LON_BOX}: {outliers[:5]}{'...' if len(outliers) > 5 else ''}")
 
 
+def _validate_v3_dashboard():
+    """web/v3_dashboard.json — V3-2 eyeball dashboard.
+
+    Per-event panels of (treated, control, difference) series + exploratory
+    break markers. Must include all 6 historical + 2 currently-pending = 8 panels.
+    Series shape must match for Chart.js consumption.
+    """
+    p = WEB / "v3_dashboard.json"
+    if not p.exists():
+        print("note: web/v3_dashboard.json not built yet — "
+              "run src/build_v3_dashboard.py")
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"v3_dashboard.json: invalid JSON ({e})")
+        return
+
+    panels = d.get("panels", [])
+    check(len(panels) >= 6,
+          f"v3_dashboard.json: only {len(panels)} panels; "
+          f"need >=6 historical (8 total with currently-pending)")
+    # Series consistency: all three series should have the same length per panel
+    for p_obj in panels:
+        s = p_obj.get("series", {})
+        n_times = len(s.get("times", []))
+        n_treated = len(s.get("treated_log_real", []))
+        n_control = len(s.get("control_log_real", []))
+        n_diff = len(s.get("difference", []))
+        check(n_times == n_treated == n_control == n_diff,
+              f"v3_dashboard.json/{p_obj.get('id')}: series length mismatch "
+              f"times={n_times} treated={n_treated} control={n_control} "
+              f"diff={n_diff}")
+        # Each panel has the date markers we need
+        dates = p_obj.get("dates", {})
+        check("announce" in dates,
+              f"v3_dashboard.json/{p_obj.get('id')}: missing announce date")
+    # Payload budget — dashboard should be small enough to inline
+    size_kb = p.stat().st_size / 1024
+    check(size_kb < 200,
+          f"v3_dashboard.json: {size_kb:.0f} KB > 200 KB budget "
+          f"(payload bloat — consider quarterly aggregation)")
+
+
 def _validate_v3_formal_test():
     """analysis/v3_formal_test.json — V3-1 pre-registered hypothesis test.
 
@@ -955,6 +999,7 @@ def main():
         ("outcode_polygons.geojson", _validate_outcode_polygons),
         ("cpi.csv", _validate_cpi_csv),
         ("v3_formal_test.json", _validate_v3_formal_test),
+        ("v3_dashboard.json", _validate_v3_dashboard),
         ("outcode_station_distance.json", _validate_outcode_station_distance),
         ("outcode_journey_times.json", _validate_outcode_journey_times),
         ("events.json", _validate_events),
