@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-05-29T00:00:00Z",
+  "description": "UK housing-market policy events that hit landlord / buy-to-let economics specifically. Each is a dated treatment event; V4-5 placebo testing compares investor-heavy vs owner-occupier-heavy outcodes around each date to detect differential effects on prices.",
+  "notes": [
+    "Sources: HM Treasury Budget statements, HMRC SDLT guidance, gov.uk legislation pages, Hansard records.",
+    "These events are policy interventions that hit small landlords and buy-to-let investors differentially harder than owner-occupiers. The V4-2 investor-share dataset (data/investor_share.csv) is the natural splitter for outcode-level differential testing.",
+    "Per-event 'treated outcodes' for V4-5 is dynamic: outcodes with investor_share_pct > median in the year of the event. This is different from V3's geographic 'within 1km of station' treated definition."
+  ],
+  "events": [
+    {
+      "id": "sdlt-second-home-surcharge-2016",
+      "name": "SDLT +3% second-home / buy-to-let surcharge",
+      "kind": "tax_surcharge",
+      "effective_date": "2016-04-01",
+      "announcement_date": "2015-11-25",
+      "announcement_kind": "autumn_statement_2015",
+      "description": "Announced by Chancellor George Osborne in the Autumn Statement 2015 (25 November 2015). From 1 April 2016, an additional 3% rate of Stamp Duty Land Tax was applied to purchases of additional residential properties (second homes, buy-to-let investments). The announcement-to-effective gap of ~4 months caused a pull-forward of purchases into Q1 2016 (HMRC SDLT receipts spiked) followed by a cliff in Q2.",
+      "expected_effect": "Suppress investor purchases post-2016-04-01; pull-forward effect in 2016-Q1. Should hit investor-heavy outcodes harder than owner-occupier-heavy outcodes.",
+      "sources": [
+        "HM Treasury Autumn Statement 2015 transcript",
+        "HMRC SDLT statistics 2015-16 + 2016-17",
+        "gov.uk/guidance/stamp-duty-land-tax-buying-an-additional-residential-property"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "section-24-mortgage-interest-restriction-2017",
+      "name": "Section 24 mortgage interest relief restriction (phased)",
+      "kind": "tax_change",
+      "effective_date": "2017-04-06",
+      "announcement_date": "2015-07-08",
+      "announcement_kind": "summer_budget_2015",
+      "description": "Announced by Chancellor George Osborne in the July 2015 Summer Budget. Restricted higher-rate landlords from deducting mortgage interest from rental income for tax purposes — phased in 2017-2020 (25% restricted in 2017, 50% in 2018, 75% in 2019, 100% in 2020). Effectively raised the tax burden on leveraged BTL landlords from ~28% to ~46% marginal.",
+      "phase_dates": {
+        "phase_25pct": "2017-04-06",
+        "phase_50pct": "2018-04-06",
+        "phase_75pct": "2019-04-06",
+        "phase_100pct": "2020-04-06"
+      },
+      "expected_effect": "Squeezed leveraged BTL landlords; many converted to limited-company holdings (which still get full relief) or exited. Should manifest as gradual investor-share decline 2017-2020 in highly-leveraged-BTL-heavy outcodes.",
+      "sources": [
+        "Finance (No. 2) Act 2015 section 24",
+        "HMRC tax stats: residential landlords' incomes 2015-16 to 2020-21",
+        "UK Finance buy-to-let mortgage statistics 2015-2021"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "tenant-fees-act-2019",
+      "name": "Tenant Fees Act (England)",
+      "kind": "regulation",
+      "effective_date": "2019-06-01",
+      "announcement_date": "2017-11-22",
+      "announcement_kind": "autumn_budget_2017",
+      "description": "Banned letting agents from charging tenants application fees, reference fees, inventory fees, etc. Also capped tenancy deposits at 5 weeks' rent (was typically 6-8 weeks). Came into force 1 June 2019 for new tenancies; 1 June 2020 for existing renewals.",
+      "expected_effect": "Reduced landlord revenue per tenancy (fees previously passed to tenants now absorbed by landlords). Marginal effect on overall landlord economics; mainly painful for small landlords using agents.",
+      "sources": [
+        "Tenant Fees Act 2019 (UK legislation)",
+        "gov.uk/government/publications/tenant-fees-act-2019-guidance"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "covid-eviction-ban-2020",
+      "name": "COVID emergency eviction ban + rent arrears moratorium",
+      "kind": "regulation_emergency",
+      "effective_date": "2020-03-26",
+      "announcement_date": "2020-03-18",
+      "announcement_kind": "covid_emergency_legislation",
+      "description": "Coronavirus Act 2020 included emergency provisions banning landlord evictions and extending notice periods. Initially 3-month moratorium, extended multiple times through 2020-21. Created landlord uncertainty + rent arrears accumulation.",
+      "expected_effect": "Short-term landlord exit pressure + reduced investor demand 2020-21. Some areas saw forced-sale supply spike post-2021 as the ban lifted.",
+      "sources": [
+        "Coronavirus Act 2020 schedule 29",
+        "Ministry of Housing eviction-suspension extensions 2020-21"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "sdlt-holiday-2020",
+      "name": "SDLT holiday (COVID stimulus)",
+      "kind": "tax_holiday",
+      "effective_date": "2020-07-08",
+      "announcement_date": "2020-07-08",
+      "announcement_kind": "summer_economic_update_2020",
+      "description": "Chancellor Rishi Sunak's COVID Plan for Jobs included a stamp duty holiday raising the nil-rate threshold from £125k to £500k from 8 July 2020 to 30 June 2021 (later phased down to £250k threshold to 30 September 2021). Saved buyers up to £15k. The 3% additional dwelling surcharge still applied but on top of the new threshold structure, meaning investors saved up to £15k too.",
+      "phase_dates": {
+        "full_holiday_start": "2020-07-08",
+        "full_holiday_end": "2021-06-30",
+        "transition_end": "2021-09-30"
+      },
+      "expected_effect": "Massive purchase pull-forward Q3 2020 — Q2 2021. Investor purchases also accelerated (still got the holiday relief). PPD transaction volumes spiked +50% in 2021 vs 2019.",
+      "sources": [
+        "Summer Economic Update 2020 transcript",
+        "HMRC SDLT receipts 2020-21",
+        "gov.uk/government/news/stamp-duty-land-tax-temporary-rates"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "renters-reform-bill-2023",
+      "name": "Renters (Reform) Bill — first reading",
+      "kind": "regulation_proposed",
+      "effective_date": null,
+      "announcement_date": "2023-05-17",
+      "announcement_kind": "first_reading",
+      "description": "Proposed major reform: abolition of Section 21 no-fault evictions, end of fixed-term Assured Shorthold Tenancies, mandatory landlord ombudsman, ban on no-pets-no-children clauses. Created significant landlord uncertainty 2023-onwards. Bill stalled and was eventually carried over into the 2024 Parliament as the Renters' Rights Bill (King's Speech July 2024).",
+      "expected_effect": "Announcement-led landlord exit acceleration 2023-2024 — many small landlords sold ahead of expected regulatory burden. Should manifest in V4-2 investor-share data as accelerated decline post-2023-Q2.",
+      "sources": [
+        "Hansard: Renters (Reform) Bill first reading 2023-05-17",
+        "King's Speech 2024 (Renters' Rights Bill carried over)",
+        "Property Reform Coalition impact assessment 2023"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "renters-rights-bill-2024",
+      "name": "Renters' Rights Bill — first reading (Labour)",
+      "kind": "regulation_proposed",
+      "effective_date": null,
+      "announcement_date": "2024-09-11",
+      "announcement_kind": "first_reading",
+      "description": "Labour's re-introduced version of the renters' reform package after the 2024 general election. Strengthened the no-fault-eviction abolition, added rent-increase tribunal rights. Ongoing through 2025 with phased implementation expected 2025-26.",
+      "expected_effect": "Continued landlord exit pressure 2024-2026. Combined with Section 24 + the 2016 surcharge, the cumulative regulatory + tax burden on small leveraged landlords is substantial.",
+      "sources": [
+        "Hansard: Renters' Rights Bill first reading 2024-09-11",
+        "MHCLG impact assessment 2024"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

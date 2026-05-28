@@ -35,6 +35,9 @@ data/*
 # aggregated from the gov.uk state-funded-schools snapshot. Frozen snapshot;
 # regenerate via src/build_ofsted_by_outcode.py.
 !data/ofsted_by_outcode.csv
+# policy_events.json is the V4-5 hand-curated UK housing-policy-event panel
+# (SDLT changes, Section 24, Renters' Rights Bills). Committed as source-of-truth.
+!data/policy_events.json
 
 # Python
 venv/

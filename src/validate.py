@@ -811,6 +811,25 @@ def _validate_v3_formal_test():
           "v3_formal_test.json: per_event length != events_analysed")
 
 
+def _validate_v4_policy_test():
+    """analysis/v4_policy_test.json — V4-5 policy differential placebo results."""
+    p = ROOT / "analysis" / "v4_policy_test.json"
+    if not p.exists():
+        print("note: analysis/v4_policy_test.json not built yet — "
+              "run src/build_v4_policy_test.py")
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"v4_policy_test.json: invalid JSON ({e})")
+        return
+    check(d.get("policies_analysed", 0) >= 5,
+          f"v4_policy_test.json: only {d.get('policies_analysed')} policies analysed; expected >=5")
+    pe = d.get("per_policy", [])
+    check(all("permutation_p_value" in r for r in pe),
+          "v4_policy_test.json: per_policy entries missing permutation_p_value")
+
+
 def _validate_ofsted_by_outcode_csv():
     """data/ofsted_by_outcode.csv — V4-4 per-outcode Ofsted mean quality."""
     p = DATA / "ofsted_by_outcode.csv"
@@ -1078,6 +1097,7 @@ def main():
         ("investor_share.csv", _validate_investor_share_csv),
         ("jobs_accessibility.csv", _validate_jobs_accessibility_csv),
         ("ofsted_by_outcode.csv", _validate_ofsted_by_outcode_csv),
+        ("v4_policy_test.json", _validate_v4_policy_test),
         ("v3_formal_test.json", _validate_v3_formal_test),
         ("v3_dashboard.json", _validate_v3_dashboard),
         ("outcode_station_distance.json", _validate_outcode_station_distance),
