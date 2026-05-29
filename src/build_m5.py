@@ -32,7 +32,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 M25_TXNS_EPC = ROOT / "data" / "m25_transactions_epc.parquet"
-RESIDUAL_SURFACE = ROOT / "data" / "v2_residual_surface.parquet"
+RESIDUAL_SURFACE = ROOT / "data" / "v4_residual_surface.parquet"  # V4-12.1c: V4 is default
+RESIDUAL_SURFACE_V2_LEGACY = ROOT / "data" / "v2_residual_surface.parquet"  # V2 legacy for toggle
 REPEAT_SALES = ROOT / "data" / "repeat_sales_index.parquet"
 CENTROIDS = ROOT / "data" / "outcode_centroids.json"
 OUTCODE_POLYGONS = ROOT / "data" / "outcode_polygons.geojson"   # V3-0 T3
@@ -63,28 +64,35 @@ def main():
 
     print("Assembling V2-5 consolidated map data ...")
 
-    # ----- residual surface -----
-    print(f"  loading {RESIDUAL_SURFACE.name} ...")
-    res = duckdb.sql(f"""
-        SELECT h3, n, mean_residual, median_residual, mean_residual_pct,
-               median_residual_pct, lat, lng,
-               boundary_lat, boundary_lng
-        FROM '{RESIDUAL_SURFACE}'
-    """).df()
-    residual_hexes = []
-    for _, row in res.iterrows():
-        residual_hexes.append({
-            "h3": row["h3"],
-            "n": int(row["n"]),
-            "mean_residual": float(round(row["mean_residual"], 1)),
-            "median_residual_pct": float(round(row["median_residual_pct"], 4)),
-            "mean_residual_pct": float(round(row["mean_residual_pct"], 4)),
-            # boundary as list of [lat, lng] pairs (Leaflet polygon format)
-            "boundary": [[round(float(la), 5), round(float(ln), 5)]
-                         for la, ln in zip(row["boundary_lat"],
-                                           row["boundary_lng"])],
-        })
-    print(f"    {len(residual_hexes)} hexes")
+    # ----- residual surface (V4 default + V2 legacy for toggle) ----------------
+    def _load_hex_surface(path, label):
+        print(f"  loading {path.name} ({label}) ...")
+        df = duckdb.sql(f"""
+            SELECT h3, n, mean_residual, median_residual, mean_residual_pct,
+                   median_residual_pct, lat, lng,
+                   boundary_lat, boundary_lng
+            FROM '{path}'
+        """).df()
+        hexes = []
+        for _, row in df.iterrows():
+            hexes.append({
+                "h3": row["h3"],
+                "n": int(row["n"]),
+                "mean_residual": float(round(row["mean_residual"], 1)),
+                "median_residual_pct": float(round(row["median_residual_pct"], 4)),
+                "mean_residual_pct": float(round(row["mean_residual_pct"], 4)),
+                "boundary": [[round(float(la), 5), round(float(ln), 5)]
+                             for la, ln in zip(row["boundary_lat"],
+                                               row["boundary_lng"])],
+            })
+        print(f"    {len(hexes)} hexes")
+        return hexes
+
+    residual_hexes = _load_hex_surface(RESIDUAL_SURFACE, "V4 default")
+    residual_hexes_v2_legacy = (
+        _load_hex_surface(RESIDUAL_SURFACE_V2_LEGACY, "V2 legacy")
+        if RESIDUAL_SURFACE_V2_LEGACY.exists() else []
+    )
 
     # ----- outcode centroids + per-outcode confidence (EPC match rate) -----
     print(f"  loading {CENTROIDS.name} + computing confidence layer ...")
@@ -181,10 +189,20 @@ def main():
     print(f"    {len(journey_times_by_outcode)} outcodes × {len(jt_doc['destinations'])} destinations")
 
     # ----- model + V2-3 verdict metadata (small, for the page's about panel) -----
-    model_meta = json.loads(MODEL_METRICS.read_text())
-    placebo = json.loads(PLACEBO.read_text())
-    placebo_pe = json.loads(PLACEBO_PER_EVENT.read_text())
-    temporal = json.loads(TEMPORAL.read_text())
+    # V4-12.1c: V4 is the canonical baseline. Prefer V4 placebo + per-event
+    # outputs if they exist; fall back to V2 for backward compat.
+    V4_MODEL_METRICS = ROOT / "analysis" / "v4_model_metrics.json"
+    V4_PLACEBO = ROOT / "analysis" / "v4_placebo.json"
+    V4_PLACEBO_PE = ROOT / "analysis" / "v4_placebo_per_event.json"
+    model_meta_path = V4_MODEL_METRICS if V4_MODEL_METRICS.exists() else MODEL_METRICS
+    placebo_path = V4_PLACEBO if V4_PLACEBO.exists() else PLACEBO
+    placebo_pe_path = V4_PLACEBO_PE if V4_PLACEBO_PE.exists() else PLACEBO_PER_EVENT
+    print(f"  V2-3 verdict source: {model_meta_path.name} / "
+          f"{placebo_path.name} / {placebo_pe_path.name}")
+    model_meta = json.loads(model_meta_path.read_text())
+    placebo = json.loads(placebo_path.read_text())
+    placebo_pe = json.loads(placebo_pe_path.read_text())
+    temporal = json.loads(TEMPORAL.read_text())  # temporal not yet refit on V4
 
     # V3 additions (if built)
     v3_formal = (json.loads(V3_FORMAL_TEST.read_text())
@@ -358,15 +376,17 @@ def main():
 
     # ----- assemble payload -----
     payload = {
-        "schema_version": 2,  # V3 additions (cpi, polygons, v3_formal, v3_dashboard)
+        "schema_version": 3,  # V4-12.1c: V4 residual baseline + V2 legacy alongside
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "meta": {
-            "title": "London infrastructure-driven mispricing (V3)",
-            "subtitle": "Honest screen-and-flag tool — V2 verdicts + V3 pre-registered test",
+            "title": "London infrastructure-driven mispricing (V4)",
+            "subtitle": "V4 canonical baseline (V2 legacy available via toggle)",
             "h3_resolution": 8,
+            "baseline_model": "V4" if RESIDUAL_SURFACE.name.startswith("v4") else "V2",
             "verdict": verdict,
         },
         "residual_hexes": residual_hexes,
+        "residual_hexes_v2_legacy": residual_hexes_v2_legacy,
         "outcodes": outcodes_payload,
         "outcode_polygons": polygons_by_outcode,   # V3-0 T3
         "cpi": {                                   # V3-0 T4

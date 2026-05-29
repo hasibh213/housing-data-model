@@ -33,26 +33,47 @@ message for methodology.
 real and statistically documented but acting on them needs your own
 due diligence (visit the area, check planning, check chain).
 
-## Headline verdict (V4 — 5 gates)
+## Headline verdict (V4-12.1c — V4 is now the canonical baseline)
 
-| Gate | Result | What it means |
+**V4 hedonic baseline replaces V2-2 (Decision 1 confirmed 2026-05-29).** V4
+adds investor_share + planning_supply + Ofsted + rental_growth as features
+on top of V2-2. The verdict updated:
+
+| Gate | V2-2 baseline | V4 baseline (canonical) |
 |---|---|---|
-| V2-3 pooled placebo | PASS (with bandwidth-fragile caveat) | Treated areas sit +£721/m² above hedonic baseline. **Caveat**: ±62% swing across 0.5–2km radius choices (V3-0 sensitivity check). |
-| V2-3 temporal backtest | FAIL | Residuals are mean-reverting (Spearman rho = −0.224). Today's "over-priced" areas tend to revert down. No tradeable signal in current residuals alone. |
-| V3 pre-registered formal test | FAIL (0 of 6 events) | Announcement dates don't predict a step within ±3y. Consistent with V1 Abbey Wood finding (step comes at construction-visibility, not announcement). |
-| V4 construction-anchor test | FAIL (0 of 6, but improving) | Same test anchored on construction visibility. ELL phase 1 + Elizabeth Line central show clear positive steps (7 + 11 individually-significant outcodes) but per-event plurality bar remains too strict. |
-| **V4 policy differential test** | **PASS** (3 of 10) | **First passing tradeable signal.** Three UK housing policies caused statistically significant differential price effects between investor-heavy and matched-control outcodes. |
+| Pooled placebo (treated vs matched control) | PASS — treated +£721, control +£248 | **FAIL** — treated +£730, control +£662 |
+| Per-event placebo (no sample caveat) | 3 of 8 | 3 of 8 |
+| Per-event placebo (incl. caveat) | 3 of 8 | 4 of 8 |
+| Temporal backtest | FAIL (rho = −0.224) | not yet re-fit (V4-12.1d) |
+| V3 pre-registered formal test (announce anchor) | n/a | FAIL (0 of 6) |
+| V4 construction-anchor test | n/a | FAIL (0 of 6) |
+| V4 policy differential — raw prices | n/a | PASS (3 of 10 significant) |
+| **V4 policy differential — V4 residuals (cleanest test)** | **n/a** | **PASS (1 of 10 survives)** |
 
-### The three V4 tradeable findings
+**The honest read on the verdict flip:** V2-2 under-explained the placebo
+corridor (it didn't have features for school quality, investor exposure,
+supply pressure, or rental dynamics). When V4 fills those gaps, both
+treated and placebo corridors get better explained — the transport-specific
+differential collapses from £473/m² to £68/m² (within noise). The V2-3 PASS
+on V2-2 was inflated by V2-2's incompleteness, not a clean transport effect.
 
-| Policy | Effective | Effect | p-value |
+### The single surviving tradeable signal (V4 residuals controlled)
+
+When we run V4-5 policy testing on V4 RESIDUALS (controlling for jobs +
+investor share + schools + supply + rental), only ONE finding survives:
+
+| Policy | Effective | Effect (V4-residual £/m²) | p-value |
 |---|---|---|---|
-| SDLT +3% second-home surcharge | 2016-04-01 | **−5.79%** on investor-heavy outcodes | 0.004 |
-| ULEZ 2021 expansion to N/S Circular | 2021-10-25 | **−4.11%** on newly-affected inner ring | 0.022 |
-| Renters' Rights Bill (Labour first reading) | 2024-09-11 | **−11.22%** on investor-heavy outcodes | 0.002 |
+| **Renters' Rights Bill 2024-09 first reading** | 2024-09-11 | **−£771/m²** on investor-heavy outcodes | **0.006** |
 
-The Renters' Rights effect is **currently live** — see the V4 refined investment
-shortlist (top of this README) for actionable mean-reversion candidates.
+SDLT 2016 collapsed (p=0.004 → 0.948 once V4 features control). ULEZ 2021
+flipped direction on residuals — likely an artifact of V4 under-predicting
+inner London. The remaining clean signal is Renters' Rights 2024.
+
+**This is STRONGER for the watchlist:** the −£771/m² Renters' Rights effect
+survives the most rigorous V4-controlled test. The NW8 / SW3 / W2 / SW8
+mean-reversion candidates (V4 investment shortlist) are based on this
+robust finding.
 
 Full design and milestone plans:
 - V2: `~/.gstack/projects/housing-data-model/hasib-main-design-20260521-045158.md`

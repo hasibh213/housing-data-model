@@ -559,6 +559,97 @@ def _validate_v2_placebo():
           f"v2_placebo.json: placebo_corridor.transaction_count empty")
 
 
+def _validate_v4_placebo():
+    """analysis/v4_placebo.json — V4 hedonic baseline (canonical from V4-12.1c).
+
+    Same schema as v2_placebo.json but uses V4 model residuals.
+    Per V4-12.1c verdict-flip finding: the pooled placebo PASS on V2-2 was
+    inflated by V2-2 under-explaining the placebo corridor. V4 baseline
+    explains both corridors more honestly; transport-specific differential
+    collapses. Pass/fail is reported, not asserted.
+    """
+    p = ROOT / "analysis" / "v4_placebo.json"
+    if not p.exists():
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"v4_placebo.json: invalid JSON ({e})")
+        return
+    for k in ("treated_corridor", "placebo_corridor", "pass_condition", "bootstrap"):
+        check(k in d, f"v4_placebo.json: missing top-level '{k}'")
+    ci = d.get("placebo_corridor", {}).get("mean_residual_ci_95")
+    check(isinstance(ci, list) and len(ci) == 2,
+          f"v4_placebo.json: placebo_corridor.mean_residual_ci_95 must be [low, high]")
+
+
+def _validate_v4_placebo_per_event():
+    """analysis/v4_placebo_per_event.json — V4 baseline, per-event."""
+    p = ROOT / "analysis" / "v4_placebo_per_event.json"
+    if not p.exists():
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"v4_placebo_per_event.json: invalid JSON ({e})")
+        return
+    check("events" in d, "v4_placebo_per_event.json: missing events list")
+    check("meta_summary" in d, "v4_placebo_per_event.json: missing meta_summary")
+    pe = d.get("events", [])
+    check(len(pe) >= 6, f"v4_placebo_per_event.json: only {len(pe)} events; expected >=6")
+
+
+def _validate_v4_model_metrics():
+    """analysis/v4_model_metrics.json — V4 spatial-CV fit metrics."""
+    p = ROOT / "analysis" / "v4_model_metrics.json"
+    if not p.exists():
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"v4_model_metrics.json: invalid JSON ({e})")
+        return
+    check(d.get("cv_protocol", {}).get("n_splits") == 5,
+          "v4_model_metrics.json: cv_protocol.n_splits must be 5")
+    check(d.get("cv_protocol", {}).get("method") == "verde.BlockKFold",
+          "v4_model_metrics.json: cv_protocol.method must be verde.BlockKFold")
+    s = d.get("summary", {})
+    med = s.get("median_ape_median")
+    check(med is not None and 0.10 <= med <= 0.20,
+          f"v4_model_metrics.json: median_ape_median {med} outside [0.10, 0.20] sanity range")
+
+
+def _validate_v4_predictions():
+    """data/v4_predictions.parquet — V4-12.1c canonical predictions parquet."""
+    p = DATA / "v4_predictions.parquet"
+    if not p.exists():
+        return
+    rows = duckdb.sql(f"SELECT count(*) FROM '{p}'").fetchone()[0]
+    check(rows >= 1_000_000,
+          f"v4_predictions.parquet: only {rows:,} rows; expected >=1M")
+    # No NaN residuals
+    nans = duckdb.sql(
+        f"SELECT count(*) FROM '{p}' WHERE residual IS NULL OR isnan(residual)"
+    ).fetchone()[0]
+    check(nans == 0,
+          f"v4_predictions.parquet: {nans} rows with NaN residuals")
+
+
+def _validate_v4_policy_test_on_residuals():
+    """analysis/v4_policy_test_on_v4_residuals.json — V4-5 controlled for V4 features."""
+    p = ROOT / "analysis" / "v4_policy_test_on_v4_residuals.json"
+    if not p.exists():
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"v4_policy_test_on_v4_residuals.json: invalid JSON ({e})")
+        return
+    check(d.get("policies_analysed", 0) >= 5,
+          f"v4_policy_test_on_v4_residuals.json: only "
+          f"{d.get('policies_analysed')} policies tested")
+
+
 def _validate_v2_spreg_coefficients():
     """analysis/v2_spreg_coefficients.json — V2-2 interpretable spreg table."""
     p = ROOT / "analysis" / "v2_spreg_coefficients.json"
@@ -1189,6 +1280,11 @@ def main():
         ("yield_divergence_by_outcode_year.csv", _validate_yield_divergence_csv),
         ("v3_formal_test.json", _validate_v3_formal_test),
         ("v3_dashboard.json", _validate_v3_dashboard),
+        ("v4_predictions.parquet", _validate_v4_predictions),
+        ("v4_model_metrics.json", _validate_v4_model_metrics),
+        ("v4_placebo.json", _validate_v4_placebo),
+        ("v4_placebo_per_event.json", _validate_v4_placebo_per_event),
+        ("v4_policy_test_on_v4_residuals.json", _validate_v4_policy_test_on_residuals),
         ("outcode_station_distance.json", _validate_outcode_station_distance),
         ("outcode_journey_times.json", _validate_outcode_journey_times),
         ("events.json", _validate_events),
