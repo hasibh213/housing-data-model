@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-05-29T02:06:16Z",
+  "method": "V4-18: tests whether close-to-station outcodes have grown more expensive RELATIVE to far-from-station outcodes over time. Tercile split by dist_nearest_station_km (V2-4-lite). Per-year mean log-real \u00a3/sale price (CPI-deflated from PPD).",
+  "tercile_thresholds_km": {
+    "close": 0.985,
+    "far": 3.062
+  },
+  "tercile_outcode_counts": {
+    "close": 111,
+    "medium": 113,
+    "far": 110
+  },
+  "per_year": [
+    {
+      "year": 2005,
+      "close_log_real_mean": 12.7861,
+      "medium_log_real_mean": 12.7599,
+      "far_log_real_mean": 12.6704,
+      "close_vs_far_premium_pct": 12.27
+    },
+    {
+      "year": 2006,
+      "close_log_real_mean": 12.8395,
+      "medium_log_real_mean": 12.8118,
+      "far_log_real_mean": 12.7022,
+      "close_vs_far_premium_pct": 14.72
+    },
+    {
+      "year": 2007,
+      "close_log_real_mean": 12.9291,
+      "medium_log_real_mean": 12.8843,
+      "far_log_real_mean": 12.7645,
+      "close_vs_far_premium_pct": 17.89
+    },
+    {
+      "year": 2008,
+      "close_log_real_mean": 12.8997,
+      "medium_log_real_mean": 12.8565,
+      "far_log_real_mean": 12.7319,
+      "close_vs_far_premium_pct": 18.27
+    },
+    {
+      "year": 2009,
+      "close_log_real_mean": 12.8702,
+      "medium_log_real_mean": 12.8216,
+      "far_log_real_mean": 12.6657,
+      "close_vs_far_premium_pct": 22.69
+    },
+    {
+      "year": 2010,
+      "close_log_real_mean": 12.9284,
+      "medium_log_real_mean": 12.897,
+      "far_log_real_mean": 12.7349,
+      "close_vs_far_premium_pct": 21.35
+    },
+    {
+      "year": 2011,
+      "close_log_real_mean": 12.9066,
+      "medium_log_real_mean": 12.867,
+      "far_log_real_mean": 12.6898,
+      "close_vs_far_premium_pct": 24.21
+    },
+    {
+      "year": 2012,
+      "close_log_real_mean": 12.9083,
+      "medium_log_real_mean": 12.8728,
+      "far_log_real_mean": 12.6884,
+      "close_vs_far_premium_pct": 24.6
+    },
+    {
+      "year": 2013,
+      "close_log_real_mean": 12.9785,
+      "medium_log_real_mean": 12.9113,
+      "far_log_real_mean": 12.7118,
+      "close_vs_far_premium_pct": 30.56
+    },
+    {
+      "year": 2014,
+      "close_log_real_mean": 13.0778,
+      "medium_log_real_mean": 12.9888,
+      "far_log_real_mean": 12.7749,
+      "close_vs_far_premium_pct": 35.38
+    },
+    {
+      "year": 2015,
+      "close_log_real_mean": 13.1522,
+      "medium_log_real_mean": 13.0649,
+      "far_log_real_mean": 12.8733,
+      "close_vs_far_premium_pct": 32.17
+    },
+    {
+      "year": 2016,
+      "close_log_real_mean": 13.2081,
+      "medium_log_real_mean": 13.1167,
+      "far_log_real_mean": 12.9432,
+      "close_vs_far_premium_pct": 30.33
+    },
+    {
+      "year": 2017,
+      "close_log_real_mean": 13.1975,
+      "medium_log_real_mean": 13.0947,
+      "far_log_real_mean": 12.9434,
+      "close_vs_far_premium_pct": 28.93
+    },
+    {
+      "year": 2018,
+      "close_log_real_mean": 13.1902,
+      "medium_log_real_mean": 13.0721,
+      "far_log_real_mean": 12.9331,
+      "close_vs_far_premium_pct": 29.32
+    },
+    {
+      "year": 2019,
+      "close_log_real_mean": 13.1738,
+      "medium_log_real_mean": 13.0712,
+      "far_log_real_mean": 12.9143,
+      "close_vs_far_premium_pct": 29.63
+    },
+    {
+      "year": 2020,
+      "close_log_real_mean": 13.229,
+      "medium_log_real_mean": 13.1233,
+      "far_log_real_mean": 12.963,
+      "close_vs_far_premium_pct": 30.47
+    },
+    {
+      "year": 2021,
+      "close_log_real_mean": 13.2102,
+      "medium_log_real_mean": 13.1316,
+      "far_log_real_mean": 12.9964,
+      "close_vs_far_premium_pct": 23.84
+    },
+    {
+      "year": 2022,
+      "close_log_real_mean": 13.1734,
+      "medium_log_real_mean": 13.1002,
+      "far_log_real_mean": 12.9517,
+      "close_vs_far_premium_pct": 24.81
+    },
+    {
+      "year": 2023,
+      "close_log_real_mean": 13.1114,
+      "medium_log_real_mean": 13.0164,
+      "far_log_real_mean": 12.8643,
+      "close_vs_far_premium_pct": 28.03
+    },
+    {
+      "year": 2024,
+      "close_log_real_mean": 13.069,
+      "medium_log_real_mean": 12.9926,
+      "far_log_real_mean": 12.8485,
+      "close_vs_far_premium_pct": 24.67
+    },
+    {
+      "year": 2025,
+      "close_log_real_mean": 12.994,
+      "medium_log_real_mean": 12.9704,
+      "far_log_real_mean": 12.8301,
+      "close_vs_far_premium_pct": 17.81
+    },
+    {
+      "year": 2026,
+      "close_log_real_mean": 12.9099,
+      "medium_log_real_mean": 12.881,
+      "far_log_real_mean": 12.7936,
+      "close_vs_far_premium_pct": 12.34
+    }
+  ],
+  "regression_full_window": {
+    "slope_pct_per_year": 0.24898362507056476,
+    "intercept_pct": -477.5405872388143,
+    "p_value": 0.2673974131159631,
+    "r_squared": 0.06110373740027719,
+    "n_years": 22
+  },
+  "regression_pre_covid_2005_2019": {
+    "slope": 1.3407499999999573,
+    "intercept": -2672.76766666658,
+    "p_value": 1.8980779424415672e-05,
+    "r_squared": 0.7666181683616451,
+    "n_years": 15
+  },
+  "regression_post_covid_2020_2026": {
+    "slope": -2.378214285713912,
+    "intercept": 4834.266071427811,
+    "p_value": 0.020006340589659333,
+    "r_squared": 0.6936424479331924,
+    "n_years": 7
+  },
+  "premium_summary": {
+    "earliest_year": 2005,
+    "earliest_premium_pct": 12.27,
+    "peak_year": 2014,
+    "peak_premium_pct": 35.38,
+    "latest_year": 2026,
+    "latest_premium_pct": 12.34
+  },
+  "hypothesis_supported_pre_covid": true,
+  "hypothesis_rejected_post_covid": true,
+  "verdict": "regime_change_pre_covid_supports_post_covid_rejects"
+}

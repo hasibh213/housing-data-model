@@ -670,6 +670,31 @@ def _validate_v4_policy_test_on_residuals():
           f"{d.get('policies_analysed')} policies tested")
 
 
+def _validate_v4_station_premium_over_time():
+    """analysis/v4_station_premium_over_time.json — V4-18 piecewise close-vs-far premium."""
+    p = ROOT / "analysis" / "v4_station_premium_over_time.json"
+    if not p.exists():
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"v4_station_premium_over_time.json: invalid JSON ({e})")
+        return
+    check("per_year" in d and len(d["per_year"]) >= 15,
+          f"v4_station_premium_over_time.json: per_year only has "
+          f"{len(d.get('per_year', []))} entries (need ≥15)")
+    check("regression_pre_covid_2005_2019" in d,
+          "v4_station_premium_over_time.json: missing regression_pre_covid_2005_2019")
+    check("regression_post_covid_2020_2026" in d,
+          "v4_station_premium_over_time.json: missing regression_post_covid_2020_2026")
+    summary = d.get("premium_summary", {})
+    for k in ("earliest_premium_pct", "peak_premium_pct", "latest_premium_pct"):
+        check(k in summary, f"v4_station_premium_over_time.json/premium_summary: missing {k}")
+    tt = d.get("tercile_thresholds_km", {})
+    check(tt.get("close", 0) > 0 and tt.get("far", 0) > tt.get("close", 0),
+          f"v4_station_premium_over_time.json: tercile thresholds non-monotone: {tt}")
+
+
 def _validate_v2_spreg_coefficients():
     """analysis/v2_spreg_coefficients.json — V2-2 interpretable spreg table."""
     p = ROOT / "analysis" / "v2_spreg_coefficients.json"
@@ -1306,6 +1331,7 @@ def main():
         ("v4_placebo_per_event.json", _validate_v4_placebo_per_event),
         ("v4_policy_test_on_v4_residuals.json", _validate_v4_policy_test_on_residuals),
         ("v4_temporal_backtest.json", _validate_v4_temporal_backtest),
+        ("v4_station_premium_over_time.json", _validate_v4_station_premium_over_time),
         ("outcode_station_distance.json", _validate_outcode_station_distance),
         ("outcode_journey_times.json", _validate_outcode_journey_times),
         ("events.json", _validate_events),
