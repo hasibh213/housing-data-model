@@ -37,6 +37,21 @@ trend is a HEADWIND for them. Their post-COVID real growth is −15% to
 the v4-18..22 finding suggests it may instead persist. The v3 ranking
 (`analysis/v4_investment_shortlist_v3.json`) traffic-lights each pick.
 
+**Three distinct investment lenses are now available** — pick by your thesis:
+
+| Lens | File | Bet | Top 3 |
+|---|---|---|---|
+| v2 mean-reversion | `v4_investment_shortlist_v2.json` | central recovers | SW3 · W2 · SW8 |
+| v3 regime-hedge | `v4_investment_shortlist_v3.json` | v2 with RED/AMBER/GREEN flags | (all v2 RED) |
+| **BTL yield-arbitrage** | `v4_btl_scorecard.json` (V4-28) | renters-not-buyers (V4-27 confirmed post-COVID ρ=+0.22) | NW8 · HA1 · NW6 |
+
+The BTL list is a Brent-cluster discovery: **HA1, HA9, HA0, HA3 (Harrow),
+NW6 (Kilburn), NW10 (Willesden), W9 (Maida Vale)** — 17 of 20 picks are
+NEW (not in v2), reflecting that rental-yield bets target different
+geographies than capital-gain bets. Zero overlap with V4-24 Q4 bull list
+(outer family suburbs) — the two regime-aware theses point to genuinely
+different areas.
+
 ⚠ **This is a research tool, not financial advice.** The findings are
 real and statistically documented but acting on them needs your own
 due diligence (visit the area, check planning, check chain).

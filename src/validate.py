@@ -671,6 +671,30 @@ def _validate_v4_policy_test_on_residuals():
           f"{d.get('policies_analysed')} policies tested")
 
 
+def _validate_v4_btl_scorecard():
+    """analysis/v4_btl_scorecard.json — V4-28 buy-to-let ranking."""
+    p = ROOT / "analysis" / "v4_btl_scorecard.json"
+    if not p.exists():
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"v4_btl_scorecard.json: invalid JSON ({e})")
+        return
+    check(d.get("n_universe_with_all_signals", 0) >= 150,
+          f"v4_btl_scorecard.json: universe size "
+          f"{d.get('n_universe_with_all_signals')} too small")
+    top20 = d.get("top20", [])
+    check(len(top20) >= 15,
+          f"v4_btl_scorecard.json: top20 has {len(top20)} (expected ≥15)")
+    for r in top20[:5]:
+        for k in ("btl_score", "yield_divergence_post_pp", "young_share_pct"):
+            check(k in r, f"v4_btl_scorecard.json: top20 missing {k}")
+        check(r.get("n_txns_2020_2024", 0) >= 30,
+              f"v4_btl_scorecard.json: top20 outcode "
+              f"{r.get('outcode')} below liquidity gate")
+
+
 def _validate_v4_young_vs_yield():
     """analysis/v4_young_vs_yield_divergence.json — V4-27 renters-not-buyers test."""
     p = ROOT / "analysis" / "v4_young_vs_yield_divergence.json"
@@ -1467,6 +1491,7 @@ def main():
         ("v4_young_vs_residuals.json", _validate_v4_young_vs_residuals),
         ("v4_investment_shortlist_v3.json", _validate_v4_shortlist_v3),
         ("v4_young_vs_yield_divergence.json", _validate_v4_young_vs_yield),
+        ("v4_btl_scorecard.json", _validate_v4_btl_scorecard),
         ("young_share_by_outcode.csv", _validate_young_share_csv),
         ("outcode_station_distance.json", _validate_outcode_station_distance),
         ("outcode_journey_times.json", _validate_outcode_journey_times),
