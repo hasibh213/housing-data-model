@@ -51,6 +51,9 @@ data/*
 # London + M25 LA. Frozen snapshot; regen via build_ons_rental_index.py.
 !data/rental_index_by_la.csv
 !data/rental_growth_by_la_year.csv
+# investor_flow_by_month.csv is V4-10 national PPD Category B (investor) monthly
+# transaction volume — substitute for blocked UK Finance BTL mortgage data.
+!data/investor_flow_by_month.csv
 
 # Python
 venv/
