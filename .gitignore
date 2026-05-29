@@ -57,6 +57,9 @@ data/*
 # ofsted_change_2024_2026.csv is V4-11 per-outcode Ofsted change over 2 years.
 # Limited time-series (full historical requires gov.uk archive scraping).
 !data/ofsted_change_2024_2026.csv
+# google_trends_watchlist.csv is V4-13 — Google Trends search interest for
+# top V4 watchlist outcodes 2018-2026 (correlative leading indicator).
+!data/google_trends_watchlist.csv
 
 # Python
 venv/
