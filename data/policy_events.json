@@ -127,6 +127,64 @@
         "MHCLG impact assessment 2024"
       ],
       "confidence": "high"
+    },
+    {
+      "id": "ulez-central-2019",
+      "name": "ULEZ central London launch",
+      "kind": "regulation_geographic",
+      "effective_date": "2019-04-08",
+      "announcement_date": "2017-02-17",
+      "announcement_kind": "policy_decision",
+      "description": "Ultra Low Emission Zone launched in central London (within the Congestion Charge Zone). £12.50/day for non-compliant vehicles. The first geographic emissions zone of its kind in the UK.",
+      "expected_effect": "Suppress prices in central postcodes (E1, EC, WC, W1, SW1, SE1) for properties whose buyers commute by older non-compliant car. Modest effect because central London is already transit-heavy.",
+      "geographic_split": {
+        "treated_outcodes_pattern": "central_only",
+        "control_outcodes_pattern": "outer_london"
+      },
+      "sources": [
+        "TfL ULEZ Implementation 2019",
+        "Mayor of London policy announcement 2017-02-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ulez-expansion-2021",
+      "name": "ULEZ expansion to North/South Circular",
+      "kind": "regulation_geographic",
+      "effective_date": "2021-10-25",
+      "announcement_date": "2018-06-08",
+      "announcement_kind": "tfl_consultation_outcome",
+      "description": "ULEZ expanded from central London to the inner ring bounded by the North Circular Road (A406) and South Circular (A205). A massive geographic expansion affecting ~3.8 million residents and millions of commuters.",
+      "expected_effect": "Suppress prices in newly-affected outcodes (the inner ring between Central and the Circular). Owner-occupiers with older cars face £12.50/day or vehicle replacement.",
+      "geographic_split": {
+        "treated_outcodes_pattern": "inner_ring",
+        "control_outcodes_pattern": "outer_beyond_a406"
+      },
+      "sources": [
+        "TfL ULEZ Expansion Order 2021",
+        "TfL Mayor of London announcement 2018-06-08"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ulez-expansion-2023",
+      "name": "ULEZ expansion to ALL Greater London",
+      "kind": "regulation_geographic",
+      "effective_date": "2023-08-29",
+      "announcement_date": "2022-05-20",
+      "announcement_kind": "mayoral_announcement",
+      "description": "ULEZ expanded to cover ALL of Greater London (inside the M25). Affected outer-London residents who hadn't previously faced ULEZ. Highly controversial — local elections, court challenges, scrappage scheme rolled out. £12.50/day for non-compliant vehicles. Affected ~5 million additional residents.",
+      "expected_effect": "Suppress prices in OUTER London outcodes (BR, CR, KT, etc.) that became newly-ULEZ-affected. Outer London households have higher older-car ownership; the cost burden is real (£12.50/day = ~£4500/yr).",
+      "geographic_split": {
+        "treated_outcodes_pattern": "outer_london",
+        "control_outcodes_pattern": "central_london"
+      },
+      "sources": [
+        "TfL ULEZ Expansion Order 2023",
+        "Mayor of London announcement 2022-05-20",
+        "DEFRA AURN air quality monitoring"
+      ],
+      "confidence": "high"
     }
   ]
 }
