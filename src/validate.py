@@ -30,6 +30,7 @@ V2-0 /review hardening (2026-05-22):
   produces 0 NULLs, but a future HMLR column-shift or schema break would
   silently inflate the ratio and this guard catches it before it ships.
 """
+import csv
 import json
 import math
 import re
@@ -668,6 +669,49 @@ def _validate_v4_policy_test_on_residuals():
     check(d.get("policies_analysed", 0) >= 5,
           f"v4_policy_test_on_v4_residuals.json: only "
           f"{d.get('policies_analysed')} policies tested")
+
+
+def _validate_v4_young_share_correlations():
+    """analysis/v4_young_share_correlations.json — V4-19 Census 2021 age clustering."""
+    p = ROOT / "analysis" / "v4_young_share_correlations.json"
+    if not p.exists():
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"v4_young_share_correlations.json: invalid JSON ({e})")
+        return
+    check(d.get("n_outcodes_with_young_share", 0) >= 150,
+          f"v4_young_share_correlations.json: only "
+          f"{d.get('n_outcodes_with_young_share')} outcodes (need ≥150)")
+    for k in ("top10_young_share", "bottom10_young_share"):
+        check(len(d.get(k, [])) >= 10,
+              f"v4_young_share_correlations.json: {k} has "
+              f"{len(d.get(k, []))} entries (need ≥10)")
+    sale = d.get("correlations", {}).get("young_share_vs_sale_growth", {})
+    check(sale.get("n", 0) >= 100,
+          f"v4_young_share_correlations.json: sale correlation n={sale.get('n')} too small")
+    rho = sale.get("spearman_rho")
+    check(rho is not None and -1 <= rho <= 1,
+          f"v4_young_share_correlations.json: ρ={rho} out of bounds")
+
+
+def _validate_young_share_csv():
+    """data/young_share_by_outcode.csv — Census 2021 age data."""
+    p = ROOT / "data" / "young_share_by_outcode.csv"
+    if not p.exists():
+        return
+    rows = list(csv.DictReader(p.open()))
+    check(len(rows) >= 150, f"young_share_by_outcode.csv: only {len(rows)} rows (need ≥150)")
+    for r in rows[:5]:
+        check(r.get("outcode") and r.get("share_20_34"),
+              f"young_share_by_outcode.csv: missing fields in row {r}")
+    # Share should be in [0, 1]
+    shares = [float(r["share_20_34"]) for r in rows if r.get("share_20_34")]
+    if shares:
+        check(0 <= min(shares) and max(shares) <= 1,
+              f"young_share_by_outcode.csv: share_20_34 out of [0,1]: "
+              f"min={min(shares):.3f} max={max(shares):.3f}")
 
 
 def _validate_v4_station_premium_over_time():
@@ -1332,6 +1376,8 @@ def main():
         ("v4_policy_test_on_v4_residuals.json", _validate_v4_policy_test_on_residuals),
         ("v4_temporal_backtest.json", _validate_v4_temporal_backtest),
         ("v4_station_premium_over_time.json", _validate_v4_station_premium_over_time),
+        ("v4_young_share_correlations.json", _validate_v4_young_share_correlations),
+        ("young_share_by_outcode.csv", _validate_young_share_csv),
         ("outcode_station_distance.json", _validate_outcode_station_distance),
         ("outcode_journey_times.json", _validate_outcode_journey_times),
         ("events.json", _validate_events),

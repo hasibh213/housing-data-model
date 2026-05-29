@@ -63,6 +63,9 @@ data/*
 # yield_divergence_by_outcode_year.csv is V4-17 — per-outcode yield change
 # from cross-tab of V4-9 LA rental × V2-5 outcode repeat-sales.
 !data/yield_divergence_by_outcode_year.csv
+# young_share_by_outcode.csv is V4-19 — Census 2021 TS007A age share aged
+# 20-34 per outcode, via MSOA → outcode population-weighted spatial join.
+!data/young_share_by_outcode.csv
 
 # Python
 venv/

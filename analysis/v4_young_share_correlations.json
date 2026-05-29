@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-05-29T02:15:27Z",
+  "method": "V4-19: tests whether outcodes with high share of young adults (age 20-34, Census 2021) have grown faster in sale and rental terms. Census 2021 TS007A at MSOA level (NOMIS) spatial-joined to outcode polygons via population-weighted centroids.",
+  "n_outcodes_with_young_share": 231,
+  "top10_young_share": [
+    {
+      "outcode": "SW4",
+      "share_20_34": 0.4558,
+      "msoa_count": 5,
+      "total_pop": 40741
+    },
+    {
+      "outcode": "SE1",
+      "share_20_34": 0.4064,
+      "msoa_count": 3,
+      "total_pop": 28567
+    },
+    {
+      "outcode": "E1",
+      "share_20_34": 0.401,
+      "msoa_count": 5,
+      "total_pop": 42394
+    },
+    {
+      "outcode": "W1W",
+      "share_20_34": 0.3997,
+      "msoa_count": 1,
+      "total_pop": 7875
+    },
+    {
+      "outcode": "EC3N",
+      "share_20_34": 0.3973,
+      "msoa_count": 2,
+      "total_pop": 22331
+    },
+    {
+      "outcode": "WC1B",
+      "share_20_34": 0.3936,
+      "msoa_count": 1,
+      "total_pop": 5958
+    },
+    {
+      "outcode": "EC1R",
+      "share_20_34": 0.3934,
+      "msoa_count": 1,
+      "total_pop": 11312
+    },
+    {
+      "outcode": "WC1E",
+      "share_20_34": 0.3882,
+      "msoa_count": 1,
+      "total_pop": 5340
+    },
+    {
+      "outcode": "W2",
+      "share_20_34": 0.3866,
+      "msoa_count": 2,
+      "total_pop": 15845
+    },
+    {
+      "outcode": "N7",
+      "share_20_34": 0.3818,
+      "msoa_count": 5,
+      "total_pop": 51190
+    }
+  ],
+  "bottom10_young_share": [
+    {
+      "outcode": "HA5",
+      "share_20_34": 0.1551,
+      "msoa_count": 5,
+      "total_pop": 36195
+    },
+    {
+      "outcode": "N21",
+      "share_20_34": 0.1529,
+      "msoa_count": 3,
+      "total_pop": 24046
+    },
+    {
+      "outcode": "SW13",
+      "share_20_34": 0.1529,
+      "msoa_count": 2,
+      "total_pop": 21506
+    },
+    {
+      "outcode": "TW12",
+      "share_20_34": 0.1444,
+      "msoa_count": 3,
+      "total_pop": 27036
+    },
+    {
+      "outcode": "TW10",
+      "share_20_34": 0.1405,
+      "msoa_count": 3,
+      "total_pop": 20551
+    },
+    {
+      "outcode": "BR7",
+      "share_20_34": 0.1395,
+      "msoa_count": 3,
+      "total_pop": 25267
+    },
+    {
+      "outcode": "RM14",
+      "share_20_34": 0.1376,
+      "msoa_count": 3,
+      "total_pop": 22736
+    },
+    {
+      "outcode": "CR6",
+      "share_20_34": 0.1361,
+      "msoa_count": 1,
+      "total_pop": 6196
+    },
+    {
+      "outcode": "SW14",
+      "share_20_34": 0.1318,
+      "msoa_count": 1,
+      "total_pop": 9094
+    },
+    {
+      "outcode": "BR6",
+      "share_20_34": 0.1313,
+      "msoa_count": 5,
+      "total_pop": 39452
+    }
+  ],
+  "correlations": {
+    "young_share_vs_sale_growth": {
+      "label": "young_share vs real sale-price growth (2014-16 \u2192 2022-24)",
+      "n": 229,
+      "spearman_rho": -0.3197875550847882,
+      "p_value": 7.685111404911771e-07
+    },
+    "young_share_vs_rental_growth": {
+      "label": "young_share vs rental growth (LA mean YoY 2018-2024)",
+      "n": 231,
+      "spearman_rho": -0.08990215779458204,
+      "p_value": 0.1732795874347116
+    }
+  },
+  "caveats": [
+    "MSOA \u2192 outcode by population-weighted centroid containment (MSOAs straddling boundaries assigned to one outcode only).",
+    "Census 2021 is a SNAPSHOT (March 2021, mid-COVID); post-COVID demographic flux not captured.",
+    "Correlation, not causation: cheaper areas may attract young people, then prices catch up. Direction is undetermined here.",
+    "Census excludes student halls of residence; undergraduate-heavy outcodes (Bloomsbury, Mile End) may be undercounted on young share."
+  ]
+}
