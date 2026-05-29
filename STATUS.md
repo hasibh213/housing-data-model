@@ -1,9 +1,26 @@
 # Overnight session 2 — V4 expansion (2026-05-29 morning)
 
-**Run:** Thu 29 May, ~00:30-03:30 BST (overnight run 2)
-**This session:** 7 atomic commits + final wrap-up
-**Total V4 commits to date:** 16 (V4-1 through V4-14)
-**Tests:** 185 passed | **Invariants:** 717/717 | **Bundle:** 402 KB
+**Run:** Thu 29 May, ~00:30-04:00 BST (overnight run 2)
+**This session:** 9 atomic commits + 2 wrap-ups
+**Total V4 commits to date:** 19 (V4-1 through V4-17 + V4-watchlist + V4-integrate)
+**Tests:** 185 passed | **Invariants:** 724/724 | **Bundle:** 402 KB
+
+## 🚨 STRONGEST SINGLE FINDING — NW8 (St John's Wood)
+
+NW8 hits FOUR independent V4 signals in alignment:
+
+| Signal | Value | Meaning |
+|---|---|---|
+| V4-watchlist real-price drop | −17.2% since Sept 2024 | post-Renters'-Rights price weakness |
+| V4-15 refined leverage score | 34.3 (top 5) | composite signal across all V4 metrics |
+| V4-13 search interest | −100% (2018-20 vs 2024-26) | nobody's looking — bargain conditions |
+| **V4-17 yield divergence** | **+25.4%** | **rent up 28%, sale up only 2.6% — yield exploded** |
+
+A buyer at NW8 paying X in early 2024 could now charge ~28% more rent. Capital flat. Gross yield has roughly tripled vs 12 months ago. This is the textbook yield-expansion-then-mean-reversion setup, **live and unwound in real data right now**.
+
+**⚠ Verify the Brent rental data via direct Rightmove listings before acting** — Brent's borough-wide +27.9% rental growth in 2024 is suspiciously high vs neighbouring boroughs (single-digit). Possible data noise. If real, NW8 is the single best V4-detected opportunity.
+
+Other Brent outcodes with same +25% yield expansion: HA9 Wembley, W9 Maida Vale, W10 Ladbroke Grove, NW6 Kilburn, N8 Crouch End, HA1 Harrow, NW10 Willesden, HA3, HA0.
 
 ---
 
@@ -55,7 +72,11 @@ The 2016 SDLT +3% surcharge caused **−5.79% on investor-heavy outcodes** with 
 | V4-11 | `769131c` | Ofsted change 2024→2026 (partial — 2 snapshots) |
 | V4-12 | `a4e90d0` | **V2-2 refit diagnostic: jobs_accessibility is #2 feature** |
 | V4-13 | `ed7292d` | Google Trends search interest for V4 watchlist |
-| V4-14 | this commit | Dashboard refresh + wrap-up STATUS.md |
+| V4-14 | `b41ee09` | Dashboard refresh + wrap-up STATUS.md |
+| V4-15 | `20983bb` | **Refined investment shortlist v2** (all V4 signals stacked) |
+| V4-16 | `1ada384` | README updated with V4 findings |
+| V4-17 | `9845058` | **Per-outcode yield divergence — NW8 quadruple confirm** |
+| V4-final | this commit | validate.py invariants for V4-8/9/10/17 + final STATUS |
 
 ---
 

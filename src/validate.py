@@ -811,6 +811,72 @@ def _validate_v3_formal_test():
           "v3_formal_test.json: per_event length != events_analysed")
 
 
+def _validate_outcode_to_la_csv():
+    """data/outcode_to_la.csv — V4-8 outcode→LA mapping (postcodes.io)."""
+    p = DATA / "outcode_to_la.csv"
+    if not p.exists():
+        return
+    import csv as _csv
+    with p.open() as f:
+        rows = list(_csv.DictReader(f))
+    check(len(rows) >= 300, f"outcode_to_la.csv: {len(rows)} rows < 300 floor")
+    missing_la = sum(1 for r in rows if not r["primary_la"])
+    check(missing_la < 20,
+          f"outcode_to_la.csv: {missing_la} outcodes missing primary LA")
+
+
+def _validate_planning_per_outcode_csv():
+    """data/planning_per_outcode_year.csv — V4-8 per-outcode supply estimate."""
+    p = DATA / "planning_per_outcode_year.csv"
+    if not p.exists():
+        return
+    import csv as _csv
+    with p.open() as f:
+        rows = list(_csv.DictReader(f))
+    check(len(rows) >= 3000,
+          f"planning_per_outcode_year.csv: {len(rows)} rows < 3000")
+
+
+def _validate_rental_growth_csv():
+    """data/rental_growth_by_la_year.csv — V4-9 ONS rental YoY per LA-year."""
+    p = DATA / "rental_growth_by_la_year.csv"
+    if not p.exists():
+        return
+    import csv as _csv
+    with p.open() as f:
+        rows = list(_csv.DictReader(f))
+    check(len(rows) >= 500,
+          f"rental_growth_by_la_year.csv: {len(rows)} rows < 500 floor")
+    bad = sum(1 for r in rows
+              if r["rental_yoy_pct"] and not (-30 <= float(r["rental_yoy_pct"]) <= 50))
+    check(bad == 0,
+          f"rental_growth_by_la_year.csv: {bad} YoY values outside [-30, 50] sanity range")
+
+
+def _validate_investor_flow_csv():
+    """data/investor_flow_by_month.csv — V4-10 national monthly investor share."""
+    p = DATA / "investor_flow_by_month.csv"
+    if not p.exists():
+        return
+    import csv as _csv
+    with p.open() as f:
+        rows = list(_csv.DictReader(f))
+    check(len(rows) >= 100,
+          f"investor_flow_by_month.csv: {len(rows)} months < 100 floor")
+
+
+def _validate_yield_divergence_csv():
+    """data/yield_divergence_by_outcode_year.csv — V4-17 yield divergence."""
+    p = DATA / "yield_divergence_by_outcode_year.csv"
+    if not p.exists():
+        return
+    import csv as _csv
+    with p.open() as f:
+        rows = list(_csv.DictReader(f))
+    check(len(rows) >= 1000,
+          f"yield_divergence_by_outcode_year.csv: {len(rows)} rows < 1000")
+
+
 def _validate_planning_permissions_csv():
     """data/planning_permissions_by_la.csv — V4-6 M25 LA-yearly planning grants."""
     p = DATA / "planning_permissions_by_la.csv"
@@ -1116,6 +1182,11 @@ def main():
         ("ofsted_by_outcode.csv", _validate_ofsted_by_outcode_csv),
         ("v4_policy_test.json", _validate_v4_policy_test),
         ("planning_permissions_by_la.csv", _validate_planning_permissions_csv),
+        ("outcode_to_la.csv", _validate_outcode_to_la_csv),
+        ("planning_per_outcode_year.csv", _validate_planning_per_outcode_csv),
+        ("rental_growth_by_la_year.csv", _validate_rental_growth_csv),
+        ("investor_flow_by_month.csv", _validate_investor_flow_csv),
+        ("yield_divergence_by_outcode_year.csv", _validate_yield_divergence_csv),
         ("v3_formal_test.json", _validate_v3_formal_test),
         ("v3_dashboard.json", _validate_v3_dashboard),
         ("outcode_station_distance.json", _validate_outcode_station_distance),
