@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-05-29T02:29:52Z",
+  "method": "V4-22: parallel V4 refit with v4_young_share added as 5th V4 feature. Compares CV median APE against production V4 (4 features). Decision rule: merge if improvement \u22650.5pp.",
+  "production_v4_features": [
+    "v4_investor_share_recent",
+    "v4_planning_supply_recent",
+    "v4_ofsted_mean_quality",
+    "v4_rental_growth_recent"
+  ],
+  "with_young_features": [
+    "v4_investor_share_recent",
+    "v4_planning_supply_recent",
+    "v4_ofsted_mean_quality",
+    "v4_rental_growth_recent",
+    "v4_young_share"
+  ],
+  "production_v4_metrics": {
+    "median_ape_min": 0.12520708452180915,
+    "median_ape_median": 0.14591060523347632,
+    "median_ape_max": 0.15839193103591884
+  },
+  "with_young_metrics": {
+    "median_ape_min": 0.12539096478323838,
+    "median_ape_median": 0.14362959020635457,
+    "median_ape_max": 0.16253620439433958
+  },
+  "delta_median_ape_pp": -0.22810150271217466,
+  "decision": "do_not_merge_marginal"
+}

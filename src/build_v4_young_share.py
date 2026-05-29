@@ -64,24 +64,26 @@ CACHE_MSOA_AGE = ROOT / "data" / "raw" / "nomis_msoa_age_2021.csv"
 CACHE_MSOA_GEOM = ROOT / "data" / "raw" / "msoa_2021_bgc.geojson"
 
 # NOMIS dataset NM_2020_1 = TS007A (Age by 5-year age bands, Census 2021).
-# Geography prefix 2013265927TYPE152 = MSOAs within London region (E12000007).
+# geography=TYPE152 (no parent) returns ALL England MSOAs (~7,000).
 # c2021_age_19: 0=Total, 5=20-24, 6=25-29, 7=30-34 — those are what we need.
+# V4-22 extension: was London-only (E12000007), now full England so outer
+# M25 home-county outcodes (Kent/Surrey/Herts/Essex) also get young_share.
 NOMIS_AGE_URL = (
     "https://www.nomisweb.co.uk/api/v01/dataset/NM_2020_1.data.csv"
     "?date=latest"
-    "&geography=2013265927TYPE152"
+    "&geography=TYPE152"
     "&c2021_age_19=0,5,6,7"
     "&measures=20100"
 )
 
-# MSOA 2021 population-weighted centroids — Greater London range
-# (E02000001..E02000983) — ONS Open Geography Portal feature service.
-NOMIS_GEOM_URL = (
+# MSOA 2021 population-weighted centroids. Paginated fetch in fetch_centroids().
+NOMIS_GEOM_URL_TEMPLATE = (
     "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/"
     "MSOA_December_2021_EW_PWC_V2/FeatureServer/0/query"
-    "?where=MSOA21CD+%3E%3D+%27E02000001%27+AND+MSOA21CD+%3C%3D+%27E02000983%27"
+    "?where=MSOA21CD+LIKE+%27E02%25%27"
     "&outFields=MSOA21CD"
     "&outSR=4326&f=geojson&resultRecordCount=2000"
+    "&resultOffset={offset}"
 )
 
 
@@ -97,6 +99,33 @@ def fetch_url(url, cache, label):
     cache.write_bytes(data)
     print(f"  wrote {cache.name} ({len(data)//1024} KB)")
     return data
+
+
+def fetch_centroids_paginated(cache):
+    """Paginate ArcGIS query for all England MSOA21 centroids (~7,000)."""
+    if cache.exists() and cache.stat().st_size > 100_000:
+        print(f"  using cached {cache.name} ({cache.stat().st_size//1024} KB)")
+        return json.loads(cache.read_bytes().decode("utf-8"))
+    print(f"  fetching MSOA centroids in pages of 2000 ...")
+    all_features = []
+    offset = 0
+    while True:
+        url = NOMIS_GEOM_URL_TEMPLATE.format(offset=offset)
+        req = urllib.request.Request(url, headers={"User-Agent": "housing-data-model/0.1"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            data = json.loads(r.read().decode("utf-8"))
+        feats = data.get("features", [])
+        all_features.extend(feats)
+        exceeded = data.get("properties", {}).get("exceededTransferLimit")
+        print(f"    page offset={offset}: +{len(feats)} features (cumulative {len(all_features)})")
+        if not exceeded or not feats:
+            break
+        offset += len(feats)
+    combined = {"type": "FeatureCollection", "features": all_features}
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    cache.write_bytes(json.dumps(combined).encode("utf-8"))
+    print(f"  wrote {cache.name} ({cache.stat().st_size//1024} KB, {len(all_features)} MSOAs)")
+    return combined
 
 
 def point_in_polygon(pt, ring):
@@ -142,8 +171,9 @@ def main():
     print("Step 1: fetch Census 2021 MSOA age data (NOMIS)")
     csv_bytes = fetch_url(NOMIS_AGE_URL, CACHE_MSOA_AGE, "MSOA Age 5yr (TS007A)")
 
-    print("Step 2: fetch MSOA 2021 population-weighted centroids")
-    geom_bytes = fetch_url(NOMIS_GEOM_URL, CACHE_MSOA_GEOM, "MSOA 2021 PWC geojson")
+    print("Step 2: fetch MSOA 2021 population-weighted centroids (all England)")
+    geom = fetch_centroids_paginated(CACHE_MSOA_GEOM)
+    geom_bytes = json.dumps(geom).encode("utf-8")  # for downstream JSON parse
 
     print("\nStep 3: parse NOMIS age CSV")
     # NOMIS CSV columns include: DATE, GEOGRAPHY_CODE, GEOGRAPHY_NAME,
