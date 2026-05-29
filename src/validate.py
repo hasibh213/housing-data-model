@@ -635,6 +635,26 @@ def _validate_v4_predictions():
           f"v4_predictions.parquet: {nans} rows with NaN residuals")
 
 
+def _validate_v4_temporal_backtest():
+    """analysis/v4_temporal_backtest.json — V4-12.1d temporal backtest."""
+    p = ROOT / "analysis" / "v4_temporal_backtest.json"
+    if not p.exists():
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"v4_temporal_backtest.json: invalid JSON ({e})")
+        return
+    check(d.get("split_year_T") == 2019,
+          f"v4_temporal_backtest.json: split_year_T must be 2019")
+    check(d.get("horizon_N") == 5,
+          f"v4_temporal_backtest.json: horizon_N must be 5")
+    corr = d.get("correlation", {})
+    rho = corr.get("spearman_rho")
+    check(rho is not None and -1.0 <= rho <= 1.0,
+          f"v4_temporal_backtest.json: spearman_rho {rho} outside [-1, 1]")
+
+
 def _validate_v4_policy_test_on_residuals():
     """analysis/v4_policy_test_on_v4_residuals.json — V4-5 controlled for V4 features."""
     p = ROOT / "analysis" / "v4_policy_test_on_v4_residuals.json"
@@ -1285,6 +1305,7 @@ def main():
         ("v4_placebo.json", _validate_v4_placebo),
         ("v4_placebo_per_event.json", _validate_v4_placebo_per_event),
         ("v4_policy_test_on_v4_residuals.json", _validate_v4_policy_test_on_residuals),
+        ("v4_temporal_backtest.json", _validate_v4_temporal_backtest),
         ("outcode_station_distance.json", _validate_outcode_station_distance),
         ("outcode_journey_times.json", _validate_outcode_journey_times),
         ("events.json", _validate_events),

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-05-29T02:00:27Z",
+  "method": "V4-12.1d: V2-3 temporal backtest re-fit with V4 structural features. Train on year <= T=2019 with 5-fold BlockKFold spatial CV. Per-outcode mean residual at T vs per-outcode 5y appreciation T\u2192T+5.",
+  "baseline_model": "V4",
+  "split_year_T": 2019,
+  "horizon_N": 5,
+  "n_outcodes_joined": 287,
+  "correlation": {
+    "spearman_rho": -0.29759671223085854,
+    "two_sided_p": 2.7997478352423353e-07,
+    "permutation_p_one_sided": 1.0,
+    "n_permutations": 1000
+  },
+  "pass_condition": {
+    "rho_positive": false,
+    "permutation_p_lt_005": false,
+    "overall_pass": false
+  },
+  "comparison_to_v2": {
+    "v2_rho": -0.224,
+    "v2_permutation_p": 1.0,
+    "v2_overall_pass": false
+  },
+  "n_features_used": {
+    "categorical": 8,
+    "numeric_v2_excluding_jt": 13,
+    "numeric_v4_added": 4
+  }
+}
