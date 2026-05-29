@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-05-29T02:55:12Z",
+  "method": "V4-30: cross-lens consensus picks. For each outcode, percentile-rank within each of 4 lenses (v2 mean-rev, v3 regime-hedge, BTL production, Ablation C outcode-pure BTL). Consensus = top quartile (\u226575th pct) in at least 2 lenses.",
+  "lenses": {
+    "L1_v2": "V4-15 refined_leverage_score (15 outcodes)",
+    "L2_v3": "V4-24 v3_regime_adjusted_score (15 outcodes)",
+    "L3_btl": "V4-28 btl_score (top 30 of 264-outcode universe)",
+    "L4_ablC": "V4-29 Ablation C outcode-pure score (top 20)"
+  },
+  "n_consensus_picks": 5,
+  "consensus_picks_top25": [
+    {
+      "outcode": "NW8",
+      "L1_v2_pct": 0.786,
+      "L2_v3_pct": 0.786,
+      "L3_btl_pct": 1.0,
+      "L4_ablC_pct": null,
+      "lenses_present": 3,
+      "top_quartile_lens_count": 3,
+      "top_quartile_lenses": [
+        "L1_v2_pct",
+        "L2_v3_pct",
+        "L3_btl_pct"
+      ]
+    },
+    {
+      "outcode": "SW3",
+      "L1_v2_pct": 1.0,
+      "L2_v3_pct": 1.0,
+      "L3_btl_pct": null,
+      "L4_ablC_pct": null,
+      "lenses_present": 2,
+      "top_quartile_lens_count": 2,
+      "top_quartile_lenses": [
+        "L1_v2_pct",
+        "L2_v3_pct"
+      ]
+    },
+    {
+      "outcode": "E14",
+      "L1_v2_pct": null,
+      "L2_v3_pct": null,
+      "L3_btl_pct": 0.793,
+      "L4_ablC_pct": 1.0,
+      "lenses_present": 2,
+      "top_quartile_lens_count": 2,
+      "top_quartile_lenses": [
+        "L3_btl_pct",
+        "L4_ablC_pct"
+      ]
+    },
+    {
+      "outcode": "W2",
+      "L1_v2_pct": 0.929,
+      "L2_v3_pct": 0.857,
+      "L3_btl_pct": 0.517,
+      "L4_ablC_pct": 0.737,
+      "lenses_present": 4,
+      "top_quartile_lens_count": 2,
+      "top_quartile_lenses": [
+        "L1_v2_pct",
+        "L2_v3_pct"
+      ]
+    },
+    {
+      "outcode": "SW8",
+      "L1_v2_pct": 0.857,
+      "L2_v3_pct": 0.929,
+      "L3_btl_pct": null,
+      "L4_ablC_pct": 0.421,
+      "lenses_present": 3,
+      "top_quartile_lens_count": 2,
+      "top_quartile_lenses": [
+        "L1_v2_pct",
+        "L2_v3_pct"
+      ]
+    }
+  ],
+  "v3_q4_bulls_x_btl_overlap": [],
+  "interpretation_note": "Consensus picks are the most thesis-robust outcomes \u2014 they score well under BOTH a mean-reversion narrative AND a regime/yield narrative. A pick in 3+ lenses is uncommon and significant; 2 lenses is solid. Single-lens picks may be real but require betting on THAT specific thesis."
+}

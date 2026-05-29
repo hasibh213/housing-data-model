@@ -65,6 +65,21 @@ different thesis: central employment-centre + young clusters — top 5
 become **E14 (Canary Wharf), W1W (Marylebone), E22 (Stratford), E1
 (Whitechapel), WC1X (King's Cross)**.
 
+**V4-30 cross-lens consensus picks** (`analysis/v4_consensus_picks.json`).
+Of the 80 unique outcomes across all 4 ranking lenses (v2, v3, BTL,
+Ablation C), only **5 outcodes** rank in the top quartile of ≥2 lenses:
+
+| # | Outcode | Lenses ≥75th | Notes |
+|---|---|---|---|
+| 1 | **NW8** | 3 (v2, v3, BTL) | St John's Wood — only triple-lens hit |
+| 2 | **SW3** | 2 (v2, v3) | Knightsbridge — top mean-rev pick, RED flag |
+| 3 | **E14** | 2 (BTL, Ablation C) | Canary Wharf — both BTL theses agree |
+| 4 | **W2** | 2 (v2, v3) | Bayswater |
+| 5 | **SW8** | 2 (v2, v3) | Nine Elms |
+
+Q4 bull list (outer family suburbs) ∩ BTL universe = **0 overlap** —
+the regime-suburban and inner-urban-BTL theses are disjoint by design.
+
 ⚠ **This is a research tool, not financial advice.** The findings are
 real and statistically documented but acting on them needs your own
 due diligence (visit the area, check planning, check chain).

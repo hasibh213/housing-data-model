@@ -671,6 +671,27 @@ def _validate_v4_policy_test_on_residuals():
           f"{d.get('policies_analysed')} policies tested")
 
 
+def _validate_v4_consensus_picks():
+    """analysis/v4_consensus_picks.json — V4-30 cross-lens consensus."""
+    p = ROOT / "analysis" / "v4_consensus_picks.json"
+    if not p.exists():
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"v4_consensus_picks.json: invalid JSON ({e})")
+        return
+    check("lenses" in d and len(d["lenses"]) == 4,
+          f"v4_consensus_picks.json: expected 4 lenses, got "
+          f"{len(d.get('lenses', {}))}")
+    picks = d.get("consensus_picks_top25", [])
+    check(len(picks) >= 1,
+          f"v4_consensus_picks.json: no consensus picks found")
+    for r in picks[:5]:
+        check("top_quartile_lens_count" in r and r["top_quartile_lens_count"] >= 2,
+              f"v4_consensus_picks.json: pick {r.get('outcode')} below ≥2 threshold")
+
+
 def _validate_v4_btl_sensitivity():
     """analysis/v4_btl_sensitivity.json — V4-29 BTL ranking robustness check."""
     p = ROOT / "analysis" / "v4_btl_sensitivity.json"
@@ -1512,6 +1533,7 @@ def main():
         ("v4_young_vs_yield_divergence.json", _validate_v4_young_vs_yield),
         ("v4_btl_scorecard.json", _validate_v4_btl_scorecard),
         ("v4_btl_sensitivity.json", _validate_v4_btl_sensitivity),
+        ("v4_consensus_picks.json", _validate_v4_consensus_picks),
         ("young_share_by_outcode.csv", _validate_young_share_csv),
         ("outcode_station_distance.json", _validate_outcode_station_distance),
         ("outcode_journey_times.json", _validate_outcode_journey_times),
