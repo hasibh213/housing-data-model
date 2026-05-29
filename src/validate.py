@@ -671,6 +671,32 @@ def _validate_v4_policy_test_on_residuals():
           f"{d.get('policies_analysed')} policies tested")
 
 
+def _validate_v4_shortlist_v3():
+    """analysis/v4_investment_shortlist_v3.json — V4-24 regime-aware shortlist."""
+    p = ROOT / "analysis" / "v4_investment_shortlist_v3.json"
+    if not p.exists():
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"v4_investment_shortlist_v3.json: invalid JSON ({e})")
+        return
+    enriched = d.get("v2_shortlist_with_regime_context", [])
+    check(len(enriched) >= 10,
+          f"v4_investment_shortlist_v3.json: enriched list too short "
+          f"({len(enriched)})")
+    bull = d.get("regime_aligned_bull_list_top15", [])
+    check(len(bull) >= 10,
+          f"v4_investment_shortlist_v3.json: bull list too short ({len(bull)})")
+    valid_flags = {"GREEN", "AMBER", "RED", "GREY"}
+    for e in enriched[:5]:
+        check(e.get("regime_flag") in valid_flags,
+              f"v4_investment_shortlist_v3.json: invalid regime_flag "
+              f"{e.get('regime_flag')!r}")
+        check("v3_regime_adjusted_score" in e and "quadrant" in e,
+              f"v4_investment_shortlist_v3.json: missing required fields in {e.get('outcode')}")
+
+
 def _validate_v4_young_vs_residuals():
     """analysis/v4_young_vs_residuals.json — V4-21 missing-feature check."""
     p = ROOT / "analysis" / "v4_young_vs_residuals.json"
@@ -1420,6 +1446,7 @@ def main():
         ("v4_young_share_correlations.json", _validate_v4_young_share_correlations),
         ("v4_young_station_interaction.json", _validate_v4_young_station_interaction),
         ("v4_young_vs_residuals.json", _validate_v4_young_vs_residuals),
+        ("v4_investment_shortlist_v3.json", _validate_v4_shortlist_v3),
         ("young_share_by_outcode.csv", _validate_young_share_csv),
         ("outcode_station_distance.json", _validate_outcode_station_distance),
         ("outcode_journey_times.json", _validate_outcode_journey_times),

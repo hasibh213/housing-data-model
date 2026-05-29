@@ -29,6 +29,14 @@ combining 6 V4 signals.
 Full top-15 in `analysis/v4_investment_shortlist_v2.json`. See V4-15 commit
 message for methodology.
 
+**⚠ Read this before acting on the V4-15 picks.** V4-24 (v3 shortlist)
+overlays the V4-18..22 honest-signal findings: 11 of these 15 picks are
+classed **RED** (Q1 central-young-cluster), meaning the WFH/SDLT structural
+trend is a HEADWIND for them. Their post-COVID real growth is −15% to
+−38%. The v2 'mean-reversion' thesis requires that headwind to reverse;
+the v4-18..22 finding suggests it may instead persist. The v3 ranking
+(`analysis/v4_investment_shortlist_v3.json`) traffic-lights each pick.
+
 ⚠ **This is a research tool, not financial advice.** The findings are
 real and statistically documented but acting on them needs your own
 due diligence (visit the area, check planning, check chain).
