@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-05-29T00:27:44Z",
+  "method": "HistGBR on 80/20 split (NOT full spatial CV \u2014 diagnostic only). Permutation importance on 30k test sample, 5 repeats. V2-2 baseline numbers in validate.py UNCHANGED.",
+  "n_rows_fit": 1193575,
+  "n_features": 14,
+  "train_r2": 0.6829127084320306,
+  "test_r2": 0.6775357393953985,
+  "median_test_ape": 0.11068912356773612,
+  "v4_importance_share": 0.27281735537309376,
+  "v4_refit_recommended": true,
+  "feature_importance_ranked": [
+    {
+      "feature": "lng",
+      "is_v4": false,
+      "importance_mean": 0.483064397031893,
+      "importance_std": 0.009945086546555055
+    },
+    {
+      "feature": "jobs_accessibility",
+      "is_v4": true,
+      "importance_mean": 0.34698507703697895,
+      "importance_std": 0.0036166790914681133
+    },
+    {
+      "feature": "year",
+      "is_v4": false,
+      "importance_mean": 0.1933518081230661,
+      "importance_std": 0.0018309356463318902
+    },
+    {
+      "feature": "epc_median_floor_area",
+      "is_v4": false,
+      "importance_mean": 0.17960859184539335,
+      "importance_std": 0.002182181708440181
+    },
+    {
+      "feature": "duration",
+      "is_v4": false,
+      "importance_mean": 0.07948631718417754,
+      "importance_std": 0.0033265891802128494
+    },
+    {
+      "feature": "lat",
+      "is_v4": false,
+      "importance_mean": 0.06993975188313586,
+      "importance_std": 0.0008071194334074514
+    },
+    {
+      "feature": "property_type",
+      "is_v4": false,
+      "importance_mean": 0.06898856902544397,
+      "importance_std": 0.0008562066165754342
+    },
+    {
+      "feature": "epc_construction_age_band",
+      "is_v4": false,
+      "importance_mean": 0.05281274321015801,
+      "importance_std": 0.0013879777122599425
+    },
+    {
+      "feature": "investor_share_recent",
+      "is_v4": true,
+      "importance_mean": 0.04919437404813269,
+      "importance_std": 0.000720383621740914
+    },
+    {
+      "feature": "planning_supply_recent",
+      "is_v4": true,
+      "importance_mean": 0.017872059079191406,
+      "importance_std": 0.0008713793222804078
+    },
+    {
+      "feature": "ofsted_mean_quality",
+      "is_v4": true,
+      "importance_mean": 0.011144984878506214,
+      "importance_std": 0.0006969282227796403
+    },
+    {
+      "feature": "old_new",
+      "is_v4": false,
+      "importance_mean": 0.01064439583924941,
+      "importance_std": 0.0005751759844949828
+    },
+    {
+      "feature": "epc_current_energy_efficiency",
+      "is_v4": false,
+      "importance_mean": 0.009557333309500038,
+      "importance_std": 0.000541723149855005
+    },
+    {
+      "feature": "rental_growth_recent",
+      "is_v4": true,
+      "importance_mean": 0.005294170207040527,
+      "importance_std": 0.00024905920198420154
+    }
+  ]
+}
