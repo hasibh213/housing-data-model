@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-05-29T01:23:25Z",
+  "model_inputs": {
+    "predictions_parquet": "data/v4_predictions.parquet",
+    "centroids_json": "data/outcode_centroids.json",
+    "events_json": "data/events.json"
+  },
+  "treated_corridor": {
+    "outcodes": [
+      "E1",
+      "E12",
+      "E14",
+      "E15",
+      "E16",
+      "E7",
+      "E8",
+      "EC1",
+      "EC1V",
+      "EC2",
+      "IG3",
+      "N1",
+      "N11",
+      "N15",
+      "N22",
+      "N8",
+      "RM2",
+      "SE1",
+      "SE10",
+      "SE13",
+      "SE14",
+      "SE15",
+      "SE16",
+      "SE17",
+      "SE18",
+      "SE2",
+      "SE23",
+      "SE26",
+      "SE5",
+      "SE8",
+      "SW11",
+      "SW12",
+      "SW17",
+      "SW19",
+      "SW1E",
+      "SW1V",
+      "SW4",
+      "SW8",
+      "UB1",
+      "W1",
+      "W1D",
+      "W2",
+      "WC1H",
+      "WC2H"
+    ],
+    "outcode_count": 44,
+    "transaction_count": 140738,
+    "mean_residual": 730.3585986715462
+  },
+  "placebo_corridor": {
+    "outcodes": [
+      "W12",
+      "SE3",
+      "HA1",
+      "N12",
+      "N4",
+      "W3",
+      "NW4",
+      "KT6",
+      "NW2",
+      "SW15",
+      "SW18",
+      "E9",
+      "N3",
+      "SE11",
+      "SW9",
+      "KT1",
+      "E5",
+      "HA9",
+      "W10",
+      "BR3"
+    ],
+    "outcode_count": 20,
+    "transaction_count": 103208,
+    "mean_residual": 662.1818241049665,
+    "mean_residual_ci_95": [
+      239.37353646992557,
+      1094.8993666877686
+    ],
+    "median_local_pricesqm": 6772.151898734177
+  },
+  "matching": {
+    "k_placebo": 20,
+    "axes": [
+      "baseline_price_log",
+      "pct_flat",
+      "mean_age",
+      "epc_match_rate"
+    ],
+    "z_score_means": {
+      "baseline_price_log": 12.110456117238163,
+      "pct_flat": 0.4844264684651581,
+      "mean_age": 1958.0428268760113,
+      "epc_match_rate": 0.24043558040468627
+    },
+    "z_score_stds": {
+      "baseline_price_log": 0.3798782258223463,
+      "pct_flat": 0.24675191346399009,
+      "mean_age": 19.495430631572784,
+      "epc_match_rate": 0.08229990101827712
+    },
+    "treated_centroid_z": {
+      "baseline_price_log": -0.13428220403731225,
+      "pct_flat": 0.6388851070278191,
+      "mean_age": 0.12788595932061572,
+      "epc_match_rate": 0.2154420746924249
+    },
+    "placebo_distances": {
+      "W12": 0.3905825464678238,
+      "SE3": 0.4965303537833953,
+      "HA1": 0.5132380454925991,
+      "N12": 0.5458996536259257,
+      "N4": 0.5529712187231004,
+      "W3": 0.5582333477986282,
+      "NW4": 0.5669233601674263,
+      "KT6": 0.6542461963422299,
+      "NW2": 0.6736486335044048,
+      "SW15": 0.6851022607722869,
+      "SW18": 0.6852807144883192,
+      "E9": 0.7033851446392765,
+      "N3": 0.7239720023041588,
+      "SE11": 0.7284526951878251,
+      "SW9": 0.7291318839809068,
+      "KT1": 0.7572650332606332,
+      "E5": 0.7768742310753541,
+      "HA9": 0.7779766999792553,
+      "W10": 0.7940999583619605,
+      "BR3": 0.8068551136607717
+    }
+  },
+  "pass_condition": {
+    "ci_straddles_zero": false,
+    "below_treated_third": false,
+    "below_absolute_floor": false,
+    "absolute_floor_pricesqm": 338.6075949367089,
+    "treated_direction_ok": true,
+    "overall_pass": false
+  },
+  "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "method": "cluster_outcode",
+    "n_clusters": 20
+  }
+}
