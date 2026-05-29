@@ -262,7 +262,8 @@ def main():
             "significant_policies": [
                 {"id": r["id"], "name": r["name"],
                  "effective_date": r["effective_date"],
-                 "step_pct": r["step_magnitude_high_minus_low_pct"],
+                 "step_pct": r.get("step_magnitude_treated_minus_control_pct")
+                            or r.get("step_magnitude_high_minus_low_pct"),
                  "p_value": r["permutation_p_value"]}
                 for r in v4_policy["per_policy"]
                 if r["permutation_p_value"] < 0.05

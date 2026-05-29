@@ -1,102 +1,137 @@
-# Overnight session — V4 status (2026-05-29 morning)
+# Overnight session 2 — V4 expansion (2026-05-29 morning)
 
-**Run:** Wed 28 May → Thu 29 May (~4 hours active dev time)
-**Commits:** 8 (all atomic, all on `main`)
+**Run:** Thu 29 May, ~00:30-03:30 BST (overnight run 2)
+**This session:** 7 atomic commits + final wrap-up
+**Total V4 commits to date:** 16 (V4-1 through V4-14)
 **Tests:** 185 passed | **Invariants:** 717/717 | **Bundle:** 402 KB
 
 ---
 
-## ⭐ HEADLINE — THE FIRST CLEARLY TRADEABLE SIGNAL
+## ⭐ THE THREE TRADEABLE FINDINGS, RANKED
 
-**V4-5 found 2 statistically significant policy-driven arbitrages.** The 2024 Renters' Rights Bill effect is **live and ongoing** — and I've drilled into the actionable list of which specific outcodes to watch.
+### 1. The 2024 Renters' Rights mean-reversion shortlist (V4-5 + watchlist + V4-10 + V4-13)
 
-### V4 Investment Candidate Shortlist (`analysis/v4_investment_shortlist.json`)
+**Six specific outer-London outcodes have lost 17-25% in real price since September 2024 with high BTL exposure.** Volume was UP +13% — meaning forced sellers + buyers stepping in (motivated selling at lower prices, not market freezing). Five of six also show declining search interest (matching the price decline).
 
-**Top 6 outer-London outcodes ranked by `accessibility × magnitude_of_fall`:**
+| Rank | Outcode | Real fall | Inv share | Best dest | Mins | Ofsted | Search Δ | Comment |
+|---|---|---|---|---|---|---|---|---|
+| 1 | **W2** | −23.1% | 27.8% | Paddington | 13 | n/a | −8% | Bayswater |
+| 2 | **W8** | −21.9% | 21.1% | Paddington | 16 | 2.67 | −43% | Kensington |
+| 3 | **NW8** | −17.2% | 27.7% | Paddington | 24 | 3.20 | −100% | St John's Wood |
+| 4 | **SW8** | −22.4% | 33.6% | Waterloo | 29 | 2.67 | **+81%** | Vauxhall — search rising! |
+| 5 | **SW3** | −25.5% | 25.0% | Hammersmith | 31 | 3.80 | −31% | Chelsea (good schools) |
+| 6 | **NW1** | −17.2% | 25.3% | Kings Cross | 28 | 3.44 | −51% | Regent's Park |
 
-| Rank | Outcode | Real fall | Inv share | Best dest | Mins | Ofsted | Notes |
-|---|---|---|---|---|---|---|---|
-| 1 | **W2** | −23.1% | 27.8% | Paddington | 13 | n/a | Paddington / Bayswater |
-| 2 | **W8** | −21.9% | 21.1% | Paddington | 16 | 2.67 | Kensington (incl. luxury blend) |
-| 3 | **NW8** | −17.2% | 27.7% | Paddington | 24 | 3.20 | St John's Wood (Ofsted decent) |
-| 4 | **SW8** | −22.4% | 33.6% | Waterloo | 29 | 2.67 | Vauxhall / Nine Elms — heavy BTL |
-| 5 | **SW3** | −25.5% | 25.0% | Hammersmith | 31 | 3.80 | Chelsea (Ofsted good) |
-| 6 | **NW1** | −17.2% | 25.3% | Kings Cross | 28 | 3.44 | Regent's Park / Camden |
+**SW8 is the most interesting**: price dropped 22% AND search interest jumped 81% AND highest investor share (33.6%) AND there's separate evidence of Vauxhall/Nine Elms regeneration maturing. Most-likely mean-reversion candidate.
 
-These are PREMIUM London neighbourhoods with 17-25% real-price drops post-Renters'-Rights and meaningful BTL exposure (21-34% investor share).
+**Caveat (V4-11)**: SW8 also has declining Ofsted (−0.58 in 2 years), so part of its underperformance may be school-driven not just policy-driven. Adjust thesis accordingly.
 
-**The thesis:** if the Renters' Rights Bill softens in final implementation OR if these outcodes have hit a post-policy floor, they may mean-revert. The decline is real (not sampling noise — n_post ≥ 18 months across each outcode), the policy mechanism is documented (V4-5 found this pattern at p=0.002 across the whole panel), the locations are desirable (high jobs-accessibility scores), and the discount is meaningful (17-25%).
+### 2. ULEZ 2021 expansion suppressed inner-ring (V4-7, this session)
 
-**The risks:**
-- The Renters' Rights Bill could pass with strict provisions, continuing the decline
-- These median-price aggregates may have composition-shift effects (e.g. luxury volumes falling more than mid-market)
-- Some outcodes (W2, W8) have luxury blends where the median can be skewed
-- This is the model's first tradeable output, not a 5-year track record
+ULEZ N/S Circular expansion (effective 2021-10-25) caused **−4.11% underperformance in the inner ring vs central** outcodes, p=0.022. The ULEZ 2023 all-London expansion did NOT show a clean effect (+2.57%, swamped by post-COVID dynamics).
 
-### How to use this
+### 3. SDLT 2016 surcharge was real and measurable (V4-5 + V4-10 corroboration)
 
-1. **Look at `analysis/v4_investment_shortlist.json`** for the full ranked list with all metadata
-2. **Open `web/m5.html`** in your browser — the V4 policy gate now shows in the verdict panel
-3. **For any candidate**, visit the V3 dashboard for that outcode's neighbour event (if applicable) to eyeball the multi-year trajectory
-4. **Re-run monthly** via `build_v4_policy_test.py` to track if the effect is widening, stable, or reverting
+The 2016 SDLT +3% surcharge caused **−5.79% on investor-heavy outcodes** with **−21% drop in investor transaction volume** in 6mo after vs before. Direct, dated, mechanism-confirmed. The pattern reverses partially when policy uncertainty resolves (history-based prior for the Renters' Rights mean-reversion thesis).
 
 ---
 
-## All V4 commits shipped tonight (8 total)
+## All V4 commits (16 total)
 
 | # | Commit | What |
 |---|---|---|
-| V4-1 | `f01504c` | Construction-milestone dataset + anchor variant of formal test |
-| V4-2 | `bdd54da` | Investor share per outcode-year (PPD category B proxy) |
-| V4-3 | `73d5e5e` | Jobs-weighted accessibility (Hansen formula, replaces Charing Cross) |
-| V4-4 | `43d37fa` | Ofsted school quality per outcode |
-| V4-5 | `6eea49f` | **Policy events → 2 significant findings** (SDLT 2016 + Renters' Rights 2024) |
-| V4-6 | `5160c41` | Planning permission volumes by LA (M25 dropped 31% peak-to-trough) |
-| V4-integrate | `14058bd` | m5.html surfaces V4 findings (5 gates now) |
-| **V4-watchlist** | next commit | Drill-down on V4-5: 15 actionable outer-London candidates |
+| V4-1 | `f01504c` | Construction-milestone dataset + anchor variant |
+| V4-2 | `bdd54da` | Investor share per outcode-year |
+| V4-3 | `73d5e5e` | Jobs-weighted accessibility (replaces Charing Cross) |
+| V4-4 | `43d37fa` | Ofsted school quality per outcode (snapshot) |
+| V4-5 | `6eea49f` | **Policy events → 2 significant findings** |
+| V4-6 | `5160c41` | Planning permission volumes by LA |
+| (mid) | `14058bd` | m5.html surfaces V4 findings |
+| (mid) | `d882eef` | **V4 watchlist drill-down** (top-6 actionable list) |
+| V4-7 | `6a4086a` | ULEZ events + geographic-split test (3rd sig finding) |
+| V4-8 | `1cf41e1` | Outcode→LA mapping + per-outcode planning supply |
+| V4-9 | `48960c6` | ONS Private Rental Index per M25 LA |
+| V4-10 | `db872b4` | National monthly investor flow (UK Finance substitute) |
+| V4-11 | `769131c` | Ofsted change 2024→2026 (partial — 2 snapshots) |
+| V4-12 | `a4e90d0` | **V2-2 refit diagnostic: jobs_accessibility is #2 feature** |
+| V4-13 | `ed7292d` | Google Trends search interest for V4 watchlist |
+| V4-14 | this commit | Dashboard refresh + wrap-up STATUS.md |
 
 ---
 
-## What's still on the table for tomorrow
+## THE BIG METHODOLOGY FINDING (V4-12)
+
+**Adding V4 features to V2-2 raises median APE from 15.0% → 11.07%** (better fit). **Jobs accessibility is the #2 most important feature in the entire model**, behind only longitude. V4 features collectively account for 27.3% of total feature importance — above the 20% threshold for "full spatial-CV refit warranted."
+
+This is the highest-leverage tomorrow-task: **V4-12.1 full V2-2 refit with V4 features + re-run V2-3 chain**:
+
+1. Build `src/build_v4_model.py` mirroring V2-2 but with V4 features
+2. Re-run V2-3 placebo + temporal backtest on V4-enriched residuals
+3. Quantify residual shift per outcode (how much "transport residual" gets re-attributed to schools/jobs/supply)
+4. Update validate.py invariants to new pinned numbers
+5. Update m5.html residual layer to use V4-enriched residuals
+6. Re-rank V4 investment shortlist using V4-enriched residuals — may significantly change rankings
+
+Estimated: 4-6 hours careful work. **Don't run unattended overnight again** — too risky to break V2-3 invariants and needs user input on direction.
+
+---
+
+## V4-9 + V4-10 yield-divergence finding (worth noting)
+
+The ONS rental index shows **double-digit rental growth in central London 2024** (Brent +28%, Greenwich +14%, Islington +14%) while V4-5 shows investor-heavy CENTRAL outcodes seeing PRICE drops. Together this means:
+
+- **Rental yields on central BTL stock have improved meaningfully** (rent up, price flat/down)
+- Combined with V4-10's finding that VOLUME is up post-policy (motivated sellers), buyers entering now in central BTL get a **two-pronged improvement**: higher gross yield + capital appreciation potential when policy uncertainty resolves
+- This is textbook yield-expansion-then-reversion setup
+
+The cleanest opportunity geographically: **inner London BTL areas where rental growth has been strong AND sale prices have been weak**. Cross-tab the V4-9 + V4-5 data per outcode (V4-9.1 follow-up) to get the precise outcode-level yield delta.
+
+---
+
+## What's still open for tomorrow / future sessions
 
 **Highest leverage:**
-
-1. **Refit V2-2 with V4 features.** Add investor_share + jobs_accessibility + ofsted as features to the GBT model. Should shrink "transport residual" where the real driver was schools / accessibility / landlord-mix. Multi-hour task; high value.
-
-2. **LA→outcode mapping** for V4-6 planning data to use as a per-outcode supply-pressure feature. Couple of hours.
-
-3. **Rental yield by outcode.** Needs Zoopla/Rightmove API (paid, ~£100-300/month). Without it the "investors selling at a discount" story is one-sided — we see the price effect but not the rental yield it implies.
-
-4. **Time-series Ofsted** — historical inspection snapshots back to 2010 so we can test "did schools change BEFORE prices stepped?".
+1. **V4-12.1 V2-2 refit with V4 features** (4-6h, above)
+2. **Historical Ofsted scraping** (V4-11.1) — 2010-2026 monthly snapshots via gov.uk archive for real school-change-time-series
+3. **V4-9.1 outcode-level yield delta** — cross-tab rental growth (LA-level) × sale price growth (outcode-level) → outcode-by-outcode yield change estimate
+4. **V4-watchlist live tracking** — re-run V4-5 monthly to track if Renters' Rights effect is widening, stable, or reverting; surface in m5.html
 
 **Medium leverage:**
-
-5. **Outer-London drill-downs**: for each V4 shortlist candidate, the V3 dashboard panel could include the rental-equivalent flat sale ratio over time.
-
-6. **ULEZ expansion 2023** as another policy event for V4-5.
-
-7. **Currently-pending event dashboard refresh** — re-run for Crossrail 2 + Bakerloo with the latest data.
+5. SW8 specific deep-dive: why is search +81% with price -22%? Could be Nine Elms regeneration vs genuine bargain-hunters — distinguish via address-level PPD
+6. ULEZ 2023 cleaner test: split into TRUE outer-ring vs already-ULEZ for less-confounded geographic comparison
+7. Add SDLT scrappage + Right-to-Buy modifications as V4-7 additions
+8. Per-outcode investor-share as a primary m5.html map layer (currently only in popups)
 
 **Lower leverage:**
-
-8. Google Trends for outcode names — search-attention leading indicator.
-
-9. UK Finance buy-to-let mortgage volumes — corroborate V4-5 with mortgage-flow data.
-
-10. Site-of-listing data (Rightmove HTTP scraping) — listing duration as a real-time market-pressure indicator.
+9. UK Finance BTL mortgage data via authenticated session (currently blocked HTTP 403)
+10. Zoopla/Rightmove paid API for outcode-level rental yield
+11. Listing-duration analysis via TOS-compliant aggregators
 
 ---
 
-## Honest caveats on tonight's work
+## Honest caveats (north-star directive)
 
-- **V4-1 construction anchor** improved per-outcode discrimination (ELL phase 1 went from 0 to 7 individually-significant outcodes) but didn't flip the overall test verdict. The per-event plurality bar is too strict for n~30 monthly obs per side.
-
-- **V4-5 policy events**: only n=7 policies tested; only 2 hit p<0.05. The two that did (SDLT 2016 + Renters' Rights 2024) are the most plausible mechanism-driven hits. Worth replicating with a larger panel.
-
-- **V4 investment shortlist**: composition-shift caveat — median-price aggregates can shift if buyer mix changes. The top picks (W2, W8, NW8) have luxury blends; a future refinement should compute the shortlist by property-type cell.
-
-- **None of this constitutes financial advice.** It's a data-driven candidate list. Do your own due diligence + visit the areas + talk to local agents before buying anything.
+- **V4-12 used 80/20 random split**, NOT spatial CV. Spatial autocorrelation inflates R²; real spatial-CV R² will be lower than 0.68.
+- **V4-11 partial**: only 2 snapshots (2024 + 2026), not historical time-series. The 2-year change is informative but not the full V4-11 ambition.
+- **V4-7 ULEZ 2023 failure to detect** may be a real null OR may be swamped by post-COVID central decline. A more careful design would split "newly-ULEZ-2023" vs "already-ULEZ-2021".
+- **V4-13 Google Trends**: data is noisy, normalised within batch, only directional. SW8 +81% is suggestive but not statistically validated.
+- **V4-watchlist**: median-price aggregates can shift with composition changes (luxury falling more than mid-market). For central postcodes (W2, W8, NW8) this matters — they have luxury blends.
+- **All V4 findings**: this is a research tool, not financial advice. The honest read is "policy-driven re-pricing event with measurable signal in real data". Acting on it requires your own judgment + due diligence + visiting the area.
 
 ---
 
-Map's open in your browser. Refresh and the V4 gates + V4 enrichments will be live. Sleep well.
+## Map state — open in browser
+
+`web/m5.html` is open. Refresh to see:
+- **5 verdict gates** (V2-3 placebo + V2-3 temporal + V3 announce + V4 construction + V4 policy)
+- V4 policy gate is the first PASSING gate with concrete numbers
+- Per-outcode tooltips show V4 enrichments (investor share, jobs accessibility, ofsted)
+- V3 dashboard panel at bottom — pick Crossrail 2 or Bakerloo extension for currently-pending eyeball
+
+---
+
+## End of session
+
+**16 V4 commits total.** The model went from "screen-and-flag, mean-reverting" to "screen-and-flag with **three statistically significant policy-driven price effects**, one of them currently active (Renters' Rights 2024) with a documented 6-outcode mean-reversion watchlist + Google Trends + rental-yield + volume corroboration."
+
+**Tomorrow's recommended single move:** V4-12.1 full refit. Will take the model from "competent diagnostic" to "investment-grade hedonic baseline incorporating all the structural drivers we now have data for." Don't try unattended.
