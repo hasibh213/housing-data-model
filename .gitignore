@@ -60,6 +60,9 @@ data/*
 # google_trends_watchlist.csv is V4-13 — Google Trends search interest for
 # top V4 watchlist outcodes 2018-2026 (correlative leading indicator).
 !data/google_trends_watchlist.csv
+# yield_divergence_by_outcode_year.csv is V4-17 — per-outcode yield change
+# from cross-tab of V4-9 LA rental × V2-5 outcode repeat-sales.
+!data/yield_divergence_by_outcode_year.csv
 
 # Python
 venv/
