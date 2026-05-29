@@ -47,6 +47,10 @@ data/*
 # planning_per_outcode_year.csv is the V4-8 join of V4-6 + outcode→LA — supply
 # pressure per outcode per year (uniform LA-distribution proxy).
 !data/planning_per_outcode_year.csv
+# rental_index_by_la.csv is V4-9 ONS IPHRP monthly rental price index per
+# London + M25 LA. Frozen snapshot; regen via build_ons_rental_index.py.
+!data/rental_index_by_la.csv
+!data/rental_growth_by_la_year.csv
 
 # Python
 venv/

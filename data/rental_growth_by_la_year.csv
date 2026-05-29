@@ -1,0 +1,673 @@
+la_name,year,rental_index_yearly_mean,rental_yoy_pct
+Barking and Dagenham,2015,77.48,
+Barking and Dagenham,2016,84.53,9.1
+Barking and Dagenham,2017,89.73,6.15
+Barking and Dagenham,2018,92.05,2.59
+Barking and Dagenham,2019,93.59,1.67
+Barking and Dagenham,2020,95.28,1.8
+Barking and Dagenham,2021,96.35,1.13
+Barking and Dagenham,2022,98.33,2.06
+Barking and Dagenham,2023,102.44,4.17
+Barking and Dagenham,2024,111.05,8.4
+Barking and Dagenham,2025,124.62,12.22
+Barking and Dagenham,2026,129.53,3.94
+Barnet,2015,88.28,
+Barnet,2016,92.85,5.18
+Barnet,2017,93.51,0.7
+Barnet,2018,92.85,-0.7
+Barnet,2019,93.58,0.79
+Barnet,2020,94.65,1.14
+Barnet,2021,94.09,-0.59
+Barnet,2022,96.87,2.96
+Barnet,2023,104.69,8.08
+Barnet,2024,112.11,7.08
+Barnet,2025,119.78,6.84
+Barnet,2026,123.28,2.93
+Basildon,2015,75.76,
+Basildon,2016,81.35,7.37
+Basildon,2017,85.22,4.77
+Basildon,2018,87.23,2.36
+Basildon,2019,89.57,2.68
+Basildon,2020,90.81,1.39
+Basildon,2021,93.86,3.35
+Basildon,2022,97.65,4.04
+Basildon,2023,102.31,4.78
+Basildon,2024,108.47,6.02
+Basildon,2025,115.62,6.59
+Basildon,2026,119.91,3.7
+Bexley,2015,76.15,
+Bexley,2016,80.44,5.64
+Bexley,2017,83.33,3.59
+Bexley,2018,83.9,0.69
+Bexley,2019,85.56,1.98
+Bexley,2020,87.58,2.36
+Bexley,2021,91.74,4.75
+Bexley,2022,96.75,5.46
+Bexley,2023,102.69,6.14
+Bexley,2024,110.05,7.16
+Bexley,2025,121.46,10.37
+Bexley,2026,126.05,3.78
+Brent,2015,91.88,
+Brent,2016,97.37,5.97
+Brent,2017,99.51,2.19
+Brent,2018,97.98,-1.53
+Brent,2019,98.12,0.14
+Brent,2020,96.45,-1.7
+Brent,2021,97.05,0.62
+Brent,2022,98.32,1.31
+Brent,2023,104.26,6.04
+Brent,2024,133.4,27.95
+Brent,2025,132.5,-0.68
+Brent,2026,129.6,-2.19
+Brentwood,2015,80.35,
+Brentwood,2016,86.4,7.53
+Brentwood,2017,87.99,1.85
+Brentwood,2018,89.25,1.42
+Brentwood,2019,89.51,0.3
+Brentwood,2020,89.65,0.15
+Brentwood,2021,93.33,4.11
+Brentwood,2022,97.06,4.0
+Brentwood,2023,101.51,4.58
+Brentwood,2024,108.43,6.82
+Brentwood,2025,112.6,3.84
+Brentwood,2026,113.77,1.05
+Bromley,2015,83.63,
+Bromley,2016,87.23,4.31
+Bromley,2017,89.01,2.04
+Bromley,2018,88.97,-0.05
+Bromley,2019,89.63,0.75
+Bromley,2020,90.87,1.38
+Bromley,2021,93.73,3.14
+Bromley,2022,97.8,4.34
+Bromley,2023,102.92,5.23
+Bromley,2024,110.85,7.71
+Bromley,2025,117.13,5.66
+Bromley,2026,119.76,2.24
+Broxbourne,2015,79.57,
+Broxbourne,2016,85.6,7.57
+Broxbourne,2017,88.7,3.62
+Broxbourne,2018,89.72,1.16
+Broxbourne,2019,90.98,1.41
+Broxbourne,2020,92.5,1.67
+Broxbourne,2021,95.76,3.53
+Broxbourne,2022,98.36,2.71
+Broxbourne,2023,101.62,3.32
+Broxbourne,2024,107.71,5.99
+Broxbourne,2025,122.62,13.84
+Broxbourne,2026,124.99,1.93
+Camden,2015,95.43,
+Camden,2016,95.6,0.18
+Camden,2017,95.64,0.04
+Camden,2018,94.54,-1.15
+Camden,2019,100.97,6.8
+Camden,2020,96.76,-4.17
+Camden,2021,92.35,-4.55
+Camden,2022,95.81,3.74
+Camden,2023,106.31,10.96
+Camden,2024,114.02,7.25
+Camden,2025,125.11,9.73
+Camden,2026,118.68,-5.13
+Castle Point,2015,77.38,
+Castle Point,2016,80.66,4.24
+Castle Point,2017,83.62,3.66
+Castle Point,2018,87.11,4.18
+Castle Point,2019,91.47,5.0
+Castle Point,2020,92.98,1.65
+Castle Point,2021,95.85,3.09
+Castle Point,2022,98.61,2.88
+Castle Point,2023,101.35,2.78
+Castle Point,2024,107.38,5.95
+Castle Point,2025,115.0,7.09
+Castle Point,2026,118.38,2.94
+Croydon,2015,85.18,
+Croydon,2016,88.78,4.23
+Croydon,2017,90.54,1.97
+Croydon,2018,91.9,1.51
+Croydon,2019,92.34,0.48
+Croydon,2020,94.35,2.17
+Croydon,2021,96.88,2.68
+Croydon,2022,99.28,2.47
+Croydon,2023,103.39,4.14
+Croydon,2024,114.07,10.33
+Croydon,2025,121.86,6.83
+Croydon,2026,124.84,2.45
+Dartford,2015,74.0,
+Dartford,2016,78.76,6.43
+Dartford,2017,82.78,5.09
+Dartford,2018,84.35,1.9
+Dartford,2019,86.49,2.53
+Dartford,2020,87.34,0.99
+Dartford,2021,90.93,4.11
+Dartford,2022,95.58,5.11
+Dartford,2023,102.15,6.88
+Dartford,2024,111.99,9.63
+Dartford,2025,120.24,7.37
+Dartford,2026,123.26,2.51
+Ealing,2015,87.89,
+Ealing,2016,91.18,3.74
+Ealing,2017,92.56,1.5
+Ealing,2018,91.25,-1.41
+Ealing,2019,91.37,0.14
+Ealing,2020,95.48,4.49
+Ealing,2021,97.85,2.49
+Ealing,2022,98.39,0.55
+Ealing,2023,103.61,5.3
+Ealing,2024,115.9,11.86
+Ealing,2025,126.93,9.52
+Ealing,2026,127.69,0.6
+Elmbridge,2015,92.68,
+Elmbridge,2016,95.09,2.6
+Elmbridge,2017,96.25,1.22
+Elmbridge,2018,95.56,-0.71
+Elmbridge,2019,97.28,1.8
+Elmbridge,2020,95.33,-2.0
+Elmbridge,2021,98.48,3.3
+Elmbridge,2022,100.21,1.75
+Elmbridge,2023,104.64,4.42
+Elmbridge,2024,113.83,8.79
+Elmbridge,2025,117.49,3.21
+Elmbridge,2026,116.02,-1.25
+Enfield,2015,85.36,
+Enfield,2016,89.83,5.24
+Enfield,2017,93.02,3.55
+Enfield,2018,93.11,0.1
+Enfield,2019,93.0,-0.12
+Enfield,2020,92.81,-0.21
+Enfield,2021,95.05,2.42
+Enfield,2022,97.64,2.72
+Enfield,2023,103.01,5.51
+Enfield,2024,111.68,8.41
+Enfield,2025,122.36,9.56
+Enfield,2026,125.71,2.74
+Epping Forest,2015,79.36,
+Epping Forest,2016,84.73,6.77
+Epping Forest,2017,90.03,6.26
+Epping Forest,2018,93.08,3.39
+Epping Forest,2019,94.49,1.51
+Epping Forest,2020,95.67,1.25
+Epping Forest,2021,97.11,1.5
+Epping Forest,2022,98.88,1.82
+Epping Forest,2023,102.88,4.05
+Epping Forest,2024,109.59,6.52
+Epping Forest,2025,118.94,8.53
+Epping Forest,2026,124.59,4.75
+Epsom and Ewell,2015,86.03,
+Epsom and Ewell,2016,90.15,4.79
+Epsom and Ewell,2017,91.76,1.78
+Epsom and Ewell,2018,91.33,-0.47
+Epsom and Ewell,2019,91.64,0.35
+Epsom and Ewell,2020,93.37,1.88
+Epsom and Ewell,2021,96.75,3.63
+Epsom and Ewell,2022,101.32,4.72
+Epsom and Ewell,2023,101.11,-0.21
+Epsom and Ewell,2024,110.07,8.86
+Epsom and Ewell,2025,113.06,2.72
+Epsom and Ewell,2026,113.7,0.56
+Gravesham,2015,74.99,
+Gravesham,2016,80.35,7.15
+Gravesham,2017,84.77,5.5
+Gravesham,2018,87.37,3.07
+Gravesham,2019,89.88,2.88
+Gravesham,2020,92.06,2.42
+Gravesham,2021,94.05,2.16
+Gravesham,2022,97.07,3.21
+Gravesham,2023,102.19,5.27
+Gravesham,2024,109.82,7.47
+Gravesham,2025,118.68,8.07
+Gravesham,2026,123.89,4.38
+Greenwich,2015,84.78,
+Greenwich,2016,88.51,4.4
+Greenwich,2017,91.04,2.86
+Greenwich,2018,92.93,2.07
+Greenwich,2019,93.2,0.29
+Greenwich,2020,95.67,2.65
+Greenwich,2021,95.2,-0.49
+Greenwich,2022,97.81,2.75
+Greenwich,2023,104.47,6.81
+Greenwich,2024,118.91,13.82
+Greenwich,2025,123.97,4.26
+Greenwich,2026,128.18,3.4
+Hackney,2015,91.27,
+Hackney,2016,94.28,3.3
+Hackney,2017,96.22,2.06
+Hackney,2018,95.92,-0.32
+Hackney,2019,97.49,1.64
+Hackney,2020,97.16,-0.34
+Hackney,2021,94.7,-2.53
+Hackney,2022,95.93,1.3
+Hackney,2023,103.81,8.21
+Hackney,2024,115.4,11.17
+Hackney,2025,125.82,9.04
+Hackney,2026,128.06,1.78
+Hammersmith and Fulham,2015,86.86,
+Hammersmith and Fulham,2016,87.72,0.99
+Hammersmith and Fulham,2017,90.33,2.97
+Hammersmith and Fulham,2018,87.53,-3.09
+Hammersmith and Fulham,2019,91.02,3.98
+Hammersmith and Fulham,2020,93.33,2.54
+Hammersmith and Fulham,2021,94.87,1.65
+Hammersmith and Fulham,2022,96.94,2.18
+Hammersmith and Fulham,2023,105.12,8.44
+Hammersmith and Fulham,2024,115.9,10.25
+Hammersmith and Fulham,2025,124.35,7.3
+Hammersmith and Fulham,2026,123.6,-0.6
+Haringey,2015,85.98,
+Haringey,2016,89.07,3.59
+Haringey,2017,90.81,1.96
+Haringey,2018,89.76,-1.15
+Haringey,2019,92.68,3.24
+Haringey,2020,96.36,3.97
+Haringey,2021,94.61,-1.81
+Haringey,2022,95.68,1.13
+Haringey,2023,103.53,8.21
+Haringey,2024,113.71,9.83
+Haringey,2025,124.25,9.27
+Haringey,2026,125.94,1.36
+Harrow,2015,86.79,
+Harrow,2016,90.67,4.47
+Harrow,2017,93.65,3.28
+Harrow,2018,93.02,-0.67
+Harrow,2019,93.97,1.02
+Harrow,2020,95.38,1.51
+Harrow,2021,96.38,1.05
+Harrow,2022,97.9,1.58
+Harrow,2023,102.87,5.07
+Harrow,2024,113.47,10.31
+Harrow,2025,121.26,6.87
+Harrow,2026,123.63,1.95
+Havering,2015,77.58,
+Havering,2016,82.61,6.48
+Havering,2017,86.81,5.09
+Havering,2018,90.74,4.53
+Havering,2019,92.57,2.02
+Havering,2020,93.55,1.06
+Havering,2021,95.63,2.22
+Havering,2022,97.98,2.46
+Havering,2023,103.39,5.53
+Havering,2024,113.6,9.88
+Havering,2025,124.32,9.43
+Havering,2026,127.96,2.93
+Hertsmere,2015,85.43,
+Hertsmere,2016,89.19,4.39
+Hertsmere,2017,92.05,3.21
+Hertsmere,2018,92.73,0.74
+Hertsmere,2019,92.62,-0.12
+Hertsmere,2020,93.71,1.18
+Hertsmere,2021,94.85,1.21
+Hertsmere,2022,98.05,3.38
+Hertsmere,2023,103.2,5.25
+Hertsmere,2024,109.69,6.29
+Hertsmere,2025,117.73,7.33
+Hertsmere,2026,119.7,1.67
+Hillingdon,2015,86.91,
+Hillingdon,2016,88.34,1.65
+Hillingdon,2017,90.52,2.46
+Hillingdon,2018,91.08,0.62
+Hillingdon,2019,91.22,0.15
+Hillingdon,2020,94.25,3.32
+Hillingdon,2021,96.67,2.57
+Hillingdon,2022,97.39,0.74
+Hillingdon,2023,103.43,6.2
+Hillingdon,2024,114.81,11.01
+Hillingdon,2025,122.93,7.07
+Hillingdon,2026,124.52,1.3
+Hounslow,2015,90.32,
+Hounslow,2016,97.99,8.49
+Hounslow,2017,95.58,-2.46
+Hounslow,2018,89.13,-6.75
+Hounslow,2019,91.27,2.4
+Hounslow,2020,91.66,0.43
+Hounslow,2021,91.4,-0.28
+Hounslow,2022,97.02,6.14
+Hounslow,2023,105.33,8.56
+Hounslow,2024,118.51,12.51
+Hounslow,2025,128.62,8.54
+Hounslow,2026,130.17,1.2
+Islington,2015,93.17,
+Islington,2016,93.97,0.86
+Islington,2017,95.36,1.48
+Islington,2018,95.83,0.49
+Islington,2019,96.53,0.73
+Islington,2020,99.65,3.24
+Islington,2021,94.23,-5.44
+Islington,2022,95.63,1.49
+Islington,2023,105.5,10.32
+Islington,2024,120.04,13.79
+Islington,2025,128.43,6.98
+Islington,2026,130.99,2.0
+Kensington and Chelsea,2015,92.39,
+Kensington and Chelsea,2016,98.32,6.41
+Kensington and Chelsea,2017,101.88,3.63
+Kensington and Chelsea,2018,93.96,-7.77
+Kensington and Chelsea,2019,93.95,-0.01
+Kensington and Chelsea,2020,94.23,0.29
+Kensington and Chelsea,2021,90.28,-4.2
+Kensington and Chelsea,2022,94.11,4.24
+Kensington and Chelsea,2023,105.82,12.45
+Kensington and Chelsea,2024,115.93,9.55
+Kensington and Chelsea,2025,123.72,6.71
+Kensington and Chelsea,2026,123.14,-0.46
+Kingston upon Thames,2015,89.2,
+Kingston upon Thames,2016,92.37,3.56
+Kingston upon Thames,2017,93.32,1.03
+Kingston upon Thames,2018,93.0,-0.34
+Kingston upon Thames,2019,92.79,-0.23
+Kingston upon Thames,2020,93.1,0.33
+Kingston upon Thames,2021,95.49,2.57
+Kingston upon Thames,2022,98.27,2.91
+Kingston upon Thames,2023,103.57,5.4
+Kingston upon Thames,2024,111.07,7.25
+Kingston upon Thames,2025,119.68,7.74
+Kingston upon Thames,2026,120.51,0.7
+Lambeth,2015,86.92,
+Lambeth,2016,90.69,4.33
+Lambeth,2017,91.73,1.15
+Lambeth,2018,90.9,-0.9
+Lambeth,2019,92.57,1.84
+Lambeth,2020,98.06,5.93
+Lambeth,2021,95.73,-2.38
+Lambeth,2022,96.42,0.72
+Lambeth,2023,103.57,7.41
+Lambeth,2024,112.54,8.66
+Lambeth,2025,123.78,9.99
+Lambeth,2026,129.22,4.4
+Lewisham,2015,84.13,
+Lewisham,2016,88.87,5.63
+Lewisham,2017,91.88,3.38
+Lewisham,2018,92.2,0.35
+Lewisham,2019,92.49,0.31
+Lewisham,2020,93.96,1.59
+Lewisham,2021,95.89,2.05
+Lewisham,2022,97.85,2.04
+Lewisham,2023,103.6,5.87
+Lewisham,2024,113.13,9.2
+Lewisham,2025,120.68,6.68
+Lewisham,2026,122.64,1.62
+Merton,2015,84.11,
+Merton,2016,88.33,5.02
+Merton,2017,88.36,0.03
+Merton,2018,87.94,-0.48
+Merton,2019,89.11,1.33
+Merton,2020,92.6,3.92
+Merton,2021,92.17,-0.46
+Merton,2022,95.97,4.12
+Merton,2023,101.96,6.23
+Merton,2024,109.44,7.34
+Merton,2025,117.16,7.05
+Merton,2026,118.66,1.28
+Mole Valley,2015,90.4,
+Mole Valley,2016,93.19,3.09
+Mole Valley,2017,94.42,1.32
+Mole Valley,2018,93.51,-0.97
+Mole Valley,2019,93.94,0.46
+Mole Valley,2020,94.48,0.58
+Mole Valley,2021,94.62,0.14
+Mole Valley,2022,98.98,4.61
+Mole Valley,2023,102.38,3.44
+Mole Valley,2024,110.4,7.82
+Mole Valley,2025,118.64,7.47
+Mole Valley,2026,120.64,1.68
+Newham,2015,82.15,
+Newham,2016,88.67,7.93
+Newham,2017,93.02,4.91
+Newham,2018,95.04,2.17
+Newham,2019,96.05,1.07
+Newham,2020,98.05,2.07
+Newham,2021,98.95,0.93
+Newham,2022,99.0,0.05
+Newham,2023,103.52,4.56
+Newham,2024,110.89,7.12
+Newham,2025,119.3,7.59
+Newham,2026,124.06,3.99
+Redbridge,2015,80.24,
+Redbridge,2016,86.83,8.2
+Redbridge,2017,91.24,5.08
+Redbridge,2018,92.46,1.34
+Redbridge,2019,94.0,1.67
+Redbridge,2020,95.17,1.24
+Redbridge,2021,96.44,1.33
+Redbridge,2022,98.45,2.09
+Redbridge,2023,103.38,5.01
+Redbridge,2024,112.96,9.26
+Redbridge,2025,123.48,9.32
+Redbridge,2026,126.23,2.23
+Reigate and Banstead,2015,84.67,
+Reigate and Banstead,2016,87.57,3.43
+Reigate and Banstead,2017,90.34,3.17
+Reigate and Banstead,2018,90.44,0.1
+Reigate and Banstead,2019,91.32,0.98
+Reigate and Banstead,2020,92.82,1.64
+Reigate and Banstead,2021,94.93,2.28
+Reigate and Banstead,2022,97.41,2.61
+Reigate and Banstead,2023,105.11,7.91
+Reigate and Banstead,2024,114.31,8.75
+Reigate and Banstead,2025,121.0,5.86
+Reigate and Banstead,2026,123.29,1.89
+Richmond upon Thames,2015,91.61,
+Richmond upon Thames,2016,91.61,0.0
+Richmond upon Thames,2017,89.72,-2.06
+Richmond upon Thames,2018,92.86,3.49
+Richmond upon Thames,2019,93.43,0.62
+Richmond upon Thames,2020,96.16,2.92
+Richmond upon Thames,2021,95.91,-0.27
+Richmond upon Thames,2022,98.11,2.3
+Richmond upon Thames,2023,101.74,3.7
+Richmond upon Thames,2024,109.96,8.08
+Richmond upon Thames,2025,121.64,10.61
+Richmond upon Thames,2026,126.1,3.67
+Runnymede,2015,91.34,
+Runnymede,2016,94.49,3.45
+Runnymede,2017,96.1,1.71
+Runnymede,2018,94.35,-1.82
+Runnymede,2019,94.05,-0.31
+Runnymede,2020,94.29,0.25
+Runnymede,2021,94.13,-0.17
+Runnymede,2022,97.62,3.71
+Runnymede,2023,100.67,3.12
+Runnymede,2024,110.39,9.66
+Runnymede,2025,114.93,4.11
+Runnymede,2026,112.29,-2.29
+Sevenoaks,2015,78.83,
+Sevenoaks,2016,80.16,1.68
+Sevenoaks,2017,82.71,3.19
+Sevenoaks,2018,84.85,2.59
+Sevenoaks,2019,86.06,1.43
+Sevenoaks,2020,86.62,0.64
+Sevenoaks,2021,90.59,4.58
+Sevenoaks,2022,97.7,7.85
+Sevenoaks,2023,101.6,3.99
+Sevenoaks,2024,107.45,5.76
+Sevenoaks,2025,113.81,5.92
+Sevenoaks,2026,117.48,3.22
+Slough,2015,79.74,
+Slough,2016,84.21,5.61
+Slough,2017,87.46,3.85
+Slough,2018,89.62,2.47
+Slough,2019,91.61,2.22
+Slough,2020,92.62,1.11
+Slough,2021,94.04,1.53
+Slough,2022,97.6,3.78
+Slough,2023,102.96,5.5
+Slough,2024,113.28,10.02
+Slough,2025,127.05,12.16
+Slough,2026,130.28,2.54
+Southwark,2015,84.17,
+Southwark,2016,87.63,4.12
+Southwark,2017,89.9,2.58
+Southwark,2018,90.17,0.3
+Southwark,2019,91.06,0.99
+Southwark,2020,94.03,3.26
+Southwark,2021,92.81,-1.3
+Southwark,2022,95.4,2.79
+Southwark,2023,104.53,9.57
+Southwark,2024,113.21,8.31
+Southwark,2025,118.79,4.93
+Southwark,2026,120.63,1.55
+Spelthorne,2015,86.4,
+Spelthorne,2016,90.75,5.03
+Spelthorne,2017,91.99,1.36
+Spelthorne,2018,91.84,-0.16
+Spelthorne,2019,92.1,0.28
+Spelthorne,2020,93.84,1.89
+Spelthorne,2021,94.22,0.4
+Spelthorne,2022,97.54,3.53
+Spelthorne,2023,101.59,4.15
+Spelthorne,2024,111.56,9.81
+Spelthorne,2025,118.36,6.1
+Spelthorne,2026,119.83,1.24
+Surrey Heath,2015,87.14,
+Surrey Heath,2016,88.5,1.56
+Surrey Heath,2017,95.28,7.66
+Surrey Heath,2018,94.69,-0.62
+Surrey Heath,2019,92.07,-2.77
+Surrey Heath,2020,92.17,0.11
+Surrey Heath,2021,93.23,1.14
+Surrey Heath,2022,97.11,4.16
+Surrey Heath,2023,104.89,8.01
+Surrey Heath,2024,115.93,10.52
+Surrey Heath,2025,121.62,4.91
+Surrey Heath,2026,123.08,1.2
+Sutton,2015,83.74,
+Sutton,2016,89.18,6.5
+Sutton,2017,90.95,1.98
+Sutton,2018,90.29,-0.72
+Sutton,2019,90.5,0.23
+Sutton,2020,93.21,3.0
+Sutton,2021,94.93,1.84
+Sutton,2022,98.28,3.53
+Sutton,2023,103.5,5.32
+Sutton,2024,116.32,12.38
+Sutton,2025,123.44,6.12
+Sutton,2026,125.56,1.72
+Tandridge,2015,85.65,
+Tandridge,2016,87.94,2.67
+Tandridge,2017,88.85,1.04
+Tandridge,2018,90.45,1.8
+Tandridge,2019,90.59,0.16
+Tandridge,2020,91.76,1.29
+Tandridge,2021,95.12,3.66
+Tandridge,2022,97.82,2.83
+Tandridge,2023,103.42,5.73
+Tandridge,2024,108.67,5.08
+Tandridge,2025,115.1,5.92
+Tandridge,2026,117.99,2.5
+Three Rivers,2015,85.25,
+Three Rivers,2016,91.51,7.34
+Three Rivers,2017,93.11,1.76
+Three Rivers,2018,92.41,-0.75
+Three Rivers,2019,91.88,-0.58
+Three Rivers,2020,91.44,-0.48
+Three Rivers,2021,93.86,2.65
+Three Rivers,2022,97.58,3.96
+Three Rivers,2023,103.6,6.17
+Three Rivers,2024,111.38,7.51
+Three Rivers,2025,120.13,7.86
+Three Rivers,2026,122.6,2.05
+Thurrock,2015,81.54,
+Thurrock,2016,87.16,6.89
+Thurrock,2017,90.17,3.44
+Thurrock,2018,92.72,2.83
+Thurrock,2019,94.77,2.22
+Thurrock,2020,96.58,1.91
+Thurrock,2021,97.46,0.91
+Thurrock,2022,98.82,1.39
+Thurrock,2023,102.98,4.22
+Thurrock,2024,110.11,6.92
+Thurrock,2025,117.84,7.01
+Thurrock,2026,122.16,3.67
+Tonbridge and Malling,2015,77.94,
+Tonbridge and Malling,2016,82.27,5.57
+Tonbridge and Malling,2017,84.99,3.3
+Tonbridge and Malling,2018,87.56,3.03
+Tonbridge and Malling,2019,89.49,2.2
+Tonbridge and Malling,2020,90.48,1.11
+Tonbridge and Malling,2021,92.38,2.11
+Tonbridge and Malling,2022,96.92,4.91
+Tonbridge and Malling,2023,102.56,5.82
+Tonbridge and Malling,2024,109.44,6.71
+Tonbridge and Malling,2025,116.84,6.76
+Tonbridge and Malling,2026,119.6,2.36
+Tower Hamlets,2015,91.21,
+Tower Hamlets,2016,96.54,5.84
+Tower Hamlets,2017,98.95,2.5
+Tower Hamlets,2018,98.36,-0.6
+Tower Hamlets,2019,99.59,1.25
+Tower Hamlets,2020,100.2,0.61
+Tower Hamlets,2021,94.65,-5.54
+Tower Hamlets,2022,94.25,-0.42
+Tower Hamlets,2023,106.52,13.02
+Tower Hamlets,2024,118.16,10.92
+Tower Hamlets,2025,124.75,5.58
+Tower Hamlets,2026,126.4,1.32
+Waltham Forest,2015,82.12,
+Waltham Forest,2016,87.5,6.55
+Waltham Forest,2017,91.19,4.22
+Waltham Forest,2018,92.17,1.07
+Waltham Forest,2019,93.24,1.17
+Waltham Forest,2020,94.86,1.73
+Waltham Forest,2021,96.58,1.81
+Waltham Forest,2022,98.19,1.66
+Waltham Forest,2023,103.18,5.09
+Waltham Forest,2024,112.06,8.6
+Waltham Forest,2025,120.38,7.43
+Waltham Forest,2026,121.65,1.06
+Wandsworth,2015,85.46,
+Wandsworth,2016,88.47,3.51
+Wandsworth,2017,89.11,0.73
+Wandsworth,2018,88.69,-0.48
+Wandsworth,2019,90.69,2.26
+Wandsworth,2020,93.62,3.23
+Wandsworth,2021,92.62,-1.07
+Wandsworth,2022,96.46,4.15
+Wandsworth,2023,102.64,6.41
+Wandsworth,2024,111.52,8.65
+Wandsworth,2025,119.97,7.58
+Wandsworth,2026,123.64,3.06
+Watford,2015,78.42,
+Watford,2016,84.8,8.13
+Watford,2017,88.49,4.35
+Watford,2018,88.76,0.31
+Watford,2019,88.41,-0.39
+Watford,2020,89.13,0.8
+Watford,2021,92.84,4.17
+Watford,2022,97.2,4.69
+Watford,2023,103.54,6.52
+Watford,2024,113.21,9.34
+Watford,2025,119.15,5.25
+Watford,2026,122.33,2.67
+Welwyn Hatfield,2015,84.37,
+Welwyn Hatfield,2016,87.97,4.27
+Welwyn Hatfield,2017,90.8,3.21
+Welwyn Hatfield,2018,92.14,1.48
+Welwyn Hatfield,2019,93.38,1.35
+Welwyn Hatfield,2020,93.64,0.27
+Welwyn Hatfield,2021,95.34,1.81
+Welwyn Hatfield,2022,98.91,3.75
+Welwyn Hatfield,2023,104.41,5.55
+Welwyn Hatfield,2024,111.35,6.65
+Welwyn Hatfield,2025,119.41,7.23
+Welwyn Hatfield,2026,121.63,1.86
+Westminster,2015,96.82,
+Westminster,2016,97.86,1.07
+Westminster,2017,96.4,-1.5
+Westminster,2018,94.96,-1.49
+Westminster,2019,96.43,1.55
+Westminster,2020,99.38,3.06
+Westminster,2021,94.16,-5.25
+Westminster,2022,95.81,1.75
+Westminster,2023,108.75,13.51
+Westminster,2024,119.74,10.11
+Westminster,2025,127.88,6.8
+Westminster,2026,123.78,-3.21
+Windsor and Maidenhead,2015,87.14,
+Windsor and Maidenhead,2016,89.02,2.16
+Windsor and Maidenhead,2017,92.57,3.99
+Windsor and Maidenhead,2018,93.3,0.79
+Windsor and Maidenhead,2019,93.26,-0.04
+Windsor and Maidenhead,2020,92.28,-1.06
+Windsor and Maidenhead,2021,92.43,0.17
+Windsor and Maidenhead,2022,96.7,4.61
+Windsor and Maidenhead,2023,102.0,5.48
+Windsor and Maidenhead,2024,111.57,9.39
+Windsor and Maidenhead,2025,122.19,9.52
+Windsor and Maidenhead,2026,124.81,2.14
