@@ -1,0 +1,335 @@
+outcode,primary_la,all_las
+BR1,Bromley,Bromley;Lewisham
+BR2,Bromley,Bromley
+BR3,Bromley,Bromley;Croydon;Lewisham
+BR4,Bromley,Bromley
+BR5,Bromley,Bromley
+BR6,Bromley,Bromley;Sevenoaks
+BR7,Bromley,Bromley;Greenwich
+BR8,Bromley,Bromley;Dartford;Sevenoaks
+CR0,Croydon,Croydon;Sutton
+CR2,Croydon,Croydon
+CR3,Croydon,Croydon;Tandridge
+CR4,Croydon,Croydon;Lambeth;Merton;Sutton
+CR5,Croydon,Croydon;Reigate and Banstead;Sutton
+CR6,Bromley,Bromley;Croydon;Tandridge
+CR7,Croydon,Croydon;Merton
+CR8,Croydon,Croydon;Sutton;Tandridge
+CR9,Croydon,Croydon;Sutton
+DA1,Bexley,Bexley;Dartford
+DA10,Dartford,Dartford
+DA11,Dartford,Dartford;Gravesham
+DA12,Gravesham,Gravesham
+DA13,Dartford,Dartford;Gravesham;Sevenoaks;Tonbridge and Malling
+DA14,Bexley,Bexley;Bromley;Dartford
+DA15,Bexley,Bexley;Greenwich
+DA16,Bexley,Bexley;Greenwich
+DA17,Bexley,Bexley;Dartford
+DA18,Bexley,Bexley
+DA2,Dartford,Dartford;Sevenoaks
+DA3,Dartford,Dartford;Gravesham;Sevenoaks
+DA4,Dartford,Dartford;Sevenoaks
+DA5,Bexley,Bexley;Dartford
+DA6,Bexley,Bexley
+DA7,Bexley,Bexley
+DA8,Bexley,Bexley
+DA9,Dartford,Dartford
+E1,City of London,City of London;Hackney;Tower Hamlets
+E10,Waltham Forest,Waltham Forest
+E11,Redbridge,Redbridge;Waltham Forest
+E12,Newham,Newham;Redbridge
+E13,Newham,Newham
+E14,Tower Hamlets,Tower Hamlets
+E15,Hackney,Hackney;Newham;Tower Hamlets;Waltham Forest
+E16,Newham,Newham
+E17,Waltham Forest,Waltham Forest
+E18,Redbridge,Redbridge
+E1W,Tower Hamlets,Tower Hamlets
+E2,Hackney,Hackney;Tower Hamlets
+E20,Hackney,Hackney;Newham;Tower Hamlets;Waltham Forest
+E22,Tower Hamlets,Tower Hamlets
+E3,Newham,Newham;Tower Hamlets
+E4,Epping Forest,Epping Forest;Waltham Forest
+E5,Hackney,Hackney;Waltham Forest
+E6,Newham,Newham
+E7,Newham,Newham;Redbridge;Waltham Forest
+E8,Hackney,Hackney;Islington;Tower Hamlets
+E9,Hackney,Hackney;Tower Hamlets
+EC1A,City of London,City of London;Islington
+EC1M,Camden,Camden;City of London;Islington
+EC1N,Camden,Camden;City of London
+EC1R,Camden,Camden;Islington
+EC1V,Hackney,Hackney;Islington
+EC1Y,City of London,City of London;Islington
+EC2A,City of London,City of London;Hackney;Islington
+EC2M,City of London,City of London;Hackney;Islington;Tower Hamlets
+EC2N,City of London,City of London;Islington
+EC2P,City of London,City of London;Islington
+EC2R,City of London,City of London;Islington
+EC2V,City of London,City of London;Islington
+EC2Y,City of London,City of London;Islington
+EC3A,City of London,City of London;Islington
+EC3M,City of London,City of London
+EC3N,City of London,City of London;Tower Hamlets
+EC3R,City of London,City of London;Islington
+EC3V,City of London,City of London;Islington
+EC4A,City of London,City of London;Islington;Westminster
+EC4M,City of London,City of London;Islington
+EC4N,City of London,City of London;Islington
+EC4R,City of London,City of London;Islington
+EC4V,City of London,City of London;Islington
+EC4Y,City of London,City of London;Islington;Westminster
+EN1,Enfield,Enfield
+EN10,Broxbourne,Broxbourne;East Hertfordshire;Epping Forest
+EN11,Broxbourne,Broxbourne;East Hertfordshire;Epping Forest
+EN2,Enfield,Enfield;Welwyn Hatfield
+EN3,Enfield,Enfield
+EN4,Barnet,Barnet;Enfield;Hertsmere
+EN5,Barnet,Barnet;Hertsmere
+EN6,Broxbourne,Broxbourne;Enfield;Hertsmere;Welwyn Hatfield
+EN7,Broxbourne,Broxbourne;Enfield
+EN8,Broxbourne,Broxbourne;Enfield;Epping Forest
+EN9,Broxbourne,Broxbourne;Enfield;Epping Forest
+HA0,Brent,Brent;Ealing
+HA1,Brent,Brent;Harrow
+HA2,Harrow,Harrow
+HA3,Brent,Brent;Harrow
+HA4,Harrow,Harrow;Hillingdon
+HA5,Harrow,Harrow;Hillingdon;Three Rivers
+HA6,Hillingdon,Hillingdon;Three Rivers
+HA7,Barnet,Barnet;Brent;Harrow;Hertsmere
+HA8,Barnet,Barnet;Brent;Harrow
+HA9,Brent,Brent
+IG1,Redbridge,Redbridge
+IG10,Epping Forest,Epping Forest
+IG11,Barking and Dagenham,Barking and Dagenham;Newham;Redbridge
+IG2,Redbridge,Redbridge
+IG3,Redbridge,Redbridge
+IG4,Redbridge,Redbridge
+IG5,Redbridge,Redbridge
+IG6,Redbridge,Redbridge
+IG7,Epping Forest,Epping Forest;Redbridge
+IG8,Epping Forest,Epping Forest;Redbridge;Waltham Forest
+IG9,Epping Forest,Epping Forest;Redbridge
+KT1,Kingston upon Thames,Kingston upon Thames;Richmond upon Thames
+KT10,Elmbridge,Elmbridge
+KT11,Elmbridge,Elmbridge;Guildford;Mole Valley
+KT12,Elmbridge,Elmbridge;Spelthorne
+KT13,Elmbridge,Elmbridge;Runnymede
+KT14,Elmbridge,Elmbridge;Runnymede;Woking
+KT15,Runnymede,Runnymede;Woking
+KT16,Runnymede,Runnymede;Spelthorne
+KT17,Epsom and Ewell,Epsom and Ewell;Reigate and Banstead;Sutton
+KT18,Epsom and Ewell,Epsom and Ewell;Kingston upon Thames;Mole Valley;Reigate and Banstead
+KT19,Epsom and Ewell,Epsom and Ewell;Kingston upon Thames
+KT2,Kingston upon Thames,Kingston upon Thames;Richmond upon Thames
+KT20,Mole Valley,Mole Valley;Reigate and Banstead
+KT21,Mole Valley,Mole Valley
+KT22,Elmbridge,Elmbridge;Kingston upon Thames;Mole Valley
+KT23,Guildford,Guildford;Mole Valley
+KT24,Guildford,Guildford
+KT3,Kingston upon Thames,Kingston upon Thames;Merton
+KT4,Epsom and Ewell,Epsom and Ewell;Kingston upon Thames;Sutton
+KT5,Kingston upon Thames,Kingston upon Thames
+KT6,Elmbridge,Elmbridge;Kingston upon Thames
+KT7,Elmbridge,Elmbridge;Kingston upon Thames
+KT8,Elmbridge,Elmbridge;Richmond upon Thames
+KT9,Elmbridge,Elmbridge;Kingston upon Thames
+N1,Camden,Camden;Hackney;Islington
+N10,Barnet,Barnet;Haringey
+N11,Barnet,Barnet;Enfield;Haringey
+N12,Barnet,Barnet
+N13,Enfield,Enfield;Haringey
+N14,Barnet,Barnet;Enfield
+N15,Hackney,Hackney;Haringey;Islington
+N16,Hackney,Hackney;Islington
+N17,Enfield,Enfield;Haringey;Waltham Forest
+N18,Enfield,Enfield;Haringey
+N19,Camden,Camden;Islington
+N1C,Camden,Camden
+N2,Barnet,Barnet;Haringey
+N20,Barnet,Barnet
+N21,Enfield,Enfield
+N22,Enfield,Enfield;Haringey
+N3,Barnet,Barnet
+N4,Hackney,Hackney;Haringey;Islington
+N5,Hackney,Hackney;Islington
+N6,Barnet,Barnet;Camden;Haringey;Islington
+N7,Camden,Camden;Islington
+N8,Brent,Brent;Haringey;Islington
+N9,Enfield,Enfield
+NW1,Camden,Camden;Westminster
+NW10,Brent,Brent;Ealing;Hammersmith and Fulham
+NW11,Barnet,Barnet
+NW2,Barnet,Barnet;Brent;Camden
+NW3,Barnet,Barnet;Camden
+NW4,Barnet,Barnet
+NW5,Camden,Camden;Islington
+NW6,Brent,Brent;Camden;Westminster
+NW7,Barnet,Barnet
+NW8,Brent,Brent;Camden;Westminster
+NW9,Barnet,Barnet;Brent;Harrow
+RM1,Havering,Havering
+RM10,Barking and Dagenham,Barking and Dagenham
+RM11,Havering,Havering
+RM12,Havering,Havering
+RM13,Havering,Havering
+RM14,Brentwood,Brentwood;Havering;Thurrock
+RM15,Havering,Havering;Thurrock
+RM16,Thurrock,Thurrock
+RM17,Thurrock,Thurrock
+RM18,Thurrock,Thurrock
+RM19,Thurrock,Thurrock
+RM2,Havering,Havering
+RM20,Thurrock,Thurrock
+RM3,Havering,Havering
+RM4,Brentwood,Brentwood;Epping Forest;Havering
+RM5,Barking and Dagenham,Barking and Dagenham;Havering;Redbridge
+RM6,Barking and Dagenham,Barking and Dagenham;Redbridge
+RM7,Barking and Dagenham,Barking and Dagenham;Havering
+RM8,Barking and Dagenham,Barking and Dagenham;Redbridge
+RM9,Barking and Dagenham,Barking and Dagenham;Havering
+SE1,Lambeth,Lambeth;Southwark
+SE10,Greenwich,Greenwich;Lewisham
+SE11,Lambeth,Lambeth;Southwark
+SE12,Bromley,Bromley;Greenwich;Lewisham
+SE13,Greenwich,Greenwich;Lewisham
+SE14,Lewisham,Lewisham;Southwark
+SE15,Lewisham,Lewisham;Southwark
+SE16,Lewisham,Lewisham;Southwark
+SE17,Southwark,Southwark
+SE18,Greenwich,Greenwich
+SE19,Bromley,Bromley;Croydon;Lambeth;Southwark
+SE2,Bexley,Bexley;Greenwich
+SE20,Bromley,Bromley
+SE21,Lambeth,Lambeth;Southwark
+SE22,Southwark,Southwark
+SE23,Lewisham,Lewisham;Southwark
+SE24,Lambeth,Lambeth;Southwark
+SE25,Croydon,Croydon
+SE26,Bromley,Bromley;Lewisham;Southwark
+SE27,Lambeth,Lambeth
+SE28,Bexley,Bexley;Greenwich
+SE3,Greenwich,Greenwich;Lewisham
+SE4,Lewisham,Lewisham;Southwark
+SE5,Lambeth,Lambeth;Southwark
+SE6,Lewisham,Lewisham
+SE7,Greenwich,Greenwich
+SE8,Greenwich,Greenwich;Lewisham;Southwark
+SE9,Bexley,Bexley;Bromley;Greenwich;Lewisham
+SM1,Sutton,Sutton
+SM2,Epsom and Ewell,Epsom and Ewell;Reigate and Banstead;Sutton
+SM3,Epsom and Ewell,Epsom and Ewell;Merton;Sutton
+SM4,Merton,Merton;Sutton
+SM5,Reigate and Banstead,Reigate and Banstead;Sutton
+SM6,Sutton,Sutton
+SM7,Reigate and Banstead,Reigate and Banstead;Sutton
+SW10,Hammersmith and Fulham,Hammersmith and Fulham;Kensington and Chelsea
+SW11,Wandsworth,Wandsworth
+SW12,Lambeth,Lambeth;Wandsworth
+SW13,Richmond upon Thames,Richmond upon Thames
+SW14,Richmond upon Thames,Richmond upon Thames
+SW15,Kingston upon Thames,Kingston upon Thames;Richmond upon Thames;Wandsworth
+SW16,Croydon,Croydon;Lambeth;Merton;Wandsworth
+SW17,Merton,Merton;Wandsworth
+SW18,Merton,Merton;Wandsworth
+SW19,Merton,Merton;Wandsworth
+SW1A,Wandsworth,Wandsworth;Westminster
+SW1E,Wandsworth,Wandsworth;Westminster
+SW1H,Wandsworth,Wandsworth;Westminster
+SW1P,Wandsworth,Wandsworth;Westminster
+SW1V,Wandsworth,Wandsworth;Westminster
+SW1W,Kensington and Chelsea,Kensington and Chelsea;Wandsworth;Westminster
+SW1X,Kensington and Chelsea,Kensington and Chelsea;Wandsworth;Westminster
+SW1Y,Wandsworth,Wandsworth;Westminster
+SW2,Lambeth,Lambeth
+SW20,Kingston upon Thames,Kingston upon Thames;Merton
+SW3,Kensington and Chelsea,Kensington and Chelsea;Lambeth;Westminster
+SW4,Lambeth,Lambeth;Wandsworth
+SW5,Kensington and Chelsea,Kensington and Chelsea
+SW6,Hammersmith and Fulham,Hammersmith and Fulham
+SW7,Kensington and Chelsea,Kensington and Chelsea;Westminster
+SW8,Lambeth,Lambeth;Wandsworth
+SW9,Lambeth,Lambeth
+TW1,Hounslow,Hounslow;Richmond upon Thames
+TW10,Kingston upon Thames,Kingston upon Thames;Richmond upon Thames
+TW11,Richmond upon Thames,Richmond upon Thames
+TW12,Richmond upon Thames,Richmond upon Thames;Spelthorne
+TW13,Hounslow,Hounslow;Richmond upon Thames
+TW14,Hillingdon,Hillingdon;Hounslow;Spelthorne
+TW15,Hounslow,Hounslow;Spelthorne
+TW16,Elmbridge,Elmbridge;Spelthorne
+TW17,Elmbridge,Elmbridge;Spelthorne
+TW18,Runnymede,Runnymede;Spelthorne;Windsor and Maidenhead
+TW19,Hillingdon,Hillingdon;Hounslow;Runnymede;Spelthorne;Windsor and Maidenhead
+TW2,Hounslow,Hounslow;Richmond upon Thames
+TW20,Runnymede,Runnymede
+TW3,Hounslow,Hounslow;Richmond upon Thames
+TW4,Hounslow,Hounslow;Richmond upon Thames
+TW5,Hounslow,Hounslow
+TW6,Hillingdon,Hillingdon;Hounslow;Spelthorne
+TW7,Hounslow,Hounslow;Richmond upon Thames
+TW8,Ealing,Ealing;Hounslow
+TW9,Richmond upon Thames,Richmond upon Thames
+UB1,Ealing,Ealing;Hillingdon
+UB10,Hillingdon,Hillingdon
+UB11,Hillingdon,Hillingdon
+UB2,Ealing,Ealing;Hillingdon;Hounslow
+UB3,Hillingdon,Hillingdon
+UB4,Hillingdon,Hillingdon
+UB5,Ealing,Ealing;Harrow;Hillingdon
+UB6,Ealing,Ealing;Harrow
+UB7,Hillingdon,Hillingdon
+UB8,Buckinghamshire,Buckinghamshire;Hillingdon
+UB9,Buckinghamshire,Buckinghamshire;Hillingdon;Three Rivers
+W10,Brent,Brent;Ealing;Hammersmith and Fulham;Kensington and Chelsea;Westminster
+W11,Ealing,Ealing;Hammersmith and Fulham;Kensington and Chelsea;Westminster
+W12,Ealing,Ealing;Hammersmith and Fulham
+W13,Ealing,Ealing
+W14,Hammersmith and Fulham,Hammersmith and Fulham;Kensington and Chelsea
+W1A,Islington,Islington;Westminster
+W1B,Westminster,Westminster
+W1C,Westminster,Westminster
+W1D,Westminster,Westminster
+W1F,Westminster,Westminster
+W1G,Islington,Islington;Westminster
+W1H,Westminster,Westminster
+W1J,Islington,Islington;Westminster
+W1K,Westminster,Westminster
+W1S,Westminster,Westminster
+W1T,Camden,Camden;Westminster
+W1U,Westminster,Westminster
+W1W,Islington,Islington;Westminster
+W2,Ealing,Ealing;Kensington and Chelsea;Westminster
+W3,Ealing,Ealing;Hammersmith and Fulham;Hounslow
+W4,Ealing,Ealing;Hammersmith and Fulham;Hounslow
+W5,Ealing,Ealing;Hounslow
+W6,Hammersmith and Fulham,Hammersmith and Fulham;Hounslow
+W7,Ealing,Ealing
+W8,Kensington and Chelsea,Kensington and Chelsea
+W9,Brent,Brent;Camden;Kensington and Chelsea;Westminster
+WC1A,Camden,Camden;Islington
+WC1B,Camden,Camden;Islington
+WC1E,Camden,Camden
+WC1H,Camden,Camden;Islington
+WC1N,Camden,Camden;Islington
+WC1R,Camden,Camden
+WC1V,Camden,Camden;City of London;Islington
+WC1X,Camden,Camden;Islington
+WC2A,Camden,Camden;City of London;Islington;Westminster
+WC2B,Camden,Camden;Islington;Westminster
+WC2E,Westminster,Westminster
+WC2H,Camden,Camden;Islington;Westminster
+WC2N,Islington,Islington;Westminster
+WC2R,Islington,Islington;Westminster
+WD17,Watford,Watford
+WD18,Three Rivers,Three Rivers;Watford
+WD19,Hertsmere,Hertsmere;Three Rivers;Watford
+WD23,Harrow,Harrow;Hertsmere;Watford
+WD24,Watford,Watford
+WD25,Hertsmere,Hertsmere;St Albans;Three Rivers;Watford
+WD3,Buckinghamshire,Buckinghamshire;Hillingdon;Three Rivers;Watford
+WD4,Dacorum,Dacorum;Three Rivers;Watford
+WD5,St Albans,St Albans;Three Rivers;Watford
+WD6,Barnet,Barnet;Hertsmere
+WD7,Hertsmere,Hertsmere;St Albans

@@ -41,6 +41,12 @@ data/*
 # planning_permissions_by_la.csv is the V4-6 M25 LA-quarterly planning grants
 # from gov.uk PS2 dataset. Frozen snapshot; regen via build_planning_permissions.py.
 !data/planning_permissions_by_la.csv
+# outcode_to_la.csv is the V4-8 outcode→Local Authority mapping from postcodes.io.
+# Frozen snapshot; regen via build_outcode_to_la.py.
+!data/outcode_to_la.csv
+# planning_per_outcode_year.csv is the V4-8 join of V4-6 + outcode→LA — supply
+# pressure per outcode per year (uniform LA-distribution proxy).
+!data/planning_per_outcode_year.csv
 
 # Python
 venv/
