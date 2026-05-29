@@ -52,6 +52,19 @@ geographies than capital-gain bets. Zero overlap with V4-24 Q4 bull list
 (outer family suburbs) — the two regime-aware theses point to genuinely
 different areas.
 
+**V4-29 sensitivity caveat (read before acting on BTL picks).** Brent's
+10/20 dominance in the BTL top-20 collapses to 0/20 when both
+LA-aggregated signals (rental_growth_la and yield_divergence) are
+dropped (`analysis/v4_btl_sensitivity.json`, Ablation C). It's a real
+signal IF you trust ONS LA-level rental as the smallest valid unit for
+rental data. Within Brent the per-outcode ranking (HA1 vs NW6 vs W9) is
+below the model's resolution — pick by other factors (lease, ground rent,
+specific street/block). The Ablation C ranking uses only outcode-pure
+signals (young_share + investor_share + accessibility) and surfaces a
+different thesis: central employment-centre + young clusters — top 5
+become **E14 (Canary Wharf), W1W (Marylebone), E22 (Stratford), E1
+(Whitechapel), WC1X (King's Cross)**.
+
 ⚠ **This is a research tool, not financial advice.** The findings are
 real and statistically documented but acting on them needs your own
 due diligence (visit the area, check planning, check chain).

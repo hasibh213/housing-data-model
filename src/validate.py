@@ -671,6 +671,25 @@ def _validate_v4_policy_test_on_residuals():
           f"{d.get('policies_analysed')} policies tested")
 
 
+def _validate_v4_btl_sensitivity():
+    """analysis/v4_btl_sensitivity.json — V4-29 BTL ranking robustness check."""
+    p = ROOT / "analysis" / "v4_btl_sensitivity.json"
+    if not p.exists():
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"v4_btl_sensitivity.json: invalid JSON ({e})")
+        return
+    ablations = d.get("ablations", {})
+    for key in ("A_no_rental_growth", "B_no_yield_div", "C_neither"):
+        check(key in ablations,
+              f"v4_btl_sensitivity.json: missing ablation {key}")
+        if key in ablations:
+            check(len(ablations[key].get("top20", [])) >= 15,
+                  f"v4_btl_sensitivity.json/{key}: top20 too short")
+
+
 def _validate_v4_btl_scorecard():
     """analysis/v4_btl_scorecard.json — V4-28 buy-to-let ranking."""
     p = ROOT / "analysis" / "v4_btl_scorecard.json"
@@ -1492,6 +1511,7 @@ def main():
         ("v4_investment_shortlist_v3.json", _validate_v4_shortlist_v3),
         ("v4_young_vs_yield_divergence.json", _validate_v4_young_vs_yield),
         ("v4_btl_scorecard.json", _validate_v4_btl_scorecard),
+        ("v4_btl_sensitivity.json", _validate_v4_btl_sensitivity),
         ("young_share_by_outcode.csv", _validate_young_share_csv),
         ("outcode_station_distance.json", _validate_outcode_station_distance),
         ("outcode_journey_times.json", _validate_outcode_journey_times),

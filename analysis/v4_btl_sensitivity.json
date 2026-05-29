@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-05-29T02:52:35Z",
+  "method": "V4-29: sensitivity check on V4-28 BTL scorecard. Re-runs ranking with rental_growth and/or yield_divergence ablated to test whether Brent-cluster dominance is robust or an LA-aggregation artifact.",
+  "production_v4_28_top20_brent_count": 10,
+  "ablations": {
+    "A_no_rental_growth": {
+      "weights": {
+        "yield_div_post": 0.4,
+        "young_share": 0.3,
+        "investor_share": 0.2,
+        "accessibility": 0.1
+      },
+      "n_universe": 261,
+      "top20": [
+        {
+          "outcode": "E14",
+          "score": 2.798606599950788,
+          "la": "Tower Hamlets"
+        },
+        {
+          "outcode": "W1W",
+          "score": 1.897740709563152,
+          "la": "Islington"
+        },
+        {
+          "outcode": "NW8",
+          "score": 1.7672326413873878,
+          "la": "Brent"
+        },
+        {
+          "outcode": "HA1",
+          "score": 1.743518275094146,
+          "la": "Brent"
+        },
+        {
+          "outcode": "HA9",
+          "score": 1.6083297864857955,
+          "la": "Brent"
+        },
+        {
+          "outcode": "SE8",
+          "score": 1.602518250721822,
+          "la": "Greenwich"
+        },
+        {
+          "outcode": "NW6",
+          "score": 1.5986119706796451,
+          "la": "Brent"
+        },
+        {
+          "outcode": "W9",
+          "score": 1.5727184165864123,
+          "la": "Brent"
+        },
+        {
+          "outcode": "SE10",
+          "score": 1.5564779794428294,
+          "la": "Greenwich"
+        },
+        {
+          "outcode": "W2",
+          "score": 1.4870577514921337,
+          "la": "Ealing"
+        },
+        {
+          "outcode": "W10",
+          "score": 1.327678764597024,
+          "la": "Brent"
+        },
+        {
+          "outcode": "HA0",
+          "score": 1.3000613374551002,
+          "la": "Brent"
+        },
+        {
+          "outcode": "SW5",
+          "score": 1.2568237445388173,
+          "la": "Kensington and Chelsea"
+        },
+        {
+          "outcode": "SE1",
+          "score": 1.2445752222659745,
+          "la": "Lambeth"
+        },
+        {
+          "outcode": "NW10",
+          "score": 1.2333731794249936,
+          "la": "Brent"
+        },
+        {
+          "outcode": "N1C",
+          "score": 1.121438176473389,
+          "la": "Camden"
+        },
+        {
+          "outcode": "HA3",
+          "score": 1.1110276486818698,
+          "la": "Brent"
+        },
+        {
+          "outcode": "SW4",
+          "score": 1.105448443036802,
+          "la": "Lambeth"
+        },
+        {
+          "outcode": "W14",
+          "score": 1.080749008430501,
+          "la": "Hammersmith and Fulham"
+        },
+        {
+          "outcode": "N8",
+          "score": 1.0673412658912482,
+          "la": "Brent"
+        }
+      ],
+      "la_distribution": {
+        "Brent": 10,
+        "Greenwich": 2,
+        "Lambeth": 2,
+        "Tower Hamlets": 1,
+        "Islington": 1,
+        "Ealing": 1,
+        "Kensington and Chelsea": 1,
+        "Camden": 1,
+        "Hammersmith and Fulham": 1
+      },
+      "brent_count": 10
+    },
+    "B_no_yield_div": {
+      "weights": {
+        "young_share": 0.3,
+        "rental_growth": 0.3,
+        "investor_share": 0.25,
+        "accessibility": 0.15
+      },
+      "n_universe": 262,
+      "top20": [
+        {
+          "outcode": "E14",
+          "score": 2.9754824871000265,
+          "la": "Tower Hamlets"
+        },
+        {
+          "outcode": "NW8",
+          "score": 1.8317341308261792,
+          "la": "Brent"
+        },
+        {
+          "outcode": "HA1",
+          "score": 1.7686482778505053,
+          "la": "Brent"
+        },
+        {
+          "outcode": "W1W",
+          "score": 1.6310155834702385,
+          "la": "Islington"
+        },
+        {
+          "outcode": "NW10",
+          "score": 1.5333433082416759,
+          "la": "Brent"
+        },
+        {
+          "outcode": "HA9",
+          "score": 1.4621235328354822,
+          "la": "Brent"
+        },
+        {
+          "outcode": "HA0",
+          "score": 1.4565020683718528,
+          "la": "Brent"
+        },
+        {
+          "outcode": "NW6",
+          "score": 1.4122386001906118,
+          "la": "Brent"
+        },
+        {
+          "outcode": "HA3",
+          "score": 1.3519934691286293,
+          "la": "Brent"
+        },
+        {
+          "outcode": "W9",
+          "score": 1.3132181278116941,
+          "la": "Brent"
+        },
+        {
+          "outcode": "W10",
+          "score": 1.2646733991836347,
+          "la": "Brent"
+        },
+        {
+          "outcode": "E22",
+          "score": 1.155368371292478,
+          "la": "Tower Hamlets"
+        },
+        {
+          "outcode": "SW5",
+          "score": 1.1249491016839124,
+          "la": "Kensington and Chelsea"
+        },
+        {
+          "outcode": "W2",
+          "score": 1.1244569738898833,
+          "la": "Ealing"
+        },
+        {
+          "outcode": "N8",
+          "score": 1.028265615678748,
+          "la": "Brent"
+        },
+        {
+          "outcode": "TW3",
+          "score": 0.9745156877783977,
+          "la": "Hounslow"
+        },
+        {
+          "outcode": "WC1X",
+          "score": 0.9635635348173882,
+          "la": "Camden"
+        },
+        {
+          "outcode": "SE8",
+          "score": 0.9194529751949136,
+          "la": "Greenwich"
+        },
+        {
+          "outcode": "SW7",
+          "score": 0.7951144533381419,
+          "la": "Kensington and Chelsea"
+        },
+        {
+          "outcode": "UB3",
+          "score": 0.7922624787210987,
+          "la": "Hillingdon"
+        }
+      ],
+      "la_distribution": {
+        "Brent": 10,
+        "Tower Hamlets": 2,
+        "Kensington and Chelsea": 2,
+        "Islington": 1,
+        "Ealing": 1,
+        "Hounslow": 1,
+        "Camden": 1,
+        "Greenwich": 1,
+        "Hillingdon": 1
+      },
+      "brent_count": 10
+    },
+    "C_neither": {
+      "weights": {
+        "young_share": 0.5,
+        "investor_share": 0.3,
+        "accessibility": 0.2
+      },
+      "n_universe": 270,
+      "top20": [
+        {
+          "outcode": "E14",
+          "score": 4.332727508092264,
+          "la": "Tower Hamlets"
+        },
+        {
+          "outcode": "W1W",
+          "score": 2.279276435349957,
+          "la": "Islington"
+        },
+        {
+          "outcode": "E22",
+          "score": 1.932705563615927,
+          "la": "Tower Hamlets"
+        },
+        {
+          "outcode": "E1",
+          "score": 1.8662425921199004,
+          "la": "City of London"
+        },
+        {
+          "outcode": "WC1X",
+          "score": 1.651057469769723,
+          "la": "Camden"
+        },
+        {
+          "outcode": "W2",
+          "score": 1.6382562757733203,
+          "la": "Ealing"
+        },
+        {
+          "outcode": "SW4",
+          "score": 1.5640693899295302,
+          "la": "Lambeth"
+        },
+        {
+          "outcode": "SE1",
+          "score": 1.54371577886873,
+          "la": "Lambeth"
+        },
+        {
+          "outcode": "SW5",
+          "score": 1.3927018432678324,
+          "la": "Kensington and Chelsea"
+        },
+        {
+          "outcode": "N7",
+          "score": 1.3093197587113936,
+          "la": "Camden"
+        },
+        {
+          "outcode": "E15",
+          "score": 1.2791900009143737,
+          "la": "Hackney"
+        },
+        {
+          "outcode": "SW8",
+          "score": 1.2699622410707867,
+          "la": "Lambeth"
+        },
+        {
+          "outcode": "E2",
+          "score": 1.238332627965413,
+          "la": "Hackney"
+        },
+        {
+          "outcode": "E3",
+          "score": 1.1774329497178349,
+          "la": "Newham"
+        },
+        {
+          "outcode": "NW1",
+          "score": 1.148649433315416,
+          "la": "Camden"
+        },
+        {
+          "outcode": "SE8",
+          "score": 1.131283870282029,
+          "la": "Greenwich"
+        },
+        {
+          "outcode": "SE11",
+          "score": 1.0672304546379205,
+          "la": "Lambeth"
+        },
+        {
+          "outcode": "SE16",
+          "score": 1.0588029181621623,
+          "la": "Lewisham"
+        },
+        {
+          "outcode": "NW2",
+          "score": 1.0548030501789083,
+          "la": "Barnet"
+        },
+        {
+          "outcode": "E16",
+          "score": 1.0463634948538199,
+          "la": "Newham"
+        }
+      ],
+      "la_distribution": {
+        "Lambeth": 4,
+        "Camden": 3,
+        "Tower Hamlets": 2,
+        "Hackney": 2,
+        "Newham": 2,
+        "Islington": 1,
+        "City of London": 1,
+        "Ealing": 1,
+        "Kensington and Chelsea": 1,
+        "Greenwich": 1,
+        "Lewisham": 1,
+        "Barnet": 1
+      },
+      "brent_count": 0
+    }
+  }
+}
