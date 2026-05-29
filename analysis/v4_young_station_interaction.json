@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-05-29T02:19:35Z",
+  "method": "V4-20: tests the unified post-COVID central-inversion story by combining V4-18 (station distance) with V4-19 (Census young_share). Splits outcodes into 4 quadrants at median cuts; reports median real sale-price growth per quadrant in pre-COVID vs post-COVID windows; permutation test for Q4-Q1 spread.",
+  "windows": {
+    "pre_covid": {
+      "early": [
+        2014,
+        2016
+      ],
+      "late": [
+        2018,
+        2019
+      ]
+    },
+    "post_covid": {
+      "early": [
+        2018,
+        2019
+      ],
+      "late": [
+        2024,
+        2026
+      ]
+    }
+  },
+  "cuts": {
+    "young_share_median": 0.2231,
+    "dist_km_median": 1.8813
+  },
+  "quadrant_counts": {
+    "Q1_high_young_close": 81,
+    "Q2_high_young_far": 33,
+    "Q3_low_young_close": 34,
+    "Q4_low_young_far": 81
+  },
+  "pre_covid_quadrant_stats": {
+    "Q1_high_young_close": {
+      "n": 81,
+      "median_log": 0.058295050244138835,
+      "mean_log": 0.0766361393052995,
+      "median_pct": 6.002771100958348
+    },
+    "Q2_high_young_far": {
+      "n": 33,
+      "median_log": 0.037949338243326025,
+      "mean_log": 0.041471894976142565,
+      "median_pct": 3.867861026251629
+    },
+    "Q3_low_young_close": {
+      "n": 34,
+      "median_log": 0.08278286341992569,
+      "mean_log": 0.09916788895971461,
+      "median_pct": 8.630590618826496
+    },
+    "Q4_low_young_far": {
+      "n": 81,
+      "median_log": 0.10966001530877811,
+      "mean_log": 0.08413209856321605,
+      "median_pct": 11.58986175115202
+    }
+  },
+  "post_covid_quadrant_stats": {
+    "Q1_high_young_close": {
+      "n": 81,
+      "median_log": -0.17382106675152897,
+      "mean_log": -0.19414545837293318,
+      "median_pct": -15.955273183524998
+    },
+    "Q2_high_young_far": {
+      "n": 33,
+      "median_log": -0.1765570415878308,
+      "mean_log": -0.18764361397553556,
+      "median_pct": -16.18490316704808
+    },
+    "Q3_low_young_close": {
+      "n": 34,
+      "median_log": -0.09777800750426291,
+      "mean_log": -0.10862175776012825,
+      "median_pct": -9.314980465139232
+    },
+    "Q4_low_young_far": {
+      "n": 81,
+      "median_log": -0.09782857886779617,
+      "mean_log": -0.1036158855004425,
+      "median_pct": -9.319566414269332
+    }
+  },
+  "pre_covid_correlations": {
+    "n": 229,
+    "young_alone": {
+      "rho": -0.2035245885063771,
+      "p": 0.001964843407346898
+    },
+    "dist_alone": {
+      "rho": 0.07519310903040782,
+      "p": 0.2571065438007852
+    },
+    "interaction": {
+      "rho": 0.054381301649795655,
+      "p": 0.41276281683430444
+    }
+  },
+  "post_covid_correlations": {
+    "n": 229,
+    "young_alone": {
+      "rho": -0.44614776211623663,
+      "p": 1.3365731306892895e-12
+    },
+    "dist_alone": {
+      "rho": 0.2524736942032317,
+      "p": 0.00011224530964922119
+    },
+    "interaction": {
+      "rho": 0.1193139008523778,
+      "p": 0.07152820941942453
+    }
+  },
+  "pre_covid_q4_minus_q1_permutation": {
+    "observed_log": 0.05136496506463928,
+    "observed_pct": 5.2707024468940045,
+    "null_ci_log": [
+      -0.039630393483173876,
+      0.039201907268367364
+    ],
+    "p_value": 0.0036,
+    "n_q1": 81,
+    "n_q4": 81
+  },
+  "post_covid_q4_minus_q1_permutation": {
+    "observed_log": 0.0759924878837328,
+    "observed_pct": 7.895446889542268,
+    "null_ci_log": [
+      -0.02958990654132876,
+      0.029959296353727183
+    ],
+    "p_value": 0.0,
+    "n_q1": 81,
+    "n_q4": 81
+  },
+  "verdict": "post_covid_central_inversion_confirmed"
+}

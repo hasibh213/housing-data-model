@@ -671,6 +671,30 @@ def _validate_v4_policy_test_on_residuals():
           f"{d.get('policies_analysed')} policies tested")
 
 
+def _validate_v4_young_station_interaction():
+    """analysis/v4_young_station_interaction.json — V4-20 quadrant analysis."""
+    p = ROOT / "analysis" / "v4_young_station_interaction.json"
+    if not p.exists():
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"v4_young_station_interaction.json: invalid JSON ({e})")
+        return
+    check("quadrant_counts" in d and len(d["quadrant_counts"]) == 4,
+          f"v4_young_station_interaction.json: expected 4 quadrants, got "
+          f"{len(d.get('quadrant_counts', {}))}")
+    qc = d.get("quadrant_counts", {})
+    for q in ("Q1_high_young_close", "Q2_high_young_far",
+              "Q3_low_young_close", "Q4_low_young_far"):
+        check(qc.get(q, 0) >= 20,
+              f"v4_young_station_interaction.json: {q} has only "
+              f"{qc.get(q, 0)} outcodes (need ≥20)")
+    perm = d.get("post_covid_q4_minus_q1_permutation", {})
+    check("p_value" in perm and "observed_log" in perm,
+          "v4_young_station_interaction.json: missing post-COVID permutation result")
+
+
 def _validate_v4_young_share_correlations():
     """analysis/v4_young_share_correlations.json — V4-19 Census 2021 age clustering."""
     p = ROOT / "analysis" / "v4_young_share_correlations.json"
@@ -1377,6 +1401,7 @@ def main():
         ("v4_temporal_backtest.json", _validate_v4_temporal_backtest),
         ("v4_station_premium_over_time.json", _validate_v4_station_premium_over_time),
         ("v4_young_share_correlations.json", _validate_v4_young_share_correlations),
+        ("v4_young_station_interaction.json", _validate_v4_young_station_interaction),
         ("young_share_by_outcode.csv", _validate_young_share_csv),
         ("outcode_station_distance.json", _validate_outcode_station_distance),
         ("outcode_journey_times.json", _validate_outcode_journey_times),
