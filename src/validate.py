@@ -671,6 +671,25 @@ def _validate_v4_policy_test_on_residuals():
           f"{d.get('policies_analysed')} policies tested")
 
 
+def _validate_v4_young_vs_yield():
+    """analysis/v4_young_vs_yield_divergence.json — V4-27 renters-not-buyers test."""
+    p = ROOT / "analysis" / "v4_young_vs_yield_divergence.json"
+    if not p.exists():
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"v4_young_vs_yield_divergence.json: invalid JSON ({e})")
+        return
+    for k in ("correlation_all_years", "correlation_2020_2024"):
+        c = d.get(k, {}) or {}
+        check(c.get("n", 0) >= 100,
+              f"v4_young_vs_yield_divergence.json/{k}: n={c.get('n')} too small")
+    for k in ("top15_yield_expansion", "bottom15_yield_compression"):
+        check(len(d.get(k, [])) >= 10,
+              f"v4_young_vs_yield_divergence.json: {k} short ({len(d.get(k, []))})")
+
+
 def _validate_v4_shortlist_v3():
     """analysis/v4_investment_shortlist_v3.json — V4-24 regime-aware shortlist."""
     p = ROOT / "analysis" / "v4_investment_shortlist_v3.json"
@@ -1447,6 +1466,7 @@ def main():
         ("v4_young_station_interaction.json", _validate_v4_young_station_interaction),
         ("v4_young_vs_residuals.json", _validate_v4_young_vs_residuals),
         ("v4_investment_shortlist_v3.json", _validate_v4_shortlist_v3),
+        ("v4_young_vs_yield_divergence.json", _validate_v4_young_vs_yield),
         ("young_share_by_outcode.csv", _validate_young_share_csv),
         ("outcode_station_distance.json", _validate_outcode_station_distance),
         ("outcode_journey_times.json", _validate_outcode_journey_times),

@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-05-29T02:47:00Z",
+  "method": "V4-27: tests user's 'renters not buyers' thesis. If young people rent but don't buy, areas with high young_share should have rental growth > sale growth = positive yield divergence. Spearman \u03c1(young_share, mean yield divergence) per outcode.",
+  "correlation_all_years": {
+    "n": 277,
+    "spearman_rho": 0.08157373772597162,
+    "spearman_p": 0.17580805547816164,
+    "pearson_rho": 0.051486921806097964,
+    "pearson_p": 0.3933241745198784,
+    "median_yield_high_young": -1.1745909090909088,
+    "median_yield_low_young": -1.2909090909090908,
+    "gap_high_minus_low_pp": 0.11631818181818199
+  },
+  "correlation_2020_2024": {
+    "n": 277,
+    "spearman_rho": 0.21745613016092044,
+    "spearman_p": 0.0002657771523762098,
+    "pearson_rho": 0.20799697637622838,
+    "pearson_p": 0.0004934467242892816,
+    "median_yield_high_young": 0.2620000000000001,
+    "median_yield_low_young": -0.32399999999999995,
+    "gap_high_minus_low_pp": 0.5860000000000001
+  },
+  "top15_yield_expansion": [
+    {
+      "outcode": "WC2R",
+      "mean_yield_divergence_pp": 3.034,
+      "young_share": null
+    },
+    {
+      "outcode": "W1S",
+      "mean_yield_divergence_pp": 1.931,
+      "young_share": null
+    },
+    {
+      "outcode": "N1C",
+      "mean_yield_divergence_pp": 1.573,
+      "young_share": 0.3419
+    },
+    {
+      "outcode": "DA9",
+      "mean_yield_divergence_pp": 1.107,
+      "young_share": 0.2475
+    },
+    {
+      "outcode": "SW1A",
+      "mean_yield_divergence_pp": 0.974,
+      "young_share": null
+    },
+    {
+      "outcode": "WC2N",
+      "mean_yield_divergence_pp": 0.79,
+      "young_share": null
+    },
+    {
+      "outcode": "DA4",
+      "mean_yield_divergence_pp": 0.731,
+      "young_share": 0.1319
+    },
+    {
+      "outcode": "E16",
+      "mean_yield_divergence_pp": 0.692,
+      "young_share": 0.3508
+    },
+    {
+      "outcode": "SE10",
+      "mean_yield_divergence_pp": 0.585,
+      "young_share": 0.3511
+    },
+    {
+      "outcode": "SE28",
+      "mean_yield_divergence_pp": 0.531,
+      "young_share": 0.2268
+    },
+    {
+      "outcode": "DA10",
+      "mean_yield_divergence_pp": 0.367,
+      "young_share": 0.2314
+    },
+    {
+      "outcode": "DA11",
+      "mean_yield_divergence_pp": 0.342,
+      "young_share": 0.2122
+    },
+    {
+      "outcode": "IG11",
+      "mean_yield_divergence_pp": 0.302,
+      "young_share": 0.2336
+    },
+    {
+      "outcode": "W1D",
+      "mean_yield_divergence_pp": 0.2,
+      "young_share": null
+    },
+    {
+      "outcode": "RM1",
+      "mean_yield_divergence_pp": 0.127,
+      "young_share": 0.2238
+    }
+  ],
+  "bottom15_yield_compression": [
+    {
+      "outcode": "E9",
+      "mean_yield_divergence_pp": -2.555,
+      "young_share": 0.2756
+    },
+    {
+      "outcode": "KT8",
+      "mean_yield_divergence_pp": -2.557,
+      "young_share": 0.1457
+    },
+    {
+      "outcode": "KT9",
+      "mean_yield_divergence_pp": -2.673,
+      "young_share": 0.1826
+    },
+    {
+      "outcode": "SW1X",
+      "mean_yield_divergence_pp": -2.71,
+      "young_share": 0.2384
+    },
+    {
+      "outcode": "SE4",
+      "mean_yield_divergence_pp": -2.733,
+      "young_share": 0.2731
+    },
+    {
+      "outcode": "W1J",
+      "mean_yield_divergence_pp": -2.771,
+      "young_share": null
+    },
+    {
+      "outcode": "E5",
+      "mean_yield_divergence_pp": -2.808,
+      "young_share": 0.2864
+    },
+    {
+      "outcode": "N19",
+      "mean_yield_divergence_pp": -2.817,
+      "young_share": 0.2789
+    },
+    {
+      "outcode": "E17",
+      "mean_yield_divergence_pp": -2.905,
+      "young_share": 0.2483
+    },
+    {
+      "outcode": "N15",
+      "mean_yield_divergence_pp": -3.136,
+      "young_share": 0.2608
+    },
+    {
+      "outcode": "E20",
+      "mean_yield_divergence_pp": -3.54,
+      "young_share": 0.3917
+    },
+    {
+      "outcode": "W1K",
+      "mean_yield_divergence_pp": -3.574,
+      "young_share": null
+    },
+    {
+      "outcode": "W1B",
+      "mean_yield_divergence_pp": -3.836,
+      "young_share": null
+    },
+    {
+      "outcode": "WC1V",
+      "mean_yield_divergence_pp": -7.12,
+      "young_share": null
+    },
+    {
+      "outcode": "WC2A",
+      "mean_yield_divergence_pp": -23.403,
+      "young_share": null
+    }
+  ],
+  "verdict": "weak_support",
+  "caveats": [
+    "yield_divergence inherits LA-level rental noise; outcode-level rental data would sharpen this.",
+    "yield_divergence is CHANGE in yield, not yield LEVEL \u2014 top outcodes are expanding, not necessarily highest-yielding today.",
+    "Causation undetermined: young clusters may show expansion due to demand-side (more renters) OR supply-side (planning blocks, foreign-buyer barriers) reasons."
+  ]
+}
