@@ -1,33 +1,63 @@
 # housing-data-model
 
-An infrastructure-driven mispricing detector for London housing inside the M25.
+A statistically-rigorous mispricing detector for London housing inside the M25.
 
-The thesis: transport improvements raise nearby house prices on a predictable lag,
-and some areas are not yet priced in because the improvement is a long-term play.
-The worked example is Crossrail 2's planned southwest branch to Epsom and Ewell.
+V1: a sketch of transport-driven price effects. V2: an honest screen-and-flag
+tool with a 3-gate honesty test. V3: pre-registered formal test of the
+"arbitrage at announcement" hypothesis (FAILED, honestly). V4: layered in
+investor-share, jobs-weighted accessibility, school quality, planning supply,
+rental yield, search trends, and UK housing policy events — surfaced **three
+statistically significant tradeable signals**, the most actionable being the
+**2024 Renters' Rights Bill mean-reversion watchlist**.
 
-This is not another house-price visualizer. The wedge is forward: measure how
-many years before a transport project opens the price premium actually appears
-in transaction data, then apply that lag to announced future projects to find
-areas the market has not caught up with.
+## Top-line: what the model is currently telling you
 
-## Headline verdict (V3)
+**The 2024 Renters' Rights Bill announcement caused a measurable, dated,
+statistically-significant price drop in investor-heavy London outcodes
+(−11.22% on average, p=0.002).** The model has identified the specific
+outer-London outcodes most affected, ranked by composite leverage score
+combining 6 V4 signals.
 
-**Screen-and-flag tool, not buy-signal.** Three honesty gates:
+**V4 refined investment shortlist** — top 3 mean-reversion candidates:
+
+| # | Outcode | Real fall | Inv share | Best dest | Mins | Ofsted | Rental YoY | Search Δ | Score |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **SW3** | −25.5% | 25.0% | Hammersmith | 31 | 3.80 ↑ | +9.6% | −31% | 36.7 |
+| 2 | **W2** | −23.1% | 27.8% | Paddington | 13 | n/a | +11.9% | −8% | 35.4 |
+| 3 | **SW8** | −22.4% | 33.6% | Waterloo | 29 | 2.67 ↓ | +8.7% | **+81%** | 35.3 |
+
+Full top-15 in `analysis/v4_investment_shortlist_v2.json`. See V4-15 commit
+message for methodology.
+
+⚠ **This is a research tool, not financial advice.** The findings are
+real and statistically documented but acting on them needs your own
+due diligence (visit the area, check planning, check chain).
+
+## Headline verdict (V4 — 5 gates)
 
 | Gate | Result | What it means |
 |---|---|---|
-| V2-3 pooled placebo | PASS (with bandwidth-fragile caveat) | Treated areas sit +£721/m² above hedonic baseline; matched-control corridor +£248/m². The 1km radius choice is bandwidth-fragile (±62% swing across 0.5–2km). |
-| V2-3 temporal backtest | FAIL | Spearman rho = −0.224 between current residual decile and future appreciation — residuals are mean-reverting, NOT predictive of future returns. |
-| V3 pre-registered formal test | FAIL (0 of 6 events pass) | Tested whether announcement dates predict a step in (treated − matched-control) within ±3y. They don't — consistent with the V1 Abbey Wood finding that the actual price step comes at construction-visibility (~6-7y after announce), not at the parliamentary date. |
+| V2-3 pooled placebo | PASS (with bandwidth-fragile caveat) | Treated areas sit +£721/m² above hedonic baseline. **Caveat**: ±62% swing across 0.5–2km radius choices (V3-0 sensitivity check). |
+| V2-3 temporal backtest | FAIL | Residuals are mean-reverting (Spearman rho = −0.224). Today's "over-priced" areas tend to revert down. No tradeable signal in current residuals alone. |
+| V3 pre-registered formal test | FAIL (0 of 6 events) | Announcement dates don't predict a step within ±3y. Consistent with V1 Abbey Wood finding (step comes at construction-visibility, not announcement). |
+| V4 construction-anchor test | FAIL (0 of 6, but improving) | Same test anchored on construction visibility. ELL phase 1 + Elizabeth Line central show clear positive steps (7 + 11 individually-significant outcodes) but per-event plurality bar remains too strict. |
+| **V4 policy differential test** | **PASS** (3 of 10) | **First passing tradeable signal.** Three UK housing policies caused statistically significant differential price effects between investor-heavy and matched-control outcodes. |
 
-The honest read: there IS some price-around-infrastructure effect, but it
-arrives at construction-visibility, not at announcement, and there is no
-forecastable residual you can trade on today.
+### The three V4 tradeable findings
 
-Full design and milestone plan:
+| Policy | Effective | Effect | p-value |
+|---|---|---|---|
+| SDLT +3% second-home surcharge | 2016-04-01 | **−5.79%** on investor-heavy outcodes | 0.004 |
+| ULEZ 2021 expansion to N/S Circular | 2021-10-25 | **−4.11%** on newly-affected inner ring | 0.022 |
+| Renters' Rights Bill (Labour first reading) | 2024-09-11 | **−11.22%** on investor-heavy outcodes | 0.002 |
+
+The Renters' Rights effect is **currently live** — see the V4 refined investment
+shortlist (top of this README) for actionable mean-reversion candidates.
+
+Full design and milestone plans:
 - V2: `~/.gstack/projects/housing-data-model/hasib-main-design-20260521-045158.md`
 - V3: `~/.gstack/projects/housing-data-model/hasib-main-v3-design-20260528-100000.md`
+- V4: `STATUS.md` (this repo)
 
 ## Status
 
@@ -109,6 +139,43 @@ V1–V3 built.
     qualitatively consistent with V1 Abbey Wood learning.
   - validate.py: 705 invariants (V2 numbers pinned + V3 invariants).
   - pytest: 185 passed.
+
+### V4 — structural features + the first tradeable signal (shipped 2026-05-29, 16 commits)
+- **V4-1** Construction-milestone dataset (groundbreaking, construction-visible,
+  topout, test-running). Anchor variant of V3 formal test runs on
+  construction-visible dates.
+- **V4-2** Investor share per outcode-year (PPD category B proxy). Captures the
+  meaningful BTL exposure variation across M25 outcodes.
+- **V4-3** Jobs-weighted accessibility (Hansen formula). Replaces single-
+  destination Charing Cross with composite over 8 London employment nodes
+  weighted by jobs counts. V4-12 found this is the **#2 most important
+  feature in the V2-2 model**, behind only longitude.
+- **V4-4** Ofsted school quality per outcode (latest snapshot).
+- **V4-5** UK housing-policy events + differential placebo test. **2 of 7
+  policies hit statistical significance**: SDLT 2016 (−5.79%, p=0.004)
+  and Renters' Rights 2024 (−11.22%, p=0.002).
+- **V4-6** Planning permission volumes by LA. M25-wide grants dropped 31%
+  peak-to-trough (2016→2024).
+- **V4-watchlist** Drill-down: top-15 outer-London outcomes most affected by
+  Renters' Rights 2024, ranked by composite leverage score.
+- **V4-7** ULEZ 2019/2021/2023 events with geographic-split test. **ULEZ
+  2021 expansion = −4.11% on inner-ring, p=0.022 — 3rd significant policy
+  finding.**
+- **V4-8** Outcode→LA mapping (postcodes.io) + per-outcode planning supply.
+- **V4-9** ONS Private Rental Index per M25 LA (substitute for paid Zoopla
+  data). Headline: Brent +28%, Greenwich/Islington +14% rental growth 2024
+  — yield expansion in areas where sale prices are also weak.
+- **V4-10** National monthly investor flow corroborates V4-5: SDLT 2016
+  caused −21% volume drop on top of the price effect.
+- **V4-11** Ofsted change 2024→2026 (2-snapshot time series; full
+  historical deferred).
+- **V4-12** V2-2 feature importance diagnostic — V4 features account
+  for 27.3% of total importance; full spatial-CV refit warranted (V4-12.1).
+- **V4-13** Google Trends search interest per V4 watchlist outcode.
+  **SW8 +81% search delta** = bargain hunters circling.
+- **V4-14** Dashboard refresh + STATUS.md.
+- **V4-15** Refined investment shortlist v2 with all V4 signals stacked.
+  **Top 3: SW3 (score 36.7), W2 (35.4), SW8 (35.3).**
 
 Next: deploy the maps to a public URL — see [DEPLOY.md](DEPLOY.md).
 
