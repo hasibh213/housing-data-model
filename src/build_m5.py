@@ -22,6 +22,7 @@ but the rest of the v2 web layer is Leaflet-based; staying on Leaflet means
 no new CDN dependency, no new vector-tile pipeline, and visual consistency
 with v1's m3/m4 pages until V2-5.1 if someone wants to migrate.
 """
+import csv
 import json
 import time
 from pathlib import Path
@@ -52,6 +53,12 @@ V4_POLICY_TEST = ROOT / "analysis" / "v4_policy_test.json"  # V4-5
 V4_INVESTOR_SHARE_CSV = ROOT / "data" / "investor_share.csv"  # V4-2
 V4_JOBS_ACCESSIBILITY_CSV = ROOT / "data" / "jobs_accessibility.csv"  # V4-3
 V4_OFSTED_CSV = ROOT / "data" / "ofsted_by_outcode.csv"  # V4-4
+V4_YOUNG_SHARE_CSV = ROOT / "data" / "young_share_by_outcode.csv"  # V4-19
+V4_STATION_DIST = ROOT / "data" / "outcode_station_distance.json"  # V2-4-lite
+V4_SHORTLIST_V3 = ROOT / "analysis" / "v4_investment_shortlist_v3.json"  # V4-24
+V4_STATION_PREMIUM = ROOT / "analysis" / "v4_station_premium_over_time.json"  # V4-18
+V4_YOUNG_SHARE_JSON = ROOT / "analysis" / "v4_young_share_correlations.json"  # V4-19
+V4_YOUNG_STATION = ROOT / "analysis" / "v4_young_station_interaction.json"  # V4-20
 OUT = ROOT / "web" / "m5_data.json"
 
 # Compress the payload by limiting repeat-sales to recent decade.
@@ -104,6 +111,25 @@ def main():
         FROM '{M25_TXNS_EPC}'
         GROUP BY outcode
     """).df().set_index("outcode")
+    # V4-26: load young_share + station_distance + quadrant classification
+    young_share = {}
+    if V4_YOUNG_SHARE_CSV.exists():
+        with V4_YOUNG_SHARE_CSV.open() as f:
+            for r in csv.DictReader(f):
+                try:
+                    young_share[r["outcode"]] = float(r["share_20_34"])
+                except (KeyError, ValueError):
+                    pass
+    station_dist = {}
+    if V4_STATION_DIST.exists():
+        for oc, info in json.loads(V4_STATION_DIST.read_text())["outcodes"].items():
+            if info.get("dist_km") is not None:
+                station_dist[oc] = float(info["dist_km"])
+    common = set(young_share) & set(station_dist)
+    young_med = float(np.median([young_share[oc] for oc in common])) if common else 0.22
+    dist_med = float(np.median([station_dist[oc] for oc in common])) if common else 2.0
+    print(f"  V4-26 quadrant cuts: young_med={young_med:.3f}, dist_med={dist_med:.2f}km")
+
     outcodes_payload = {}
     for oc, c in centroids.items():
         rec = {
@@ -114,8 +140,31 @@ def main():
             r = confidence.loc[oc]
             rec["n_txns"] = int(r["n_txns"])
             rec["epc_match_rate"] = float(round(r["epc_match_rate"], 4))
+        # V4-26: surface young_share + quadrant in tooltip data
+        if oc in young_share:
+            rec["young_share_20_34"] = round(young_share[oc], 4)
+        if oc in station_dist:
+            rec["station_dist_km"] = round(station_dist[oc], 2)
+        if oc in young_share and oc in station_dist:
+            y, d = young_share[oc], station_dist[oc]
+            if y > young_med and d <= dist_med:
+                rec["quadrant"] = "Q1"
+                rec["regime_flag"] = "RED"  # central young — WFH headwind
+            elif y > young_med and d > dist_med:
+                rec["quadrant"] = "Q2"
+                rec["regime_flag"] = "AMBER"
+            elif y <= young_med and d <= dist_med:
+                rec["quadrant"] = "Q3"
+                rec["regime_flag"] = "AMBER"
+            else:
+                rec["quadrant"] = "Q4"
+                rec["regime_flag"] = "GREEN"  # outer family — WFH tailwind
         outcodes_payload[oc] = rec
     print(f"    {len(outcodes_payload)} outcodes")
+    n_green = sum(1 for r in outcodes_payload.values() if r.get("regime_flag") == "GREEN")
+    n_red = sum(1 for r in outcodes_payload.values() if r.get("regime_flag") == "RED")
+    n_amber = sum(1 for r in outcodes_payload.values() if r.get("regime_flag") == "AMBER")
+    print(f"    regime flags: GREEN={n_green}, AMBER={n_amber}, RED={n_red}")
 
     # ----- events / corridor -----
     print(f"  loading {EVENTS.name} ...")
@@ -288,9 +337,68 @@ def main():
             ],
         }
 
+    # V4-18/19/20: post-merge honest-signal findings (compact)
+    post_merge = {}
+    if V4_STATION_PREMIUM.exists():
+        sp = json.loads(V4_STATION_PREMIUM.read_text())
+        post_merge["station_premium_regime"] = {
+            "pre_covid_slope_pct_per_yr": (sp.get("regression_pre_covid_2005_2019") or {}).get("slope"),
+            "post_covid_slope_pct_per_yr": (sp.get("regression_post_covid_2020_2026") or {}).get("slope"),
+            "peak_year": (sp.get("premium_summary") or {}).get("peak_year"),
+            "peak_premium_pct": (sp.get("premium_summary") or {}).get("peak_premium_pct"),
+            "latest_premium_pct": (sp.get("premium_summary") or {}).get("latest_premium_pct"),
+        }
+    if V4_YOUNG_SHARE_JSON.exists():
+        ys = json.loads(V4_YOUNG_SHARE_JSON.read_text())
+        sale_corr = (ys.get("correlations") or {}).get("young_share_vs_sale_growth") or {}
+        post_merge["young_share_vs_sale_growth"] = {
+            "spearman_rho": sale_corr.get("spearman_rho"),
+            "p_value": sale_corr.get("p_value"),
+            "n": sale_corr.get("n"),
+        }
+    if V4_YOUNG_STATION.exists():
+        ys2 = json.loads(V4_YOUNG_STATION.read_text())
+        pre_perm = ys2.get("pre_covid_q4_minus_q1_permutation") or {}
+        post_perm = ys2.get("post_covid_q4_minus_q1_permutation") or {}
+        post_merge["q4_minus_q1_gap"] = {
+            "pre_covid_pct": pre_perm.get("observed_pct"),
+            "pre_covid_p": pre_perm.get("p_value"),
+            "post_covid_pct": post_perm.get("observed_pct"),
+            "post_covid_p": post_perm.get("p_value"),
+        }
+    if post_merge:
+        verdict["post_merge_findings"] = post_merge
+
+    # V4-24: regime-aware investment shortlist v3 (compact)
+    if V4_SHORTLIST_V3.exists():
+        sl3 = json.loads(V4_SHORTLIST_V3.read_text())
+        v2_enriched = sl3.get("v2_shortlist_with_regime_context", [])
+        n_red = sum(1 for r in v2_enriched if r.get("regime_flag") == "RED")
+        n_amber = sum(1 for r in v2_enriched if r.get("regime_flag") == "AMBER")
+        n_green = sum(1 for r in v2_enriched if r.get("regime_flag") == "GREEN")
+        verdict["v4_shortlist_v3"] = {
+            "n_total": len(v2_enriched),
+            "n_green": n_green,
+            "n_amber": n_amber,
+            "n_red": n_red,
+            "top5_by_v3_score": [
+                {"outcode": r["outcode"],
+                 "v3_score": round(r.get("v3_regime_adjusted_score", 0), 1),
+                 "v2_score": round(float(r.get("refined_leverage_score", 0)), 1),
+                 "regime_flag": r.get("regime_flag"),
+                 "quadrant": r.get("quadrant")}
+                for r in v2_enriched[:5]
+            ],
+            "regime_aligned_bull_list_top5": [
+                {"outcode": p["outcode"],
+                 "post_covid_growth_pct": round(p.get("post_covid_real_growth_pct", 0), 1),
+                 "young_share_pct": round(p["young_share"] * 100, 1)}
+                for p in sl3.get("regime_aligned_bull_list_top15", [])[:5]
+            ],
+        }
+
     # ----- CPI (V3-0 T4) — full monthly series, aggregated to YEAR for the UI ----
     print(f"  loading {CPI_CSV.name} (aggregating to year) ...")
-    import csv
     cpi_yearly = {}
     with CPI_CSV.open() as f:
         for row in csv.DictReader(f):
