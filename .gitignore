@@ -54,6 +54,9 @@ data/*
 # investor_flow_by_month.csv is V4-10 national PPD Category B (investor) monthly
 # transaction volume — substitute for blocked UK Finance BTL mortgage data.
 !data/investor_flow_by_month.csv
+# ofsted_change_2024_2026.csv is V4-11 per-outcode Ofsted change over 2 years.
+# Limited time-series (full historical requires gov.uk archive scraping).
+!data/ofsted_change_2024_2026.csv
 
 # Python
 venv/
