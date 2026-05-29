@@ -44,7 +44,7 @@ on top of V2-2. The verdict updated:
 | Pooled placebo (treated vs matched control) | PASS — treated +£721, control +£248 | **FAIL** — treated +£730, control +£662 |
 | Per-event placebo (no sample caveat) | 3 of 8 | 3 of 8 |
 | Per-event placebo (incl. caveat) | 3 of 8 | 4 of 8 |
-| Temporal backtest | FAIL (rho = −0.224) | not yet re-fit (V4-12.1d) |
+| Temporal backtest | FAIL (rho = −0.224) | **FAIL** (rho = −0.298, more mean-reverting) |
 | V3 pre-registered formal test (announce anchor) | n/a | FAIL (0 of 6) |
 | V4 construction-anchor test | n/a | FAIL (0 of 6) |
 | V4 policy differential — raw prices | n/a | PASS (3 of 10 significant) |
@@ -197,6 +197,80 @@ V1–V3 built.
 - **V4-14** Dashboard refresh + STATUS.md.
 - **V4-15** Refined investment shortlist v2 with all V4 signals stacked.
   **Top 3: SW3 (score 36.7), W2 (35.4), SW8 (35.3).**
+
+### V4 — opportunistic post-merge findings (V4-18 to V4-22)
+
+After V4-12.1 replaced the V2 baseline with V4 (verdict downgraded; transport
+signal collapsed to 1.05:1 corridor:placebo), five exploratory analyses were
+run on user-suggested hypotheses. **All five produced honest-signal findings
+that complicate, rather than confirm, the original transport-mispricing
+story.** They are first-class outputs per the north-star directive.
+
+- **V4-18** *Car-cost × station-distance regime change.* Tests whether
+  outcodes close to stations have grown more expensive than far ones as
+  car costs rise. Tercile split on `dist_nearest_station_km`, per-year mean
+  log-real £/sale 2005-2026. Naive full-window regression null (p=0.27), but
+  piecewise tells the real story:
+  * **PRE-COVID (2005-2019): +1.34%/yr premium growth (p<0.0001, R²=0.77)**
+  * **POST-COVID (2020-2026): −2.38%/yr premium SHRINKAGE (p=0.020, R²=0.69)**
+  * Premium peaked at +35% in 2014, back to +12% by 2026 (where it started).
+  Forward extrapolation of the car-cost mechanism is UNSAFE without modelling
+  the WFH counterforce. See `analysis/v4_station_premium_over_time.json`.
+
+- **V4-19** *Young-adult clustering (Census 2021).* User hypothesised that
+  "young people cluster in places like Clapham, Hackney, Stratford" and
+  that those clusters would have grown faster. Fetched ONS Census 2021
+  TS007A age-by-5yr-band via NOMIS at MSOA level, spatial-joined to outcode
+  polygons via population-weighted centroids (293 outcodes).
+  * Top young-share outcodes confirm the intuition: **SW4 Clapham 45.6%**,
+    EC3R City 43.9%, EC2A Old St 41.7%, SE1 40.6%, E1 Whitechapel 40.1%.
+  * Bottom: Surrey commuter belt — KT24 Effingham 10.0%, KT21 Ashtead 10.9%,
+    KT7 Thames Ditton 11.0%, KT10 Esher 11.7%.
+  * **Spearman ρ(young_share, real sale-price growth 2014/16→2022/24) = −0.255
+    (p<0.0001, n=292). NEGATIVE — opposite of user hypothesis.**
+  * young_share vs rental growth: ρ=+0.094 (p=0.11, null but right sign).
+  * Interpretation: cheaper-area-attracts-young vs central-young-buyers
+    can't be disentangled here; central young clusters underperformed on
+    SALE prices in this window. See `analysis/v4_young_share_correlations.json`.
+
+- **V4-20** *Young × station-distance 4-quadrant interaction.* Combines
+  V4-18 (station distance) and V4-19 (young_share) into one test. Median
+  cuts (young=0.22, dist=1.88km) give 4 quadrants. Permutation test (10k)
+  for Q4 (low-young + far station) minus Q1 (high-young + close station):
+  * PRE-COVID 2014/16→2018/19: Q4−Q1 = +5.3% (p=0.0036)
+  * POST-COVID 2018/19→2024/26: Q4−Q1 = **+7.9% (p<0.0001)**
+  * **The Q4>Q1 gap existed BEFORE COVID and WIDENED post-COVID.** Outer
+    family suburbs systematically outperformed central young clusters in
+    real terms in both eras; WFH/SDLT/rates ACCELERATED an existing trend
+    rather than INVERTING a previous outperformance. Effects largely
+    additive (z·z interaction p=0.07). See `analysis/v4_young_station_interaction.json`.
+
+- **V4-21** *Does V4 already absorb young_share?* Spearman ρ(young_share,
+  V4 hedonic residual) = +0.119 (p=0.07 marginal); Pearson ρ=+0.156
+  (p=0.02 significant). V4 slightly UNDER-prices high-young outcodes (~3%
+  level miss). V4 actually has MORE residual signal than V2 (|V4 ρ|=0.12 >
+  |V2 ρ|=0.06), consistent with V4 dropping `jobs_accessibility` for
+  multicollinearity. See `analysis/v4_young_vs_residuals.json`.
+
+- **V4-22** *Refit V4 with young_share as a 5th feature.* Parallel CV with
+  spatial blocks. **Median APE: 14.59% → 14.36% (−0.23pp).** Decision rule
+  (merge if ≥0.5pp improvement): DO NOT MERGE. Worsens max-fold APE by
+  0.41pp. young_share is valuable EXPLANATORY but not PREDICTIVE for V4's
+  snapshot hedonic. The signal it carries is largely captured by existing
+  journey-time + station-distance features. See
+  `analysis/v4_young_feature_diagnostic.json`.
+
+**Forward investing implication (across V4-18..22):**
+- Pre-COVID (2005-2019): central, well-connected, young-heavy areas had a
+  systematic premium that GREW (+1.34%/yr).
+- Post-COVID (2020-2026): that premium has been INVERTED. Outer family
+  suburbs outperformed central young by ~8% in real terms (significant).
+- A "tilt to suburban/family/far-from-station" strategy would have
+  outperformed since 2018-19 — but the magnitudes are small (single-digit
+  percentages) and confounded with SDLT, interest rates, and WFH.
+- **The unified post-COVID story is now in the model's explanatory layer,
+  but it does NOT show up as a tradeable single-stock-style mispricing.**
+  V4-3 placebo's null result (1.05:1) holds.
 
 Next: deploy the maps to a public URL — see [DEPLOY.md](DEPLOY.md).
 
