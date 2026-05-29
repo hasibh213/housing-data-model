@@ -122,6 +122,20 @@
     border: 1px solid var(--line); border-radius: 6px;
     display: flex; align-items: center; gap: 8px; font-size: 12px;
   }
+  /* V4-12.1c: inline V4/V2 baseline selector next to Residual layer radio */
+  .baseline-pill {
+    display: inline-flex; margin-left: 6px; padding: 2px;
+    background: #f1f3f6; border-radius: 6px; font-size: 10.5px;
+    border: 1px solid var(--line); vertical-align: middle;
+  }
+  .baseline-pill button {
+    border: none; background: transparent; padding: 2px 8px;
+    border-radius: 4px; cursor: pointer; color: var(--muted);
+    font-family: inherit; font-size: 10.5px; font-weight: 500;
+  }
+  .baseline-pill button.active {
+    background: var(--ink); color: #fff;
+  }
   .inflation-toggle .label-text { flex: 1; line-height: 1.3; }
   .inflation-toggle .tag {
     display: block; font-size: 10.5px; color: var(--muted); margin-top: 1px;
@@ -231,7 +245,12 @@
     <div class="lt">Map layer</div>
     <label class="layer-opt"><input type="radio" name="layer" value="residual" checked>
       <span class="desc">Residual surface (£/m²)
-        <span class="tag">Hedonic baseline residuals — over/under priced areas</span></span></label>
+        <span class="baseline-pill" title="Switch hedonic baseline model">
+          <button type="button" id="bl-v4" class="active">V4</button><button type="button" id="bl-v2">V2 legacy</button>
+        </span>
+        <span class="tag">Hedonic baseline residuals — over/under priced areas.
+          V4 = with investor share + Ofsted + supply + rental.
+          V2 = transport-only baseline.</span></span></label>
     <label class="layer-opt"><input type="radio" name="layer" value="repeat-sales">
       <span class="desc">Repeat-sales growth (recent median)
         <span class="tag">Case-Shiller-style, median of last 3 full years</span></span></label>
@@ -254,12 +273,7 @@
       <span class="tag">vs nominal £ growth. CPI: ONS series D7BT.</span></span>
   </label>
 
-  <label class="inflation-toggle">
-    <input type="checkbox" id="baseline-v2-toggle">
-    <span class="label-text">Show V2 legacy residual baseline
-      <span class="tag">Default V4 (with investor_share + planning + Ofsted + rental).
-      V2 legacy = V2-2 model only (transport-only baseline).</span></span>
-  </label>
+
 
   <div class="legend">
     <div class="lt" id="legend-title">Residual % vs hedonic baseline</div>
@@ -509,8 +523,8 @@
     // can toggle to V2 legacy for comparison (Decision 6B). The two hex
     // arrays cover the same 298 H3 res-8 hexes; the residual values differ
     // because the model differs.
-    const useV2 = document.getElementById("baseline-v2-toggle") &&
-                  document.getElementById("baseline-v2-toggle").checked;
+    const useV2 = document.getElementById("bl-v2") &&
+                  document.getElementById("bl-v2").classList.contains("active");
     const hexes = (useV2 && DATA.residual_hexes_v2_legacy && DATA.residual_hexes_v2_legacy.length)
       ? DATA.residual_hexes_v2_legacy
       : DATA.residual_hexes;
@@ -805,14 +819,18 @@
     }
     updateLegend(currentLayer);
   });
-  // V4-12.1c: V2-legacy baseline toggle re-renders the residual surface
-  const v2tog = document.getElementById("baseline-v2-toggle");
-  if (v2tog) {
-    v2tog.addEventListener("change", () => {
-      const s = map.getSource("residual");
-      if (s) s.setData(residualFeatures());
-    });
+  // V4-12.1c: V4/V2 baseline pill — clicking either button switches the
+  // residual surface to that model's hexes.
+  function setBaseline(which) {
+    document.getElementById("bl-v4").classList.toggle("active", which === "V4");
+    document.getElementById("bl-v2").classList.toggle("active", which === "V2");
+    const s = map.getSource("residual");
+    if (s) s.setData(residualFeatures());
   }
+  const blV4 = document.getElementById("bl-v4");
+  const blV2 = document.getElementById("bl-v2");
+  if (blV4) blV4.addEventListener("click", (e) => { e.preventDefault(); setBaseline("V4"); });
+  if (blV2) blV2.addEventListener("click", (e) => { e.preventDefault(); setBaseline("V2"); });
 
   let v3Chart = null;
   function populateV3EventSelect() {
