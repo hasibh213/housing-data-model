@@ -671,6 +671,23 @@ def _validate_v4_policy_test_on_residuals():
           f"{d.get('policies_analysed')} policies tested")
 
 
+def _validate_v4_young_vs_residuals():
+    """analysis/v4_young_vs_residuals.json — V4-21 missing-feature check."""
+    p = ROOT / "analysis" / "v4_young_vs_residuals.json"
+    if not p.exists():
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"v4_young_vs_residuals.json: invalid JSON ({e})")
+        return
+    v4 = d.get("v4_young_vs_residual", {})
+    check(v4.get("n", 0) >= 100,
+          f"v4_young_vs_residuals.json: V4 sample n={v4.get('n')} too small")
+    check("spearman_rho" in v4 and "pearson_rho" in v4,
+          "v4_young_vs_residuals.json: missing correlation results")
+
+
 def _validate_v4_young_station_interaction():
     """analysis/v4_young_station_interaction.json — V4-20 quadrant analysis."""
     p = ROOT / "analysis" / "v4_young_station_interaction.json"
@@ -1402,6 +1419,7 @@ def main():
         ("v4_station_premium_over_time.json", _validate_v4_station_premium_over_time),
         ("v4_young_share_correlations.json", _validate_v4_young_share_correlations),
         ("v4_young_station_interaction.json", _validate_v4_young_station_interaction),
+        ("v4_young_vs_residuals.json", _validate_v4_young_vs_residuals),
         ("young_share_by_outcode.csv", _validate_young_share_csv),
         ("outcode_station_distance.json", _validate_outcode_station_distance),
         ("outcode_journey_times.json", _validate_outcode_journey_times),

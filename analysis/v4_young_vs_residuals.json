@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-05-29T02:21:56Z",
+  "method": "V4-21: tests whether young_share (V4-19, Census 2021) correlates with V4 hedonic residuals. Significant correlation = young_share carries information V4 is missing \u2192 candidate feature for V4-22.",
+  "n_outcodes_with_v4_residuals": 325,
+  "v4_young_vs_residual": {
+    "n": 228,
+    "spearman_rho": 0.11947619342990422,
+    "spearman_p": 0.07176748350402366,
+    "pearson_rho": 0.15550994473847296,
+    "pearson_p": 0.018795904908654848,
+    "median_residual_high_young": 0.020788284460769635,
+    "median_residual_low_young": -0.011042612217639913,
+    "gap_low_minus_high_log": -0.03183089667840955,
+    "gap_low_minus_high_pct": -3.1329626392335164
+  },
+  "v2_young_vs_residual": {
+    "n": 228,
+    "spearman_rho": 0.06217488315380707,
+    "spearman_p": 0.35001272305877906,
+    "pearson_rho": 0.11211795955122045,
+    "pearson_p": 0.09122548853794006,
+    "median_residual_high_young": 0.016488190261933156,
+    "median_residual_low_young": -0.013027486603872429,
+    "gap_low_minus_high_log": -0.029515676865805585,
+    "gap_low_minus_high_pct": -2.90843433925716
+  },
+  "verdict": "young_share_already_absorbed_by_v4",
+  "interpretation_note": "Sign convention: residual = log(actual) - log(pred). \u03c1 < 0 means high-young outcodes have residuals < 0 = V4 OVER-prices them. \u03c1 > 0 means V4 UNDER-prices them. Magnitude says how much young_share would shift predictions if added as a feature."
+}
