@@ -66,6 +66,14 @@ data/*
 # young_share_by_outcode.csv is V4-19 — Census 2021 TS007A age share aged
 # 20-34 per outcode, via MSOA → outcode population-weighted spatial join.
 !data/young_share_by_outcode.csv
+# V5 enrichment datasets — Council Tax bands, IMD deprivation, Census tenure,
+# ONS small-area income, InsideAirbnb listings density. All free, all
+# per-outcode aggregated. Loaded into V5 refit (V5-8).
+!data/voa_council_tax_by_outcode.csv
+!data/imd_by_outcode.csv
+!data/census_tenure_by_outcode.csv
+!data/income_by_outcode.csv
+!data/airbnb_by_outcode.csv
 
 # Python
 venv/
