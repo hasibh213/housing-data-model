@@ -104,3 +104,4 @@ data/raw/
 !data/sector_prices.parquet
 !data/v5_predictions.parquet
 !data/v5_residual_surface.parquet
+!data/epc_features_by_outcode.csv
