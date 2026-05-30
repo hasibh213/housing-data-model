@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-05-30T14:00:38Z",
+  "method": "V5b: V5 + V5-1b 5-tier EPC + V5-1c outcode EPC stock features",
+  "v4_median_ape": 0.14591060523347632,
+  "v5_median_ape": 0.13348654751764888,
+  "v5b_median_ape": 0.13417848291199497,
+  "v5b_vs_v5_delta_pp": 0.06919353943460882,
+  "v5b_vs_v4_delta_pp": -1.1732122321481353,
+  "n_features": 22
+}

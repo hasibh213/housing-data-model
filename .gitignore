@@ -105,3 +105,7 @@ data/raw/
 !data/v5_predictions.parquet
 !data/v5_residual_surface.parquet
 !data/epc_features_by_outcode.csv
+# m25_transactions_epc_v3.parquet is 320MB derived artifact — reproducible
+# from build_m25_transactions_epc_v3.py. Tagged on disk but not in git.
+data/m25_transactions_epc_v3.parquet
+!data/v5b_predictions.parquet
