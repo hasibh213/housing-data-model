@@ -671,6 +671,30 @@ def _validate_v4_policy_test_on_residuals():
           f"{d.get('policies_analysed')} policies tested")
 
 
+def _validate_v4_preannounce_leakage():
+    """analysis/v4_preannounce_leakage.json — V4-31 insider/leakage test."""
+    p = ROOT / "analysis" / "v4_preannounce_leakage.json"
+    if not p.exists():
+        return
+    try:
+        d = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        check(False, f"v4_preannounce_leakage.json: invalid JSON ({e})")
+        return
+    per = d.get("per_event", [])
+    check(len(per) >= 3,
+          f"v4_preannounce_leakage.json: only {len(per)} events analysed")
+    pooled = d.get("pooled", {})
+    check("pre_announce_slope_mean_pct_per_yr" in pooled,
+          "v4_preannounce_leakage.json: missing pooled pre-announce slope")
+    for r in per[:3]:
+        for k in ("event_id", "announcement_year", "trajectory"):
+            check(k in r,
+                  f"v4_preannounce_leakage.json: missing {k} in per-event")
+        check(len(r.get("trajectory", [])) >= 5,
+              f"v4_preannounce_leakage.json: {r.get('event_id')} trajectory too short")
+
+
 def _validate_v4_consensus_picks():
     """analysis/v4_consensus_picks.json — V4-30 cross-lens consensus."""
     p = ROOT / "analysis" / "v4_consensus_picks.json"
@@ -1534,6 +1558,7 @@ def main():
         ("v4_btl_scorecard.json", _validate_v4_btl_scorecard),
         ("v4_btl_sensitivity.json", _validate_v4_btl_sensitivity),
         ("v4_consensus_picks.json", _validate_v4_consensus_picks),
+        ("v4_preannounce_leakage.json", _validate_v4_preannounce_leakage),
         ("young_share_by_outcode.csv", _validate_young_share_csv),
         ("outcode_station_distance.json", _validate_outcode_station_distance),
         ("outcode_journey_times.json", _validate_outcode_journey_times),

@@ -1,0 +1,826 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-05-30T00:11:54Z",
+  "method": "V4-31: pre-announce leakage test. Per-event (treated \u2212 placebo) real-price growth trajectory in window T-5 to T+5 around the public announcement date. Tests whether the V2-3/V3 'no transport effect at announcement' finding is consistent with the effect having ALREADY HAPPENED before announce (insider/anticipation) rather than not happening at all.",
+  "windows": {
+    "pre_years": 5,
+    "post_years": 5
+  },
+  "per_event": [
+    {
+      "event_id": "ell-phase-1",
+      "announcement_year": 2005,
+      "credibility_trigger_year": 2006,
+      "opening_year": 2010,
+      "n_treated_outcodes": 5,
+      "n_placebo_outcodes": 20,
+      "trajectory": [
+        {
+          "year": 2000,
+          "t_offset": -5,
+          "treated_log_growth_from_T0": -0.4207,
+          "placebo_log_growth_from_T0": -0.4138,
+          "treated_minus_placebo_log": -0.0069,
+          "treated_minus_placebo_pct": -0.69
+        },
+        {
+          "year": 2001,
+          "t_offset": -4,
+          "treated_log_growth_from_T0": -0.3051,
+          "placebo_log_growth_from_T0": -0.3037,
+          "treated_minus_placebo_log": -0.0014,
+          "treated_minus_placebo_pct": -0.14
+        },
+        {
+          "year": 2002,
+          "t_offset": -3,
+          "treated_log_growth_from_T0": -0.1634,
+          "placebo_log_growth_from_T0": -0.1611,
+          "treated_minus_placebo_log": -0.0022,
+          "treated_minus_placebo_pct": -0.22
+        },
+        {
+          "year": 2003,
+          "t_offset": -2,
+          "treated_log_growth_from_T0": -0.0928,
+          "placebo_log_growth_from_T0": -0.0934,
+          "treated_minus_placebo_log": 0.0006,
+          "treated_minus_placebo_pct": 0.06
+        },
+        {
+          "year": 2004,
+          "t_offset": -1,
+          "treated_log_growth_from_T0": -0.0341,
+          "placebo_log_growth_from_T0": -0.0232,
+          "treated_minus_placebo_log": -0.0109,
+          "treated_minus_placebo_pct": -1.08
+        },
+        {
+          "year": 2005,
+          "t_offset": 0,
+          "treated_log_growth_from_T0": 0.0,
+          "placebo_log_growth_from_T0": 0.0,
+          "treated_minus_placebo_log": 0.0,
+          "treated_minus_placebo_pct": 0.0
+        },
+        {
+          "year": 2006,
+          "t_offset": 1,
+          "treated_log_growth_from_T0": 0.0707,
+          "placebo_log_growth_from_T0": 0.0544,
+          "treated_minus_placebo_log": 0.0163,
+          "treated_minus_placebo_pct": 1.64
+        },
+        {
+          "year": 2007,
+          "t_offset": 2,
+          "treated_log_growth_from_T0": 0.1736,
+          "placebo_log_growth_from_T0": 0.1523,
+          "treated_minus_placebo_log": 0.0213,
+          "treated_minus_placebo_pct": 2.15
+        },
+        {
+          "year": 2008,
+          "t_offset": 3,
+          "treated_log_growth_from_T0": 0.1645,
+          "placebo_log_growth_from_T0": 0.1301,
+          "treated_minus_placebo_log": 0.0343,
+          "treated_minus_placebo_pct": 3.49
+        },
+        {
+          "year": 2009,
+          "t_offset": 4,
+          "treated_log_growth_from_T0": 0.1112,
+          "placebo_log_growth_from_T0": 0.0472,
+          "treated_minus_placebo_log": 0.064,
+          "treated_minus_placebo_pct": 6.61
+        },
+        {
+          "year": 2010,
+          "t_offset": 5,
+          "treated_log_growth_from_T0": 0.1526,
+          "placebo_log_growth_from_T0": 0.1238,
+          "treated_minus_placebo_log": 0.0288,
+          "treated_minus_placebo_pct": 2.93
+        },
+        {
+          "year": 2011,
+          "t_offset": 6,
+          "treated_log_growth_from_T0": 0.1465,
+          "placebo_log_growth_from_T0": 0.0995,
+          "treated_minus_placebo_log": 0.047,
+          "treated_minus_placebo_pct": 4.81
+        },
+        {
+          "year": 2012,
+          "t_offset": 7,
+          "treated_log_growth_from_T0": 0.1782,
+          "placebo_log_growth_from_T0": 0.1139,
+          "treated_minus_placebo_log": 0.0643,
+          "treated_minus_placebo_pct": 6.64
+        }
+      ],
+      "pre_announce_mean_diff_pct": -0.42,
+      "ann_to_open_mean_diff_pct": 2.78,
+      "post_open_mean_diff_pct": 5.72,
+      "pre_announce_slope_pct_per_yr": -0.05999999999999997,
+      "ann_to_open_slope_pct_per_yr": 0.8574285714285713,
+      "verdict": "no_pre_announce_uplift"
+    },
+    {
+      "event_id": "overground-south-london",
+      "announcement_year": 2010,
+      "credibility_trigger_year": 2011,
+      "opening_year": 2012,
+      "n_treated_outcodes": 4,
+      "n_placebo_outcodes": 20,
+      "trajectory": [
+        {
+          "year": 2005,
+          "t_offset": -5,
+          "treated_log_growth_from_T0": -0.0781,
+          "placebo_log_growth_from_T0": -0.1494,
+          "treated_minus_placebo_log": 0.0713,
+          "treated_minus_placebo_pct": 7.39
+        },
+        {
+          "year": 2006,
+          "t_offset": -4,
+          "treated_log_growth_from_T0": -0.0639,
+          "placebo_log_growth_from_T0": -0.0957,
+          "treated_minus_placebo_log": 0.0318,
+          "treated_minus_placebo_pct": 3.23
+        },
+        {
+          "year": 2007,
+          "t_offset": -3,
+          "treated_log_growth_from_T0": 0.0569,
+          "placebo_log_growth_from_T0": 0.0105,
+          "treated_minus_placebo_log": 0.0464,
+          "treated_minus_placebo_pct": 4.75
+        },
+        {
+          "year": 2008,
+          "t_offset": -2,
+          "treated_log_growth_from_T0": 0.0101,
+          "placebo_log_growth_from_T0": -0.0176,
+          "treated_minus_placebo_log": 0.0277,
+          "treated_minus_placebo_pct": 2.81
+        },
+        {
+          "year": 2009,
+          "t_offset": -1,
+          "treated_log_growth_from_T0": -0.0321,
+          "placebo_log_growth_from_T0": -0.0881,
+          "treated_minus_placebo_log": 0.056,
+          "treated_minus_placebo_pct": 5.76
+        },
+        {
+          "year": 2010,
+          "t_offset": 0,
+          "treated_log_growth_from_T0": 0.0,
+          "placebo_log_growth_from_T0": 0.0,
+          "treated_minus_placebo_log": 0.0,
+          "treated_minus_placebo_pct": 0.0
+        },
+        {
+          "year": 2011,
+          "t_offset": 1,
+          "treated_log_growth_from_T0": 0.0135,
+          "placebo_log_growth_from_T0": -0.0382,
+          "treated_minus_placebo_log": 0.0517,
+          "treated_minus_placebo_pct": 5.31
+        },
+        {
+          "year": 2012,
+          "t_offset": 2,
+          "treated_log_growth_from_T0": 0.0113,
+          "placebo_log_growth_from_T0": 0.0012,
+          "treated_minus_placebo_log": 0.0101,
+          "treated_minus_placebo_pct": 1.02
+        },
+        {
+          "year": 2013,
+          "t_offset": 3,
+          "treated_log_growth_from_T0": 0.1386,
+          "placebo_log_growth_from_T0": 0.062,
+          "treated_minus_placebo_log": 0.0767,
+          "treated_minus_placebo_pct": 7.97
+        },
+        {
+          "year": 2014,
+          "t_offset": 4,
+          "treated_log_growth_from_T0": 0.2852,
+          "placebo_log_growth_from_T0": 0.1604,
+          "treated_minus_placebo_log": 0.1249,
+          "treated_minus_placebo_pct": 13.3
+        },
+        {
+          "year": 2015,
+          "t_offset": 5,
+          "treated_log_growth_from_T0": 0.3802,
+          "placebo_log_growth_from_T0": 0.273,
+          "treated_minus_placebo_log": 0.1072,
+          "treated_minus_placebo_pct": 11.31
+        }
+      ],
+      "pre_announce_mean_diff_pct": 4.77,
+      "ann_to_open_mean_diff_pct": 2.08,
+      "post_open_mean_diff_pct": 10.84,
+      "pre_announce_slope_pct_per_yr": -0.3470000000000006,
+      "ann_to_open_slope_pct_per_yr": 0.5050000000000003,
+      "verdict": "no_pre_announce_uplift"
+    },
+    {
+      "event_id": "northern-line-battersea",
+      "announcement_year": 2010,
+      "credibility_trigger_year": 2012,
+      "opening_year": 2021,
+      "n_treated_outcodes": 2,
+      "n_placebo_outcodes": 20,
+      "trajectory": [
+        {
+          "year": 2005,
+          "t_offset": -5,
+          "treated_log_growth_from_T0": -0.1078,
+          "placebo_log_growth_from_T0": -0.166,
+          "treated_minus_placebo_log": 0.0582,
+          "treated_minus_placebo_pct": 5.99
+        },
+        {
+          "year": 2006,
+          "t_offset": -4,
+          "treated_log_growth_from_T0": -0.0719,
+          "placebo_log_growth_from_T0": -0.1079,
+          "treated_minus_placebo_log": 0.036,
+          "treated_minus_placebo_pct": 3.67
+        },
+        {
+          "year": 2007,
+          "t_offset": -3,
+          "treated_log_growth_from_T0": 0.0473,
+          "placebo_log_growth_from_T0": 0.0145,
+          "treated_minus_placebo_log": 0.0329,
+          "treated_minus_placebo_pct": 3.34
+        },
+        {
+          "year": 2008,
+          "t_offset": -2,
+          "treated_log_growth_from_T0": 0.0132,
+          "placebo_log_growth_from_T0": 0.035,
+          "treated_minus_placebo_log": -0.0218,
+          "treated_minus_placebo_pct": -2.15
+        },
+        {
+          "year": 2009,
+          "t_offset": -1,
+          "treated_log_growth_from_T0": -0.0197,
+          "placebo_log_growth_from_T0": -0.0361,
+          "treated_minus_placebo_log": 0.0164,
+          "treated_minus_placebo_pct": 1.65
+        },
+        {
+          "year": 2010,
+          "t_offset": 0,
+          "treated_log_growth_from_T0": 0.0,
+          "placebo_log_growth_from_T0": 0.0,
+          "treated_minus_placebo_log": 0.0,
+          "treated_minus_placebo_pct": 0.0
+        },
+        {
+          "year": 2011,
+          "t_offset": 1,
+          "treated_log_growth_from_T0": 0.0053,
+          "placebo_log_growth_from_T0": -0.0123,
+          "treated_minus_placebo_log": 0.0176,
+          "treated_minus_placebo_pct": 1.78
+        },
+        {
+          "year": 2012,
+          "t_offset": 2,
+          "treated_log_growth_from_T0": -0.0224,
+          "placebo_log_growth_from_T0": 0.0656,
+          "treated_minus_placebo_log": -0.088,
+          "treated_minus_placebo_pct": -8.43
+        },
+        {
+          "year": 2013,
+          "t_offset": 3,
+          "treated_log_growth_from_T0": 0.1727,
+          "placebo_log_growth_from_T0": 0.1567,
+          "treated_minus_placebo_log": 0.016,
+          "treated_minus_placebo_pct": 1.61
+        },
+        {
+          "year": 2014,
+          "t_offset": 4,
+          "treated_log_growth_from_T0": 0.3717,
+          "placebo_log_growth_from_T0": 0.2698,
+          "treated_minus_placebo_log": 0.1019,
+          "treated_minus_placebo_pct": 10.73
+        },
+        {
+          "year": 2015,
+          "t_offset": 5,
+          "treated_log_growth_from_T0": 0.3463,
+          "placebo_log_growth_from_T0": 0.3985,
+          "treated_minus_placebo_log": -0.0522,
+          "treated_minus_placebo_pct": -5.09
+        },
+        {
+          "year": 2016,
+          "t_offset": 6,
+          "treated_log_growth_from_T0": 0.4011,
+          "placebo_log_growth_from_T0": 0.4252,
+          "treated_minus_placebo_log": -0.0241,
+          "treated_minus_placebo_pct": -2.38
+        },
+        {
+          "year": 2017,
+          "t_offset": 7,
+          "treated_log_growth_from_T0": 0.2676,
+          "placebo_log_growth_from_T0": 0.3434,
+          "treated_minus_placebo_log": -0.0758,
+          "treated_minus_placebo_pct": -7.3
+        },
+        {
+          "year": 2018,
+          "t_offset": 8,
+          "treated_log_growth_from_T0": 0.2806,
+          "placebo_log_growth_from_T0": 0.3716,
+          "treated_minus_placebo_log": -0.091,
+          "treated_minus_placebo_pct": -8.7
+        },
+        {
+          "year": 2019,
+          "t_offset": 9,
+          "treated_log_growth_from_T0": 0.3304,
+          "placebo_log_growth_from_T0": 0.3169,
+          "treated_minus_placebo_log": 0.0136,
+          "treated_minus_placebo_pct": 1.37
+        },
+        {
+          "year": 2020,
+          "t_offset": 10,
+          "treated_log_growth_from_T0": 0.3326,
+          "placebo_log_growth_from_T0": 0.3422,
+          "treated_minus_placebo_log": -0.0096,
+          "treated_minus_placebo_pct": -0.96
+        },
+        {
+          "year": 2021,
+          "t_offset": 11,
+          "treated_log_growth_from_T0": 0.2423,
+          "placebo_log_growth_from_T0": 0.4195,
+          "treated_minus_placebo_log": -0.1772,
+          "treated_minus_placebo_pct": -16.24
+        },
+        {
+          "year": 2022,
+          "t_offset": 12,
+          "treated_log_growth_from_T0": 0.4178,
+          "placebo_log_growth_from_T0": 0.4125,
+          "treated_minus_placebo_log": 0.0053,
+          "treated_minus_placebo_pct": 0.54
+        },
+        {
+          "year": 2023,
+          "t_offset": 13,
+          "treated_log_growth_from_T0": 0.2988,
+          "placebo_log_growth_from_T0": 0.2435,
+          "treated_minus_placebo_log": 0.0553,
+          "treated_minus_placebo_pct": 5.69
+        }
+      ],
+      "pre_announce_mean_diff_pct": 2.46,
+      "ann_to_open_mean_diff_pct": -3.03,
+      "post_open_mean_diff_pct": 3.08,
+      "pre_announce_slope_pct_per_yr": -1.4139999999999997,
+      "ann_to_open_slope_pct_per_yr": -0.8820979020979018,
+      "verdict": "no_pre_announce_uplift"
+    },
+    {
+      "event_id": "elizabeth-line-central",
+      "announcement_year": 2007,
+      "credibility_trigger_year": 2007,
+      "opening_year": 2022,
+      "n_treated_outcodes": 9,
+      "n_placebo_outcodes": 20,
+      "trajectory": [
+        {
+          "year": 2002,
+          "t_offset": -5,
+          "treated_log_growth_from_T0": -0.3376,
+          "placebo_log_growth_from_T0": -0.3145,
+          "treated_minus_placebo_log": -0.0231,
+          "treated_minus_placebo_pct": -2.29
+        },
+        {
+          "year": 2003,
+          "t_offset": -4,
+          "treated_log_growth_from_T0": -0.2201,
+          "placebo_log_growth_from_T0": -0.2278,
+          "treated_minus_placebo_log": 0.0077,
+          "treated_minus_placebo_pct": 0.77
+        },
+        {
+          "year": 2004,
+          "t_offset": -3,
+          "treated_log_growth_from_T0": -0.159,
+          "placebo_log_growth_from_T0": -0.1721,
+          "treated_minus_placebo_log": 0.0131,
+          "treated_minus_placebo_pct": 1.32
+        },
+        {
+          "year": 2005,
+          "t_offset": -2,
+          "treated_log_growth_from_T0": -0.1336,
+          "placebo_log_growth_from_T0": -0.1536,
+          "treated_minus_placebo_log": 0.02,
+          "treated_minus_placebo_pct": 2.02
+        },
+        {
+          "year": 2006,
+          "t_offset": -1,
+          "treated_log_growth_from_T0": -0.0998,
+          "placebo_log_growth_from_T0": -0.0957,
+          "treated_minus_placebo_log": -0.0041,
+          "treated_minus_placebo_pct": -0.41
+        },
+        {
+          "year": 2007,
+          "t_offset": 0,
+          "treated_log_growth_from_T0": 0.0,
+          "placebo_log_growth_from_T0": 0.0,
+          "treated_minus_placebo_log": 0.0,
+          "treated_minus_placebo_pct": 0.0
+        },
+        {
+          "year": 2008,
+          "t_offset": 1,
+          "treated_log_growth_from_T0": -0.0086,
+          "placebo_log_growth_from_T0": -0.0288,
+          "treated_minus_placebo_log": 0.0203,
+          "treated_minus_placebo_pct": 2.05
+        },
+        {
+          "year": 2009,
+          "t_offset": 2,
+          "treated_log_growth_from_T0": -0.0875,
+          "placebo_log_growth_from_T0": -0.1272,
+          "treated_minus_placebo_log": 0.0397,
+          "treated_minus_placebo_pct": 4.05
+        },
+        {
+          "year": 2010,
+          "t_offset": 3,
+          "treated_log_growth_from_T0": -0.067,
+          "placebo_log_growth_from_T0": -0.0562,
+          "treated_minus_placebo_log": -0.0108,
+          "treated_minus_placebo_pct": -1.08
+        },
+        {
+          "year": 2011,
+          "t_offset": 4,
+          "treated_log_growth_from_T0": -0.1187,
+          "placebo_log_growth_from_T0": -0.0855,
+          "treated_minus_placebo_log": -0.0332,
+          "treated_minus_placebo_pct": -3.26
+        },
+        {
+          "year": 2012,
+          "t_offset": 5,
+          "treated_log_growth_from_T0": -0.1122,
+          "placebo_log_growth_from_T0": -0.0596,
+          "treated_minus_placebo_log": -0.0525,
+          "treated_minus_placebo_pct": -5.12
+        },
+        {
+          "year": 2013,
+          "t_offset": 6,
+          "treated_log_growth_from_T0": -0.0522,
+          "placebo_log_growth_from_T0": 0.0115,
+          "treated_minus_placebo_log": -0.0636,
+          "treated_minus_placebo_pct": -6.16
+        },
+        {
+          "year": 2014,
+          "t_offset": 7,
+          "treated_log_growth_from_T0": 0.0831,
+          "placebo_log_growth_from_T0": 0.1296,
+          "treated_minus_placebo_log": -0.0465,
+          "treated_minus_placebo_pct": -4.55
+        },
+        {
+          "year": 2015,
+          "t_offset": 8,
+          "treated_log_growth_from_T0": 0.199,
+          "placebo_log_growth_from_T0": 0.2581,
+          "treated_minus_placebo_log": -0.0591,
+          "treated_minus_placebo_pct": -5.74
+        },
+        {
+          "year": 2016,
+          "t_offset": 9,
+          "treated_log_growth_from_T0": 0.2606,
+          "placebo_log_growth_from_T0": 0.3173,
+          "treated_minus_placebo_log": -0.0566,
+          "treated_minus_placebo_pct": -5.51
+        },
+        {
+          "year": 2017,
+          "t_offset": 10,
+          "treated_log_growth_from_T0": 0.3056,
+          "placebo_log_growth_from_T0": 0.2433,
+          "treated_minus_placebo_log": 0.0623,
+          "treated_minus_placebo_pct": 6.43
+        },
+        {
+          "year": 2018,
+          "t_offset": 11,
+          "treated_log_growth_from_T0": 0.2875,
+          "placebo_log_growth_from_T0": 0.2199,
+          "treated_minus_placebo_log": 0.0675,
+          "treated_minus_placebo_pct": 6.99
+        },
+        {
+          "year": 2019,
+          "t_offset": 12,
+          "treated_log_growth_from_T0": 0.2787,
+          "placebo_log_growth_from_T0": 0.2286,
+          "treated_minus_placebo_log": 0.0501,
+          "treated_minus_placebo_pct": 5.14
+        },
+        {
+          "year": 2020,
+          "t_offset": 13,
+          "treated_log_growth_from_T0": 0.305,
+          "placebo_log_growth_from_T0": 0.2567,
+          "treated_minus_placebo_log": 0.0484,
+          "treated_minus_placebo_pct": 4.96
+        },
+        {
+          "year": 2021,
+          "t_offset": 14,
+          "treated_log_growth_from_T0": 0.301,
+          "placebo_log_growth_from_T0": 0.3149,
+          "treated_minus_placebo_log": -0.0139,
+          "treated_minus_placebo_pct": -1.38
+        },
+        {
+          "year": 2022,
+          "t_offset": 15,
+          "treated_log_growth_from_T0": 0.2199,
+          "placebo_log_growth_from_T0": 0.2429,
+          "treated_minus_placebo_log": -0.023,
+          "treated_minus_placebo_pct": -2.27
+        },
+        {
+          "year": 2023,
+          "t_offset": 16,
+          "treated_log_growth_from_T0": 0.1193,
+          "placebo_log_growth_from_T0": 0.1463,
+          "treated_minus_placebo_log": -0.027,
+          "treated_minus_placebo_pct": -2.66
+        },
+        {
+          "year": 2024,
+          "t_offset": 17,
+          "treated_log_growth_from_T0": 0.154,
+          "placebo_log_growth_from_T0": 0.0761,
+          "treated_minus_placebo_log": 0.0779,
+          "treated_minus_placebo_pct": 8.1
+        }
+      ],
+      "pre_announce_mean_diff_pct": 0.27,
+      "ann_to_open_mean_diff_pct": -0.44,
+      "post_open_mean_diff_pct": 2.58,
+      "pre_announce_slope_pct_per_yr": 0.5029999999999998,
+      "ann_to_open_slope_pct_per_yr": 0.16786764705882362,
+      "verdict": "pre_announce_uplift_detected"
+    },
+    {
+      "event_id": "elizabeth-line-through",
+      "announcement_year": 2007,
+      "credibility_trigger_year": 2007,
+      "opening_year": 2023,
+      "n_treated_outcodes": 5,
+      "n_placebo_outcodes": 20,
+      "trajectory": [
+        {
+          "year": 2002,
+          "t_offset": -5,
+          "treated_log_growth_from_T0": -0.3762,
+          "placebo_log_growth_from_T0": -0.3486,
+          "treated_minus_placebo_log": -0.0276,
+          "treated_minus_placebo_pct": -2.72
+        },
+        {
+          "year": 2003,
+          "t_offset": -4,
+          "treated_log_growth_from_T0": -0.2034,
+          "placebo_log_growth_from_T0": -0.1846,
+          "treated_minus_placebo_log": -0.0189,
+          "treated_minus_placebo_pct": -1.87
+        },
+        {
+          "year": 2004,
+          "t_offset": -3,
+          "treated_log_growth_from_T0": -0.099,
+          "placebo_log_growth_from_T0": -0.1116,
+          "treated_minus_placebo_log": 0.0125,
+          "treated_minus_placebo_pct": 1.26
+        },
+        {
+          "year": 2005,
+          "t_offset": -2,
+          "treated_log_growth_from_T0": -0.0778,
+          "placebo_log_growth_from_T0": -0.1011,
+          "treated_minus_placebo_log": 0.0233,
+          "treated_minus_placebo_pct": 2.36
+        },
+        {
+          "year": 2006,
+          "t_offset": -1,
+          "treated_log_growth_from_T0": -0.0657,
+          "placebo_log_growth_from_T0": -0.0721,
+          "treated_minus_placebo_log": 0.0065,
+          "treated_minus_placebo_pct": 0.65
+        },
+        {
+          "year": 2007,
+          "t_offset": 0,
+          "treated_log_growth_from_T0": 0.0,
+          "placebo_log_growth_from_T0": 0.0,
+          "treated_minus_placebo_log": 0.0,
+          "treated_minus_placebo_pct": 0.0
+        },
+        {
+          "year": 2008,
+          "t_offset": 1,
+          "treated_log_growth_from_T0": -0.0321,
+          "placebo_log_growth_from_T0": -0.039,
+          "treated_minus_placebo_log": 0.0069,
+          "treated_minus_placebo_pct": 0.7
+        },
+        {
+          "year": 2009,
+          "t_offset": 2,
+          "treated_log_growth_from_T0": -0.176,
+          "placebo_log_growth_from_T0": -0.1537,
+          "treated_minus_placebo_log": -0.0223,
+          "treated_minus_placebo_pct": -2.2
+        },
+        {
+          "year": 2010,
+          "t_offset": 3,
+          "treated_log_growth_from_T0": -0.0924,
+          "placebo_log_growth_from_T0": -0.1238,
+          "treated_minus_placebo_log": 0.0314,
+          "treated_minus_placebo_pct": 3.19
+        },
+        {
+          "year": 2011,
+          "t_offset": 4,
+          "treated_log_growth_from_T0": -0.1574,
+          "placebo_log_growth_from_T0": -0.147,
+          "treated_minus_placebo_log": -0.0104,
+          "treated_minus_placebo_pct": -1.03
+        },
+        {
+          "year": 2012,
+          "t_offset": 5,
+          "treated_log_growth_from_T0": -0.1779,
+          "placebo_log_growth_from_T0": -0.1344,
+          "treated_minus_placebo_log": -0.0434,
+          "treated_minus_placebo_pct": -4.25
+        },
+        {
+          "year": 2013,
+          "t_offset": 6,
+          "treated_log_growth_from_T0": -0.1614,
+          "placebo_log_growth_from_T0": -0.1182,
+          "treated_minus_placebo_log": -0.0431,
+          "treated_minus_placebo_pct": -4.22
+        },
+        {
+          "year": 2014,
+          "t_offset": 7,
+          "treated_log_growth_from_T0": -0.0883,
+          "placebo_log_growth_from_T0": -0.0119,
+          "treated_minus_placebo_log": -0.0764,
+          "treated_minus_placebo_pct": -7.36
+        },
+        {
+          "year": 2015,
+          "t_offset": 8,
+          "treated_log_growth_from_T0": 0.055,
+          "placebo_log_growth_from_T0": 0.1266,
+          "treated_minus_placebo_log": -0.0717,
+          "treated_minus_placebo_pct": -6.92
+        },
+        {
+          "year": 2016,
+          "t_offset": 9,
+          "treated_log_growth_from_T0": 0.1492,
+          "placebo_log_growth_from_T0": 0.2099,
+          "treated_minus_placebo_log": -0.0607,
+          "treated_minus_placebo_pct": -5.89
+        },
+        {
+          "year": 2017,
+          "t_offset": 10,
+          "treated_log_growth_from_T0": 0.1522,
+          "placebo_log_growth_from_T0": 0.1966,
+          "treated_minus_placebo_log": -0.0444,
+          "treated_minus_placebo_pct": -4.35
+        },
+        {
+          "year": 2018,
+          "t_offset": 11,
+          "treated_log_growth_from_T0": 0.0455,
+          "placebo_log_growth_from_T0": 0.1839,
+          "treated_minus_placebo_log": -0.1384,
+          "treated_minus_placebo_pct": -12.92
+        },
+        {
+          "year": 2019,
+          "t_offset": 12,
+          "treated_log_growth_from_T0": 0.1191,
+          "placebo_log_growth_from_T0": 0.1651,
+          "treated_minus_placebo_log": -0.046,
+          "treated_minus_placebo_pct": -4.49
+        },
+        {
+          "year": 2020,
+          "t_offset": 13,
+          "treated_log_growth_from_T0": 0.144,
+          "placebo_log_growth_from_T0": 0.1986,
+          "treated_minus_placebo_log": -0.0546,
+          "treated_minus_placebo_pct": -5.31
+        },
+        {
+          "year": 2021,
+          "t_offset": 14,
+          "treated_log_growth_from_T0": 0.2245,
+          "placebo_log_growth_from_T0": 0.2559,
+          "treated_minus_placebo_log": -0.0314,
+          "treated_minus_placebo_pct": -3.09
+        },
+        {
+          "year": 2022,
+          "t_offset": 15,
+          "treated_log_growth_from_T0": 0.2066,
+          "placebo_log_growth_from_T0": 0.1984,
+          "treated_minus_placebo_log": 0.0082,
+          "treated_minus_placebo_pct": 0.83
+        },
+        {
+          "year": 2023,
+          "t_offset": 16,
+          "treated_log_growth_from_T0": 0.0756,
+          "placebo_log_growth_from_T0": 0.1181,
+          "treated_minus_placebo_log": -0.0425,
+          "treated_minus_placebo_pct": -4.16
+        },
+        {
+          "year": 2024,
+          "t_offset": 17,
+          "treated_log_growth_from_T0": 0.1121,
+          "placebo_log_growth_from_T0": 0.0706,
+          "treated_minus_placebo_log": 0.0415,
+          "treated_minus_placebo_pct": 4.24
+        },
+        {
+          "year": 2025,
+          "t_offset": 18,
+          "treated_log_growth_from_T0": 0.1442,
+          "placebo_log_growth_from_T0": 0.1127,
+          "treated_minus_placebo_log": 0.0314,
+          "treated_minus_placebo_pct": 3.19
+        }
+      ],
+      "pre_announce_mean_diff_pct": -0.08,
+      "ann_to_open_mean_diff_pct": -3.69,
+      "post_open_mean_diff_pct": 3.71,
+      "pre_announce_slope_pct_per_yr": 1.1039999999999996,
+      "ann_to_open_slope_pct_per_yr": -0.30142156862745106,
+      "verdict": "pre_announce_uplift_detected"
+    }
+  ],
+  "pooled": {
+    "n_events": 5,
+    "pre_announce_slope_mean_pct_per_yr": -0.04280000000000017,
+    "pre_announce_slope_median_pct_per_yr": -0.05999999999999997,
+    "ann_to_open_slope_mean_pct_per_yr": 0.06935534955240845,
+    "ann_to_open_slope_median_pct_per_yr": 0.16786764705882362,
+    "events_with_pre_announce_uplift": 2
+  },
+  "verdict": "no_pre_announce_uplift",
+  "caveats": [
+    "Old events (JLE 1989, DLR Lewisham 1991, Bakerloo 1931) have PPD starting 1995 \u2014 no pre-announce data, dropped.",
+    "Placebo matching uses 2005-2014 features \u2014 for events with announce in that window, mechanical similarity may suppress the differential.",
+    "'Pre-announce' here means before the events.json 'announcement' date \u2014 the credibility_trigger field captures a later, harder commitment (funding, TWA order) which is also tested.",
+    "Slope > 0.5%/yr threshold is heuristic, not statistical \u2014 permutation inference is left for V4-32."
+  ]
+}
