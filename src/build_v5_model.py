@@ -34,6 +34,7 @@ TENURE = ROOT / "data" / "census_tenure_by_outcode.csv"
 INCOME = ROOT / "data" / "income_by_outcode.csv"
 AIRBNB = ROOT / "data" / "airbnb_by_outcode.csv"
 YOUNG = ROOT / "data" / "young_share_by_outcode.csv"
+PM25 = ROOT / "data" / "pm25_by_outcode.csv"
 OUT_PRED = ROOT / "data" / "v5_predictions.parquet"
 OUT_METRICS = ROOT / "analysis" / "v5_model_metrics.json"
 OUT_DIAG = ROOT / "analysis" / "v5_feature_diagnostic.json"
@@ -56,6 +57,7 @@ V5_ADDED_FEATURES = [
     "v5_airbnb_share_entire_home",
     "v5_airbnb_listings_per_1k_households",
     "v5_young_share",  # was conditional in V4-22, fold in now
+    "v5_pm25_ugm3",    # V5-7a air quality
 ]
 
 
@@ -134,6 +136,16 @@ def load_v5_features():
             try:
                 if r.get("share_20_34"):
                     feats.setdefault(oc, {})["v5_young_share"] = float(r["share_20_34"])
+            except (KeyError, ValueError):
+                pass
+
+    # V5-7a: PM2.5 air quality
+    if PM25.exists():
+        for r in csv.DictReader(PM25.open()):
+            oc = r["outcode"]
+            try:
+                if r.get("pm25_2023_ugm3"):
+                    feats.setdefault(oc, {})["v5_pm25_ugm3"] = float(r["pm25_2023_ugm3"])
             except (KeyError, ValueError):
                 pass
 

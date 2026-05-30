@@ -716,6 +716,81 @@ def _validate_v4_consensus_picks():
               f"v4_consensus_picks.json: pick {r.get('outcode')} below ≥2 threshold")
 
 
+def _validate_voa_council_tax_csv():
+    """data/voa_council_tax_by_outcode.csv — V5-2."""
+    p = ROOT / "data" / "voa_council_tax_by_outcode.csv"
+    if not p.exists():
+        return
+    rows = list(csv.DictReader(p.open()))
+    check(len(rows) >= 250,
+          f"voa_council_tax_by_outcode.csv: only {len(rows)} outcomes (need ≥250)")
+    for r in rows[:3]:
+        for k in ("outcode", "total_properties", "share_high_efgh"):
+            check(k in r, f"voa CSV missing {k}")
+        # band shares should sum approximately to 1
+        try:
+            s = sum(float(r.get(f"share_{b}", 0)) for b in "abcdefgh")
+            check(0.98 <= s <= 1.02,
+                  f"voa CSV: outcode {r['outcode']} band shares sum to {s:.3f}")
+        except (ValueError, TypeError):
+            pass
+
+
+def _validate_imd_csv():
+    """data/imd_by_outcode.csv — V5-3a."""
+    p = ROOT / "data" / "imd_by_outcode.csv"
+    if not p.exists():
+        return
+    rows = list(csv.DictReader(p.open()))
+    check(len(rows) >= 250,
+          f"imd_by_outcode.csv: only {len(rows)} outcomes (need ≥250)")
+    scores = [float(r["imd_score"]) for r in rows if r.get("imd_score")]
+    check(0 <= min(scores) and max(scores) <= 100,
+          f"imd_score out of range: min={min(scores):.1f}, max={max(scores):.1f}")
+
+
+def _validate_census_tenure_csv():
+    """data/census_tenure_by_outcode.csv — V5-3b."""
+    p = ROOT / "data" / "census_tenure_by_outcode.csv"
+    if not p.exists():
+        return
+    rows = list(csv.DictReader(p.open()))
+    check(len(rows) >= 250,
+          f"census_tenure_by_outcode.csv: only {len(rows)} outcomes")
+    for r in rows[:3]:
+        try:
+            s = (float(r["share_owner_occupier"]) + float(r["share_private_rent"])
+                 + float(r["share_social_rent"]) + float(r["share_shared_ownership"]))
+            check(0.85 <= s <= 1.0,
+                  f"census tenure: shares sum to {s:.3f} for {r['outcode']}")
+        except (ValueError, TypeError):
+            pass
+
+
+def _validate_income_csv():
+    """data/income_by_outcode.csv — V5-3c."""
+    p = ROOT / "data" / "income_by_outcode.csv"
+    if not p.exists():
+        return
+    rows = list(csv.DictReader(p.open()))
+    check(len(rows) >= 250, f"income_by_outcode.csv: only {len(rows)} outcomes")
+    incomes = [int(r["total_annual_income_mean_gbp"]) for r in rows if r.get("total_annual_income_mean_gbp")]
+    check(20000 <= min(incomes) and max(incomes) <= 200000,
+          f"income mean out of range: min={min(incomes)}, max={max(incomes)}")
+
+
+def _validate_airbnb_csv():
+    """data/airbnb_by_outcode.csv — V5-5."""
+    p = ROOT / "data" / "airbnb_by_outcode.csv"
+    if not p.exists():
+        return
+    rows = list(csv.DictReader(p.open()))
+    check(len(rows) >= 200, f"airbnb_by_outcode.csv: only {len(rows)} outcomes")
+    shares = [float(r["share_entire_home"]) for r in rows if r.get("share_entire_home")]
+    check(0 <= min(shares) and max(shares) <= 1,
+          f"airbnb share_entire_home out of [0,1]")
+
+
 def _validate_v4_btl_sensitivity():
     """analysis/v4_btl_sensitivity.json — V4-29 BTL ranking robustness check."""
     p = ROOT / "analysis" / "v4_btl_sensitivity.json"
@@ -1559,6 +1634,11 @@ def main():
         ("v4_btl_sensitivity.json", _validate_v4_btl_sensitivity),
         ("v4_consensus_picks.json", _validate_v4_consensus_picks),
         ("v4_preannounce_leakage.json", _validate_v4_preannounce_leakage),
+        ("voa_council_tax_by_outcode.csv", _validate_voa_council_tax_csv),
+        ("imd_by_outcode.csv", _validate_imd_csv),
+        ("census_tenure_by_outcode.csv", _validate_census_tenure_csv),
+        ("income_by_outcode.csv", _validate_income_csv),
+        ("airbnb_by_outcode.csv", _validate_airbnb_csv),
         ("young_share_by_outcode.csv", _validate_young_share_csv),
         ("outcode_station_distance.json", _validate_outcode_station_distance),
         ("outcode_journey_times.json", _validate_outcode_journey_times),

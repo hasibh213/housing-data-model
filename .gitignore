@@ -99,3 +99,5 @@ web/v3_dashboard.json
 # pytest
 .pytest_cache/
 data/raw/
+# V5-7a DEFRA PM2.5 (annual mean, 1km BNG-grid → outcode centroid)
+!data/pm25_by_outcode.csv
