@@ -33,8 +33,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 M25_TXNS_EPC = ROOT / "data" / "m25_transactions_epc.parquet"
-RESIDUAL_SURFACE = ROOT / "data" / "v4_residual_surface.parquet"  # V4-12.1c: V4 is default
-RESIDUAL_SURFACE_V2_LEGACY = ROOT / "data" / "v2_residual_surface.parquet"  # V2 legacy for toggle
+RESIDUAL_SURFACE = ROOT / "data" / "v5_residual_surface.parquet"  # V5-8: V5 is default (V4 below as legacy)
+RESIDUAL_SURFACE_V2_LEGACY = ROOT / "data" / "v4_residual_surface.parquet"  # V4 legacy for toggle
 REPEAT_SALES = ROOT / "data" / "repeat_sales_index.parquet"
 CENTROIDS = ROOT / "data" / "outcode_centroids.json"
 OUTCODE_POLYGONS = ROOT / "data" / "outcode_polygons.geojson"   # V3-0 T3
@@ -71,7 +71,7 @@ def main():
 
     print("Assembling V2-5 consolidated map data ...")
 
-    # ----- residual surface (V4 default + V2 legacy for toggle) ----------------
+    # ----- residual surface (V5 default + V4 legacy for toggle) ----------------
     def _load_hex_surface(path, label):
         print(f"  loading {path.name} ({label}) ...")
         df = duckdb.sql(f"""
@@ -95,9 +95,9 @@ def main():
         print(f"    {len(hexes)} hexes")
         return hexes
 
-    residual_hexes = _load_hex_surface(RESIDUAL_SURFACE, "V4 default")
+    residual_hexes = _load_hex_surface(RESIDUAL_SURFACE, "V5 default")
     residual_hexes_v2_legacy = (
-        _load_hex_surface(RESIDUAL_SURFACE_V2_LEGACY, "V2 legacy")
+        _load_hex_surface(RESIDUAL_SURFACE_V2_LEGACY, "V4 legacy")
         if RESIDUAL_SURFACE_V2_LEGACY.exists() else []
     )
 
@@ -238,14 +238,23 @@ def main():
     print(f"    {len(journey_times_by_outcode)} outcodes × {len(jt_doc['destinations'])} destinations")
 
     # ----- model + V2-3 verdict metadata (small, for the page's about panel) -----
-    # V4-12.1c: V4 is the canonical baseline. Prefer V4 placebo + per-event
-    # outputs if they exist; fall back to V2 for backward compat.
+    # V5-8: V5 is the canonical baseline. Prefer V5 placebo + per-event outputs
+    # if they exist; fall back to V4 then V2 for backward compat.
+    V5_MODEL_METRICS = ROOT / "analysis" / "v5_model_metrics.json"
+    V5_PLACEBO = ROOT / "analysis" / "v5_placebo.json"
+    V5_PLACEBO_PE = ROOT / "analysis" / "v5_placebo_per_event.json"
     V4_MODEL_METRICS = ROOT / "analysis" / "v4_model_metrics.json"
     V4_PLACEBO = ROOT / "analysis" / "v4_placebo.json"
     V4_PLACEBO_PE = ROOT / "analysis" / "v4_placebo_per_event.json"
-    model_meta_path = V4_MODEL_METRICS if V4_MODEL_METRICS.exists() else MODEL_METRICS
-    placebo_path = V4_PLACEBO if V4_PLACEBO.exists() else PLACEBO
-    placebo_pe_path = V4_PLACEBO_PE if V4_PLACEBO_PE.exists() else PLACEBO_PER_EVENT
+    model_meta_path = (V5_MODEL_METRICS if V5_MODEL_METRICS.exists()
+                       else V4_MODEL_METRICS if V4_MODEL_METRICS.exists()
+                       else MODEL_METRICS)
+    placebo_path = (V5_PLACEBO if V5_PLACEBO.exists()
+                    else V4_PLACEBO if V4_PLACEBO.exists()
+                    else PLACEBO)
+    placebo_pe_path = (V5_PLACEBO_PE if V5_PLACEBO_PE.exists()
+                       else V4_PLACEBO_PE if V4_PLACEBO_PE.exists()
+                       else PLACEBO_PER_EVENT)
     print(f"  V2-3 verdict source: {model_meta_path.name} / "
           f"{placebo_path.name} / {placebo_pe_path.name}")
     model_meta = json.loads(model_meta_path.read_text())
@@ -490,7 +499,9 @@ def main():
             "title": "London infrastructure-driven mispricing (V4)",
             "subtitle": "V4 canonical baseline (V2 legacy available via toggle)",
             "h3_resolution": 8,
-            "baseline_model": "V4" if RESIDUAL_SURFACE.name.startswith("v4") else "V2",
+            "baseline_model": ("V5" if RESIDUAL_SURFACE.name.startswith("v5")
+                               else "V4" if RESIDUAL_SURFACE.name.startswith("v4")
+                               else "V2"),
             "verdict": verdict,
         },
         "residual_hexes": residual_hexes,
