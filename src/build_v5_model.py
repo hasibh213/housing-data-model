@@ -43,6 +43,10 @@ PROD_METRICS = ROOT / "analysis" / "v4_model_metrics.json"
 
 ORIG_V4_NUM_FEATURES = list(v4m.V4_NUM_FEATURES)
 ORIG_LOADER = v4m.load_v4_outcode_features
+ORIG_V2_TXNS_PATH = v2m.M25_TXNS
+
+# V5-1 EPC re-matched parquet (28.7% match vs V2-1's 25.4%)
+V5_TXNS_PATH = ROOT / "data" / "m25_transactions_epc_v2.parquet"
 
 # V5 features added on top of V4's 4 base features
 V5_ADDED_FEATURES = [
@@ -158,11 +162,16 @@ def main():
     print("V5-8 — V4 refit with V5 enrichment features (VOA+IMD+Tenure+Income+Airbnb+Young)")
     print("=" * 70)
 
-    # Monkey-patch v4m
+    # Monkey-patch v4m + v2m to use V5-1 EPC parquet
     v4m.V4_NUM_FEATURES = ORIG_V4_NUM_FEATURES + V5_ADDED_FEATURES
     v4m.load_v4_outcode_features = load_v5_features
     v4m.OUT_PREDICTIONS = OUT_PRED
     v4m.OUT_METRICS = OUT_METRICS
+    if V5_TXNS_PATH.exists():
+        v2m.M25_TXNS = V5_TXNS_PATH
+        print(f"\nUsing V5-1 EPC parquet: {V5_TXNS_PATH.name}")
+    else:
+        print(f"\nWARN: {V5_TXNS_PATH} missing — using V2-1 baseline")
     print(f"\nFeatures: {len(v4m.V4_NUM_FEATURES)} num features ({len(ORIG_V4_NUM_FEATURES)} V4 + {len(V5_ADDED_FEATURES)} V5)")
     print(f"  V5 additions: {V5_ADDED_FEATURES}")
 
