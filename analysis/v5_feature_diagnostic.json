@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-05-30T02:27:39Z",
+  "method": "V5-8: V4 refit with VOA Council Tax + ONS IMD + Census tenure + ONS small-area income + InsideAirbnb + Census young share",
+  "production_v4_features": [
+    "v4_investor_share_recent",
+    "v4_planning_supply_recent",
+    "v4_ofsted_mean_quality",
+    "v4_rental_growth_recent"
+  ],
+  "v5_added_features": [
+    "v5_voa_share_high_efgh",
+    "v5_voa_median_band_idx",
+    "v5_imd_score",
+    "v5_income_score",
+    "v5_employment_score",
+    "v5_share_owner_occupier",
+    "v5_share_private_rent",
+    "v5_household_income_gbp",
+    "v5_airbnb_share_entire_home",
+    "v5_airbnb_listings_per_1k_households",
+    "v5_young_share",
+    "v5_pm25_ugm3"
+  ],
+  "v4_metrics": {
+    "median_ape_min": 0.12520708452180915,
+    "median_ape_median": 0.14591060523347632,
+    "median_ape_max": 0.15839193103591884
+  },
+  "v5_metrics": {
+    "median_ape_min": 0.12242189542733789,
+    "median_ape_median": 0.13348654751764888,
+    "median_ape_max": 0.14311276887880645
+  },
+  "delta_median_ape_pp": -1.2424057715827441,
+  "decision": "merge_recommended"
+}

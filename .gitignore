@@ -102,3 +102,5 @@ data/raw/
 # V5-7a DEFRA PM2.5 (annual mean, 1km BNG-grid → outcode centroid)
 !data/pm25_by_outcode.csv
 !data/sector_prices.parquet
+!data/v5_predictions.parquet
+!data/v5_residual_surface.parquet

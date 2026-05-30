@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-05-30T02:27:39Z",
+  "v2_features": [
+    "year",
+    "epc_current_energy_efficiency",
+    "epc_median_floor_area",
+    "epc_floor_area_disagreement_pct",
+    "epc_date_diff_days",
+    "lat",
+    "lng",
+    "lat_sq",
+    "lng_sq",
+    "lat_lng",
+    "lat_cb",
+    "lng_cb",
+    "dist_nearest_station_km",
+    "jt_charing_cross_peak_min",
+    "jt_charing_cross_offpeak_min",
+    "jt_canary_wharf_peak_min",
+    "jt_canary_wharf_offpeak_min",
+    "jt_stratford_peak_min",
+    "jt_stratford_offpeak_min",
+    "jt_kings_cross_peak_min",
+    "jt_kings_cross_offpeak_min",
+    "jt_liverpool_street_peak_min",
+    "jt_liverpool_street_offpeak_min",
+    "jt_paddington_peak_min",
+    "jt_paddington_offpeak_min",
+    "jt_hammersmith_peak_min",
+    "jt_hammersmith_offpeak_min",
+    "jt_waterloo_peak_min",
+    "jt_waterloo_offpeak_min",
+    "jt_min_peak_min",
+    "jt_mean_peak_min",
+    "property_type",
+    "old_new",
+    "duration",
+    "epc_construction_age_band",
+    "epc_built_form",
+    "epc_tenure",
+    "epc_property_type",
+    "area"
+  ],
+  "v4_features_added": [
+    "v4_investor_share_recent",
+    "v4_planning_supply_recent",
+    "v4_ofsted_mean_quality",
+    "v4_rental_growth_recent",
+    "v5_voa_share_high_efgh",
+    "v5_voa_median_band_idx",
+    "v5_imd_score",
+    "v5_income_score",
+    "v5_employment_score",
+    "v5_share_owner_occupier",
+    "v5_share_private_rent",
+    "v5_household_income_gbp",
+    "v5_airbnb_share_entire_home",
+    "v5_airbnb_listings_per_1k_households",
+    "v5_young_share",
+    "v5_pm25_ugm3"
+  ],
+  "cv_protocol": {
+    "method": "verde.BlockKFold",
+    "n_splits": 5,
+    "spacing_m_BNG": 5000,
+    "seed": 42
+  },
+  "target_log_transform": true,
+  "n_rows": 1364132,
+  "summary": {
+    "median_ape_min": 0.12242189542733789,
+    "median_ape_median": 0.13348654751764888,
+    "median_ape_max": 0.14311276887880645
+  },
+  "per_fold_metrics": [
+    {
+      "fold": 0,
+      "n_train": 1208517,
+      "n_test": 155615,
+      "median_ape": 0.12242189542733789,
+      "mean_ape": 0.6629244825631109,
+      "duan_smear": 1.0382818485671312
+    },
+    {
+      "fold": 1,
+      "n_train": 1041736,
+      "n_test": 322396,
+      "median_ape": 0.13348654751764888,
+      "mean_ape": 5.5168682645267575,
+      "duan_smear": 1.0377280776561755
+    },
+    {
+      "fold": 2,
+      "n_train": 1042041,
+      "n_test": 322091,
+      "median_ape": 0.13898919081064942,
+      "mean_ape": 2.272045529214647,
+      "duan_smear": 1.0395959516691855
+    },
+    {
+      "fold": 3,
+      "n_train": 1137844,
+      "n_test": 226288,
+      "median_ape": 0.14311276887880645,
+      "mean_ape": 0.30999507469503695,
+      "duan_smear": 1.0382151231375876
+    },
+    {
+      "fold": 4,
+      "n_train": 1026390,
+      "n_test": 337742,
+      "median_ape": 0.1263194633277288,
+      "mean_ape": 1.0997465118595775,
+      "duan_smear": 1.03872961153494
+    }
+  ]
+}
